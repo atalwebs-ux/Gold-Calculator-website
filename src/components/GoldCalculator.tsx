@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Unit = "g" | "dwt" | "oz";
 type Karat = 10 | 14 | 18 | 22 | 24;
@@ -10,6 +10,19 @@ type GoldItem = {
   weight: number;
   unit: Unit;
   karat: Karat;
+};
+
+type BuyerOffer = {
+  id: number;
+  buyer: string;
+  amount: number;
+};
+
+type PriceMeta = {
+  status: "live" | "reference";
+  source: string;
+  updatedAt: Date | null;
+  checkedAt: Date | null;
 };
 
 const GRAMS_PER_UNIT: Record<Unit, number> = {
@@ -52,7 +65,8 @@ function Icon({
     | "chart"
     | "spark"
     | "menu"
-    | "close";
+    | "close"
+    | "refresh";
   size?: number;
 }) {
   const paths = {
@@ -116,6 +130,14 @@ function Icon({
         <path d="M6 6l12 12M18 6L6 18" />
       </>
     ),
+    refresh: (
+      <>
+        <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M3 12a9 9 0 0 0 15.5 6.3L21 16" />
+        <path d="M16 16h5v5" />
+      </>
+    ),
   };
 
   return (
@@ -146,35 +168,67 @@ const Logo = () => (
   </a>
 );
 
+const formatTimestamp = (date: Date | null) => {
+  if (!date) return null;
+  return date.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+};
+
 export default function GoldCalculator() {
   const [items, setItems] = useState<GoldItem[]>([
     { id: 1, label: "Gold item 1", weight: 10, unit: "g", karat: 14 },
   ]);
+  const [offers, setOffers] = useState<BuyerOffer[]>([
+    { id: 1, buyer: "Local Jeweler", amount: 380 },
+    { id: 2, buyer: "Online Refiner", amount: 405 },
+  ]);
+  const [checklist, setChecklist] = useState<Record<number, boolean>>({});
   const [spotPrice, setSpotPrice] = useState(FALLBACK_SPOT);
-  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
-  const [priceStatus, setPriceStatus] = useState<"live" | "reference">("reference");
+  const [priceMeta, setPriceMeta] = useState<PriceMeta>({
+    status: "reference",
+    source: "Market reference",
+    updatedAt: null,
+    checkedAt: null,
+  });
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [calculated, setCalculated] = useState(false);
 
-  useEffect(() => {
-    const loadPrice = async () => {
-      try {
-        const response = await fetch("https://api.gold-api.com/price/XAU");
-        if (!response.ok) throw new Error("Price unavailable");
-        const data = await response.json();
-        if (typeof data.price === "number" && data.price > 0) {
-          setSpotPrice(data.price);
-          setUpdatedAt(data.updatedAt ? new Date(data.updatedAt) : new Date());
-          setPriceStatus("live");
-        } else {
-          setUpdatedAt(new Date());
-        }
-      } catch {
-        setUpdatedAt(new Date());
+  const loadPrice = useCallback(async () => {
+    setIsRefreshing(true);
+    try {
+      const response = await fetch("/api/gold-price", { cache: "no-store" });
+      if (!response.ok) throw new Error("Price unavailable");
+      const data = await response.json();
+      if (typeof data.price === "number" && data.price > 0) {
+        setSpotPrice(data.price);
+        setPriceMeta({
+          status: data.status === "live" ? "live" : "reference",
+          source: typeof data.source === "string" ? data.source : "gold-api.com (XAU/USD)",
+          updatedAt: data.updatedAt ? new Date(data.updatedAt) : new Date(),
+          checkedAt: data.checkedAt ? new Date(data.checkedAt) : new Date(),
+        });
       }
-    };
-    loadPrice();
+    } catch {
+      const now = new Date();
+      setPriceMeta({
+        status: "reference",
+        source: "Offline market reference",
+        updatedAt: now,
+        checkedAt: now,
+      });
+    } finally {
+      setIsRefreshing(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadPrice();
+  }, [loadPrice]);
 
   const calculation = useMemo(() => {
     const pricePerGram24k = spotPrice / 31.1034768;
@@ -185,20 +239,51 @@ export default function GoldCalculator() {
         ...item,
         grossGrams,
         pureGrams,
+        purityPct: PURITY[item.karat] * 100,
         value: pureGrams * pricePerGram24k,
       };
     });
+    const grossGrams = lines.reduce((total, item) => total + item.grossGrams, 0);
     const pureGrams = lines.reduce((total, item) => total + item.pureGrams, 0);
     const value = lines.reduce((total, item) => total + item.value, 0);
+    const avgPurityPct = grossGrams > 0 ? (pureGrams / grossGrams) * 100 : 0;
+
     return {
       lines,
+      grossGrams,
       pureGrams,
+      avgPurityPct,
       value,
       pricePerGram24k,
       payoutLow: value * 0.75,
       payoutHigh: value * 0.9,
     };
   }, [items, spotPrice]);
+
+  const evaluatedOffers = useMemo(() => {
+    const melt = calculation.value;
+    const enriched = offers.map((offer) => {
+      const amount = Math.max(0, offer.amount || 0);
+      const pct = melt > 0 ? (amount / melt) * 100 : 0;
+      const diff = amount - melt;
+      let rating: "strong" | "fair" | "low" = "low";
+      let ratingLabel = "Below market";
+      if (pct >= 88) {
+        rating = "strong";
+        ratingLabel = "Strong offer";
+      } else if (pct >= 75) {
+        rating = "fair";
+        ratingLabel = "Fair range";
+      }
+      return { ...offer, amount, pct, diff, rating, ratingLabel };
+    });
+
+    const maxAmount = Math.max(...enriched.map((o) => o.amount), 0);
+    return enriched.map((o) => ({
+      ...o,
+      isBest: maxAmount > 0 && o.amount === maxAmount,
+    }));
+  }, [offers, calculation.value]);
 
   const updateItem = (id: number, field: keyof GoldItem, value: string | number) => {
     setItems((current) =>
@@ -215,19 +300,24 @@ export default function GoldCalculator() {
     ]);
   };
 
+  const updateOffer = (id: number, field: keyof BuyerOffer, value: string | number) => {
+    setOffers((current) =>
+      current.map((offer) => (offer.id === id ? { ...offer, [field]: value } : offer)),
+    );
+  };
+
+  const addOffer = () => {
+    const nextId = Math.max(...offers.map((offer) => offer.id), 0) + 1;
+    setOffers([...offers, { id: nextId, buyer: `Buyer ${nextId}`, amount: 0 }]);
+  };
+
   const calculate = () => {
     setCalculated(true);
     document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
-  const formattedTime = updatedAt
-    ? updatedAt.toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-      })
-    : "Market reference";
+  const formattedUpdated = formatTimestamp(priceMeta.updatedAt);
+  const formattedChecked = formatTimestamp(priceMeta.checkedAt);
 
   return (
     <div className="site-shell" id="top">
@@ -242,10 +332,10 @@ export default function GoldCalculator() {
               About
             </a>
             <a href="#guides" onClick={() => setMenuOpen(false)}>
-              Blog
+              Purity Guide
             </a>
-            <a href="#footer" onClick={() => setMenuOpen(false)}>
-              Contact Us
+            <a href="#selling-guide" onClick={() => setMenuOpen(false)}>
+              Selling Guide
             </a>
             <a
               className="button button-dark mobile-nav-cta"
@@ -283,18 +373,18 @@ export default function GoldCalculator() {
               Gold Value <em>Instantly</em>
             </h1>
             <p className="hero-copy">
-              Get a clear estimate based on the latest gold price. No signup, no hidden fees—just
-              the numbers you need before you sell.
+              Get a clear estimate based on the latest gold price. Compare buyer offers, inspect
+              exact gram-by-gram math, and know your benchmark before you sell.
             </p>
             <div className="trust-row">
               <span>
-                <Icon name="check" size={17} /> Live market price
+                <Icon name="check" size={17} /> Verified market price
               </span>
               <span>
-                <Icon name="check" size={17} /> Transparent formula
+                <Icon name="check" size={17} /> Itemized breakdown
               </span>
               <span>
-                <Icon name="check" size={17} /> 100% free
+                <Icon name="check" size={17} /> Buyer offer comparison
               </span>
             </div>
           </div>
@@ -310,17 +400,32 @@ export default function GoldCalculator() {
                   <p>Add one or more pieces. Your estimate updates as you type.</p>
                 </div>
                 <div className="spot-price">
-                  <span>
-                    <i className={priceStatus} />{" "}
-                    {priceStatus === "live" ? "LIVE GOLD PRICE" : "MARKET REFERENCE"}
-                  </span>
+                  <div className="spot-status-row">
+                    <span>
+                      <i className={priceMeta.status} />{" "}
+                      {priceMeta.status === "live" ? "LIVE VERIFIED" : "MARKET REFERENCE"}
+                    </span>
+                    <button
+                      type="button"
+                      className="refresh-rate-btn"
+                      onClick={loadPrice}
+                      disabled={isRefreshing}
+                      aria-label="Refresh live gold price"
+                    >
+                      <Icon name="refresh" size={12} />
+                      {isRefreshing ? "Checking..." : "Refresh"}
+                    </button>
+                  </div>
                   <strong>
                     {money(spotPrice)} <small>/ oz</small>
                   </strong>
-                  <time dateTime={updatedAt ? updatedAt.toISOString() : undefined}>
+                  <time dateTime={priceMeta.updatedAt ? priceMeta.updatedAt.toISOString() : undefined}>
                     <Icon name="clock" size={13} />{" "}
-                    {updatedAt ? `Updated ${formattedTime}` : formattedTime}
+                    {formattedUpdated
+                      ? `Updated ${formattedUpdated}${formattedChecked ? ` · Verified ${formattedChecked}` : ""}`
+                      : "Checking live market rate..."}
                   </time>
+                  <small className="spot-source">Source: {priceMeta.source}</small>
                 </div>
               </div>
 
@@ -446,6 +551,10 @@ export default function GoldCalculator() {
                   <p>Based on {calculation.pureGrams.toFixed(3)}g of pure gold</p>
                   <div className="result-divider" />
                   <div className="metric-row">
+                    <span>Total gross weight</span>
+                    <strong>{calculation.grossGrams.toFixed(3)} g</strong>
+                  </div>
+                  <div className="metric-row">
                     <span>Pure gold weight</span>
                     <strong>{calculation.pureGrams.toFixed(3)} g</strong>
                   </div>
@@ -464,6 +573,178 @@ export default function GoldCalculator() {
                     Why is the payout lower? <Icon name="arrow" size={15} />
                   </a>
                 </aside>
+              </div>
+
+              <div className="breakdown-panel" id="breakdown">
+                <div className="subpanel-head">
+                  <div>
+                    <span className="section-kicker">DETAILED BREAKDOWN</span>
+                    <h3>Item-by-item melt calculation</h3>
+                  </div>
+                  <div className="breakdown-summary-pills">
+                    <span>
+                      Gross: <strong>{calculation.grossGrams.toFixed(2)} g</strong>
+                    </span>
+                    <span>
+                      Pure: <strong>{calculation.pureGrams.toFixed(2)} g</strong>
+                    </span>
+                    <span>
+                      Avg Purity: <strong>{calculation.avgPurityPct.toFixed(1)}%</strong>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="breakdown-table-wrap">
+                  <table className="breakdown-table">
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Input</th>
+                        <th>Gross (g)</th>
+                        <th>Karat &amp; Purity</th>
+                        <th>Pure Gold (g)</th>
+                        <th>Melt Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {calculation.lines.map((line, idx) => (
+                        <tr key={line.id}>
+                          <th>Item 0{idx + 1}</th>
+                          <td>
+                            {line.weight || 0} {line.unit}
+                          </td>
+                          <td>{line.grossGrams.toFixed(3)} g</td>
+                          <td>
+                            {line.karat}K ({line.purityPct.toFixed(1)}%)
+                          </td>
+                          <td>{line.pureGrams.toFixed(3)} g</td>
+                          <td className="value-cell">{money(line.value)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <th>Total ({calculation.lines.length} items)</th>
+                        <td>—</td>
+                        <td>{calculation.grossGrams.toFixed(3)} g</td>
+                        <td>{calculation.avgPurityPct.toFixed(1)}% avg</td>
+                        <td>{calculation.pureGrams.toFixed(3)} g</td>
+                        <td className="value-cell">{money(calculation.value)}</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+
+                <div className="breakdown-mobile-cards">
+                  {calculation.lines.map((line, idx) => (
+                    <div className="breakdown-mobile-card" key={line.id}>
+                      <div className="breakdown-mobile-top">
+                        <strong>Item 0{idx + 1}</strong>
+                        <span>{money(line.value)}</span>
+                      </div>
+                      <div className="breakdown-mobile-meta">
+                        <span>
+                          Input: {line.weight || 0} {line.unit} ({line.grossGrams.toFixed(2)} g)
+                        </span>
+                        <span>
+                          {line.karat}K · {line.purityPct.toFixed(1)}% · Pure{" "}
+                          {line.pureGrams.toFixed(3)} g
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="offers-panel" id="compare-offers">
+                <div className="subpanel-head">
+                  <div>
+                    <span className="section-kicker">BUYER OFFER COMPARISON</span>
+                    <h3>Compare quotes against melt value</h3>
+                    <p className="subpanel-desc">
+                      Enter offers from local jewelers, pawn shops, or refiners to see who pays
+                      the highest percentage of your gold’s melt value.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="offers-grid">
+                  {evaluatedOffers.map((offer, idx) => (
+                    <div
+                      className={offer.isBest ? "offer-card best" : "offer-card"}
+                      key={offer.id}
+                    >
+                      <div className="offer-card-top">
+                        <span className={`offer-badge ${offer.rating}`}>
+                          {offer.isBest ? "Best Offer · " : ""}
+                          {offer.ratingLabel}
+                        </span>
+                        {offers.length > 1 && (
+                          <button
+                            type="button"
+                            className="offer-remove"
+                            onClick={() =>
+                              setOffers(offers.filter((current) => current.id !== offer.id))
+                            }
+                            aria-label={`Remove buyer offer ${idx + 1}`}
+                          >
+                            <Icon name="trash" size={15} />
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="offer-inputs">
+                        <label>
+                          <span>Buyer name</span>
+                          <input
+                            type="text"
+                            value={offer.buyer}
+                            placeholder="e.g. Local Jeweler"
+                            onChange={(e) => updateOffer(offer.id, "buyer", e.target.value)}
+                          />
+                        </label>
+                        <label>
+                          <span>Offered ($)</span>
+                          <input
+                            type="number"
+                            inputMode="decimal"
+                            min="0"
+                            step="1"
+                            value={offer.amount}
+                            onChange={(e) => {
+                              const parsed = Number(e.target.value);
+                              updateOffer(
+                                offer.id,
+                                "amount",
+                                Number.isFinite(parsed) ? parsed : 0,
+                              );
+                            }}
+                          />
+                        </label>
+                      </div>
+
+                      <div className="offer-metrics">
+                        <div>
+                          <small>% of Melt</small>
+                          <strong>{offer.pct.toFixed(1)}%</strong>
+                        </div>
+                        <div>
+                          <small>vs Melt Value</small>
+                          <strong className={offer.diff >= 0 ? "pos" : "neg"}>
+                            {offer.diff >= 0 ? "+" : ""}
+                            {money(offer.diff)}
+                          </strong>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {offers.length < 4 && (
+                  <button type="button" className="add-item" onClick={addOffer}>
+                    <Icon name="plus" size={18} /> Add another buyer quote
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -562,8 +843,8 @@ export default function GoldCalculator() {
                 {
                   icon: "chart" as const,
                   n: "03",
-                  title: "Review your estimate",
-                  text: "See melt value and a realistic payout range based on the latest market price.",
+                  title: "Compare buyer offers",
+                  text: "Check melt value and test every dealer quote against real market percentages.",
                 },
               ].map((step) => (
                 <article className="step" key={step.n}>
@@ -590,7 +871,8 @@ export default function GoldCalculator() {
               </h2>
               <p className="lead">
                 A karat mark tells you how much of an item is pure gold. The rest is alloy—usually
-                silver, copper, zinc, or nickel—added for durability and color.
+                silver, copper, zinc, or palladium—added for strength and color (yellow, white, or
+                rose gold all share the same pure gold content at a given karat).
               </p>
               <div className="purity-note">
                 <Icon name="spark" size={22} />
@@ -601,6 +883,15 @@ export default function GoldCalculator() {
                   under bright light.
                 </p>
               </div>
+              <div className="purity-warning">
+                <strong>Watch for plated or filled stamps (not solid gold):</strong>
+                <div className="stamp-chips">
+                  <span>GP (Gold Plated)</span>
+                  <span>GF (Gold Filled)</span>
+                  <span>GEP / HGE (Electroplated)</span>
+                  <span>925 (Sterling Silver)</span>
+                </div>
+              </div>
             </div>
             <div className="purity-list">
               {[
@@ -608,7 +899,7 @@ export default function GoldCalculator() {
                 [22, "916", "91.6%", "High-purity jewelry"],
                 [18, "750", "75.0%", "Fine jewelry"],
                 [14, "585", "58.5%", "Most US jewelry"],
-                [10, "417", "41.7%", "Durable jewelry"],
+                [10, "417", "41.7%", "Durable everyday jewelry"],
               ].map(([karat, mark, purity, use]) => (
                 <div className="purity-row" key={karat}>
                   <span className="karat-badge">
@@ -693,6 +984,48 @@ export default function GoldCalculator() {
                 Melt value is your benchmark—not necessarily what a buyer will pay. Refining,
                 testing, operating costs, and profit are deducted from the final offer.
               </p>
+
+              <div className="buyer-benchmarks">
+                <h4>TYPICAL PAYOUT BY BUYER TYPE</h4>
+                <div className="benchmark-row">
+                  <span>Direct Precious-Metal Refiner</span>
+                  <strong>85% – 95%</strong>
+                </div>
+                <div className="benchmark-row">
+                  <span>Coin &amp; Bullion Dealer</span>
+                  <strong>80% – 90%</strong>
+                </div>
+                <div className="benchmark-row">
+                  <span>Local Jeweler</span>
+                  <strong>75% – 85%</strong>
+                </div>
+                <div className="benchmark-row">
+                  <span>Pawn Shop</span>
+                  <strong>50% – 70%</strong>
+                </div>
+              </div>
+
+              <div className="pre-sale-checklist">
+                <h4>PRE-SALE CHECKLIST</h4>
+                {[
+                  "Weighed items separately at home in grams",
+                  "Sorted pieces by karat (10K, 14K, 18K, 22K)",
+                  "Checked if any stones or designer value apply",
+                  "Compared at least 3 offers in the calculator",
+                ].map((label, idx) => (
+                  <label key={label} className="checklist-item">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(checklist[idx])}
+                      onChange={(e) =>
+                        setChecklist((prev) => ({ ...prev, [idx]: e.target.checked }))
+                      }
+                    />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+
               <a className="text-link" href="#calculator">
                 Calculate before you sell <Icon name="arrow" size={17} />
               </a>
@@ -701,19 +1034,19 @@ export default function GoldCalculator() {
               {[
                 [
                   "Get at least three quotes",
-                  "Compare local jewelers, refiners, and reputable online buyers.",
+                  "Compare local jewelers, refiners, and reputable online buyers using the comparison tool above.",
                 ],
                 [
                   "Ask for the payout percentage",
-                  "A clear buyer should explain their offer as a percentage of melt value.",
+                  "A transparent buyer should explain their offer as a percentage of today's melt value.",
                 ],
                 [
                   "Separate by karat first",
-                  "Never let mixed 10K and 18K pieces be valued at one blended low rate.",
+                  "Never let mixed 10K and 18K pieces be weighed together and valued at one blended low rate.",
                 ],
                 [
-                  "Watch for fees",
-                  "Confirm shipping, assay, refining, and return fees before handing over your gold.",
+                  "Watch for hidden assay or mail fees",
+                  "Confirm shipping, insurance, refining, and return fees before handing over your gold.",
                 ],
               ].map((tip, index) => (
                 <article key={tip[0]}>
@@ -794,14 +1127,15 @@ export default function GoldCalculator() {
           <div>
             <h3>EXPLORE</h3>
             <a href="#calculator">Calculator</a>
+            <a href="#breakdown">Detailed breakdown</a>
+            <a href="#compare-offers">Buyer comparison</a>
             <a href="#prices">Live gold prices</a>
-            <a href="#guides">Purity guide</a>
-            <a href="#selling-guide">Selling guide</a>
           </div>
           <div>
-            <h3>COMPANY</h3>
-            <a href="#about">About</a>
-            <a href="#guides">Blog</a>
+            <h3>GUIDES</h3>
+            <a href="#guides">Purity guide</a>
+            <a href="#selling-guide">Selling guide</a>
+            <a href="#about">How it works</a>
             <a href="mailto:hello@scrapgoldcalculatorusa.com">Contact us</a>
           </div>
           <div>
