@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 type Unit = "g" | "dwt" | "oz";
 type Karat = 10 | 14 | 18 | 22 | 24;
@@ -195,7 +196,6 @@ export default function GoldCalculator() {
     checkedAt: null,
   });
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [calculated, setCalculated] = useState(false);
 
   const loadPrice = useCallback(async () => {
@@ -321,44 +321,7 @@ export default function GoldCalculator() {
 
   return (
     <div className="site-shell" id="top">
-      <header className="site-header">
-        <div className="container header-inner">
-          <Logo />
-          <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
-            <a href="#top" onClick={() => setMenuOpen(false)}>
-              Home
-            </a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>
-              About
-            </a>
-            <a href="#guides" onClick={() => setMenuOpen(false)}>
-              Purity Guide
-            </a>
-            <a href="#selling-guide" onClick={() => setMenuOpen(false)}>
-              Selling Guide
-            </a>
-            <a
-              className="button button-dark mobile-nav-cta"
-              href="#calculator"
-              onClick={() => setMenuOpen(false)}
-            >
-              Calculate now <Icon name="arrow" size={17} />
-            </a>
-          </nav>
-          <a className="button button-dark header-cta" href="#calculator">
-            Calculate now <Icon name="arrow" size={17} />
-          </a>
-          <button
-            type="button"
-            className="menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            <Icon name={menuOpen ? "close" : "menu"} size={25} />
-          </button>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero">
@@ -1115,43 +1078,7 @@ export default function GoldCalculator() {
         </section>
       </main>
 
-      <footer id="footer">
-        <div className="container footer-top">
-          <div className="footer-brand">
-            <Logo />
-            <p>
-              A clear, independent benchmark for anyone buying, selling, or learning about scrap
-              gold.
-            </p>
-          </div>
-          <div>
-            <h3>EXPLORE</h3>
-            <a href="#calculator">Calculator</a>
-            <a href="#breakdown">Detailed breakdown</a>
-            <a href="#compare-offers">Buyer comparison</a>
-            <a href="#prices">Live gold prices</a>
-          </div>
-          <div>
-            <h3>GUIDES</h3>
-            <a href="#guides">Purity guide</a>
-            <a href="#selling-guide">Selling guide</a>
-            <a href="#about">How it works</a>
-            <a href="mailto:hello@scrapgoldcalculatorusa.com">Contact us</a>
-          </div>
-          <div>
-            <h3>LEGAL</h3>
-            <a href="#footer">Privacy policy</a>
-            <a href="#footer">Terms of use</a>
-            <a href="#footer">Disclaimer</a>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <span suppressHydrationWarning>
-            © {new Date().getFullYear()} GoldWorth. All rights reserved.
-          </span>
-          <span>Built for clarity, not commissions.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
