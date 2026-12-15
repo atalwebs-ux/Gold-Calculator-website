@@ -190,3 +190,211 @@ export const DEFAULT_SEO_PAGES: SeoPageConfig[] = [
       "Send questions, feedback, or partnership inquiries to the GoldWorth team.",
   },
 ];
+
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface ReviewItem {
+  id: string;
+  name: string;
+  role: string;
+  rating: number;
+  title: string;
+  body: string;
+  date: string;
+  status: "approved" | "pending" | "rejected";
+}
+
+export interface GlobalSeoConfig {
+  siteName: string;
+  titleTemplate: string;
+  defaultTitle: string;
+  defaultDescription: string;
+  canonicalBaseUrl: string;
+  defaultOgImage: string;
+  twitterHandle: string;
+  twitterCardType: "summary_large_image" | "summary";
+  robotsDirective: string;
+  gscVerification: string;
+  ga4Id: string;
+}
+
+export interface PageSeoFull extends SeoPageConfig {
+  h1: string;
+  keywords: string;
+  canonical: string;
+  robots: string;
+  schemaType: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  ogAlt: string;
+  customSchemas: { id: string; label: string; json: string }[];
+}
+
+export const DEFAULT_CATEGORIES = [
+  "Purity Basics",
+  "Selling Strategy",
+  "Market Literacy",
+  "Jewelry Care",
+];
+
+export const DEFAULT_FAQS: FaqItem[] = [
+  {
+    id: "faq-1",
+    question: "How accurate is this scrap gold calculator?",
+    answer:
+      "The unit conversion and purity math are exact. Your final offer depends on professional karat testing, calibrated scale weight, and the buyer's payout percentage.",
+  },
+  {
+    id: "faq-2",
+    question: "What is the difference between melt value and buyer payout?",
+    answer:
+      "Melt value is 100% of the pure gold market value. Buyer payouts are typically 75%–90% of melt value after refining, testing, and dealer overhead.",
+  },
+  {
+    id: "faq-3",
+    question: "What if my gold has no hallmark stamp?",
+    answer:
+      "Do not guess. A jeweler or precious-metals buyer can verify purity non-destructively using an XRF analyzer or electronic/acid testing.",
+  },
+  {
+    id: "faq-4",
+    question: "Are diamonds or gemstones included in the estimate?",
+    answer:
+      "No. Weigh only the gold content when possible, as scrap buyers generally exclude non-gold stone weight from melt payouts.",
+  },
+  {
+    id: "faq-5",
+    question: "What do stamps like GP, GF, or HGE mean?",
+    answer:
+      "GP (Gold Plated), GF (Gold Filled), and HGE (Heavy Gold Electroplate) indicate a thin gold layer over base metal—not solid gold.",
+  },
+];
+
+export const DEFAULT_REVIEWS: ReviewItem[] = [
+  {
+    id: "rev-1",
+    name: "Elena R.",
+    role: "Jewelry Seller",
+    rating: 5,
+    title: "Helped me negotiate 86% of melt value",
+    body: "Used the buyer offer comparison before visiting three local jewelers. Knowing the exact 14K melt value saved me nearly $140.",
+    date: "Dec 08, 2026",
+    status: "approved",
+  },
+  {
+    id: "rev-2",
+    name: "David M.",
+    role: "Coin Collector",
+    rating: 5,
+    title: "Fast DWT to gram math",
+    body: "My local shop quotes in pennyweight, and this tool converts everything cleanly with live spot prices.",
+    date: "Dec 04, 2026",
+    status: "approved",
+  },
+  {
+    id: "rev-3",
+    name: "Sarah K.",
+    role: "Estate Seller",
+    rating: 5,
+    title: "Clear purity guide for old rings",
+    body: "The hallmark chart made it easy to separate 10K, 14K, and plated pieces before getting an appraisal.",
+    date: "Nov 29, 2026",
+    status: "approved",
+  },
+  {
+    id: "rev-4",
+    name: "Marcus T.",
+    role: "Small Refiner",
+    rating: 5,
+    title: "Transparent and accurate benchmark",
+    body: "I recommend sellers check their melt value here so they understand how refining margins work.",
+    date: "Nov 21, 2026",
+    status: "approved",
+  },
+];
+
+export const DEFAULT_GLOBAL_SEO: GlobalSeoConfig = {
+  siteName: "GoldWorth",
+  titleTemplate: "%s | GoldWorth",
+  defaultTitle: "Scrap Gold Calculator USA | Live Gold Value Estimate",
+  defaultDescription:
+    "Calculate your scrap gold melt value instantly with live XAU/USD market prices, unit conversions, and buyer offer comparisons.",
+  canonicalBaseUrl: "https://scrapgoldcalculatorusa.com",
+  defaultOgImage: "/favicon.png",
+  twitterHandle: "@goldworthusa",
+  twitterCardType: "summary_large_image",
+  robotsDirective: "index, follow",
+  gscVerification: "",
+  ga4Id: "",
+};
+
+export const DEFAULT_PAGE_SEO_FULL: PageSeoFull[] = DEFAULT_SEO_PAGES.concat([
+  {
+    path: "/privacy-policy",
+    label: "Privacy Policy",
+    title: "Privacy Policy | GoldWorth",
+    description: "Read how GoldWorth protects your privacy and handles calculator data.",
+  },
+  {
+    path: "/terms-and-conditions",
+    label: "Terms of Service",
+    title: "Terms of Service | GoldWorth",
+    description: "Terms and conditions governing the use of GoldWorth Scrap Gold Calculator.",
+  },
+  {
+    path: "/disclaimer",
+    label: "Disclaimer",
+    title: "Disclaimer | GoldWorth",
+    description: "Important valuation and market rate disclaimers for GoldWorth.",
+  },
+  {
+    path: "/cookie-policy",
+    label: "Cookie Policy",
+    title: "Cookie Policy | GoldWorth",
+    description: "Details on browser storage and cookies used by GoldWorth.",
+  },
+]).map((p) => ({
+  ...p,
+  h1: p.label === "Home (Calculator)" ? "Calculate Your Scrap Gold Value Instantly" : p.label,
+  keywords: "scrap gold calculator, gold melt value, 14k gold price per gram",
+  canonical: `https://scrapgoldcalculatorusa.com${p.path === "/" ? "" : p.path}`,
+  robots: "index, follow",
+  schemaType:
+    p.path === "/"
+      ? "WebApplication"
+      : p.path === "/faq"
+        ? "FAQPage"
+        : p.path === "/about-us"
+          ? "AboutPage"
+          : p.path === "/contact-us"
+            ? "ContactPage"
+            : p.path === "/blog"
+              ? "CollectionPage"
+              : "WebPage",
+  ogTitle: p.title,
+  ogDescription: p.description,
+  ogImage: "/favicon.png",
+  ogAlt: `${p.label} — GoldWorth`,
+  customSchemas: [
+    {
+      id: "schema-org",
+      label: "Organization",
+      json: JSON.stringify(
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "GoldWorth",
+          url: "https://scrapgoldcalculatorusa.com",
+        },
+        null,
+        2,
+      ),
+    },
+  ],
+}));
