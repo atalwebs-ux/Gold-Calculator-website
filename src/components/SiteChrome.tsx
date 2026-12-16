@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   const navItems = [
     { href: "/", label: "Home" },
-    { href: "/about-us", label: "About" },
+    { href: "/about", label: "About" },
     { href: "/how-it-works", label: "How It Works" },
     { href: "/blog", label: "Blog" },
     { href: "/faq", label: "FAQ" },
@@ -110,7 +110,7 @@ export function SiteFooter() {
         <div>
           <h3>RESOURCES &amp; COMPANY</h3>
           <Link href="/how-it-works">How it works</Link>
-          <Link href="/about-us">About us</Link>
+          <Link href="/about">About us</Link>
           <Link href="/blog">Blog &amp; Guides</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/contact-us">Contact us</Link>
@@ -118,7 +118,7 @@ export function SiteFooter() {
         <div>
           <h3>LEGAL</h3>
           <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms-and-conditions">Terms of Service</Link>
+          <Link href="/terms-conditions">Terms &amp; Conditions</Link>
           <Link href="/disclaimer">Disclaimer</Link>
           <Link href="/cookie-policy">Cookie Policy</Link>
         </div>

@@ -505,13 +505,13 @@ type CrawlResult = {
 
 const CRAWL_TARGETS: { path: string; group: CrawlResult["group"]; title: string }[] = [
   { path: "/", group: "core", title: "Scrap Gold Calculator USA" },
-  { path: "/about-us", group: "core", title: "About GoldWorth" },
+  { path: "/about", group: "core", title: "About GoldWorth" },
   { path: "/how-it-works", group: "core", title: "How It Works" },
   { path: "/blog", group: "guides", title: "Blog & Gold Guides" },
   { path: "/faq", group: "core", title: "Frequently Asked Questions" },
   { path: "/contact-us", group: "core", title: "Contact Us" },
   { path: "/privacy-policy", group: "legal", title: "Privacy Policy" },
-  { path: "/terms-and-conditions", group: "legal", title: "Terms of Service" },
+  { path: "/terms-conditions", group: "legal", title: "Terms & Conditions" },
   { path: "/disclaimer", group: "legal", title: "Disclaimer" },
   { path: "/cookie-policy", group: "legal", title: "Cookie Policy" },
   { path: "/api/gold-price", group: "system", title: "Live XAU/USD API Feed" },

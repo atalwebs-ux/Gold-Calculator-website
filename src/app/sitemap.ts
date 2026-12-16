@@ -5,13 +5,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://scrapgoldcalculatorusa.com";
   const staticRoutes = [
     "",
-    "/about-us",
+    "/about",
     "/how-it-works",
     "/blog",
     "/faq",
     "/contact-us",
     "/privacy-policy",
-    "/terms-and-conditions",
+    "/terms-conditions",
     "/disclaimer",
     "/cookie-policy",
   ];

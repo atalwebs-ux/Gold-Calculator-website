@@ -155,8 +155,8 @@ export const DEFAULT_SEO_PAGES: SeoPageConfig[] = [
       "Calculate your scrap gold value instantly with live gold prices, exact unit conversion, karat comparisons, and buyer offer tracking.",
   },
   {
-    path: "/about-us",
-    label: "About Us",
+    path: "/about",
+    label: "About",
     title: "About GoldWorth | Independent Scrap Gold Benchmark",
     description:
       "Learn how GoldWorth delivers transparent scrap gold melt values and buyer payout benchmarks.",
@@ -342,9 +342,9 @@ export const DEFAULT_PAGE_SEO_FULL: PageSeoFull[] = DEFAULT_SEO_PAGES.concat([
     description: "Read how GoldWorth protects your privacy and handles calculator data.",
   },
   {
-    path: "/terms-and-conditions",
-    label: "Terms of Service",
-    title: "Terms of Service | GoldWorth",
+    path: "/terms-conditions",
+    label: "Terms & Conditions",
+    title: "Terms & Conditions | GoldWorth",
     description: "Terms and conditions governing the use of GoldWorth Scrap Gold Calculator.",
   },
   {
@@ -370,7 +370,7 @@ export const DEFAULT_PAGE_SEO_FULL: PageSeoFull[] = DEFAULT_SEO_PAGES.concat([
       ? "WebApplication"
       : p.path === "/faq"
         ? "FAQPage"
-        : p.path === "/about-us"
+        : p.path === "/about"
           ? "AboutPage"
           : p.path === "/contact-us"
             ? "ContactPage"
