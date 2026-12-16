@@ -107,9 +107,9 @@ export function SiteFooter() {
         <div>
           <h3>CALCULATOR</h3>
           <Link href="/#calculator">Scrap Gold Calculator</Link>
-          <Link href="/#breakdown">Detailed Breakdown</Link>
-          <Link href="/#compare-offers">Buyer Comparison</Link>
           <Link href="/#prices">Live Gold Prices</Link>
+          <Link href="/#guides">Gold Purity Guide</Link>
+          <Link href="/#selling-guide">Selling Guide</Link>
         </div>
         <div>
           <h3>RESOURCES &amp; COMPANY</h3>

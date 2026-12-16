@@ -184,10 +184,6 @@ export default function GoldCalculator() {
   const [items, setItems] = useState<GoldItem[]>([
     { id: 1, label: "Gold item 1", weight: 10, unit: "g", karat: 14 },
   ]);
-  const [offers, setOffers] = useState<BuyerOffer[]>([
-    { id: 1, buyer: "Local Jeweler", amount: 380 },
-    { id: 2, buyer: "Online Refiner", amount: 405 },
-  ]);
   const [checklist, setChecklist] = useState<Record<number, boolean>>({});
   const [spotPrice, setSpotPrice] = useState(FALLBACK_SPOT);
   const [priceMeta, setPriceMeta] = useState<PriceMeta>({
@@ -261,31 +257,6 @@ export default function GoldCalculator() {
     };
   }, [items, spotPrice]);
 
-  const evaluatedOffers = useMemo(() => {
-    const melt = calculation.value;
-    const enriched = offers.map((offer) => {
-      const amount = Math.max(0, offer.amount || 0);
-      const pct = melt > 0 ? (amount / melt) * 100 : 0;
-      const diff = amount - melt;
-      let rating: "strong" | "fair" | "low" = "low";
-      let ratingLabel = "Below market";
-      if (pct >= 88) {
-        rating = "strong";
-        ratingLabel = "Strong offer";
-      } else if (pct >= 75) {
-        rating = "fair";
-        ratingLabel = "Fair range";
-      }
-      return { ...offer, amount, pct, diff, rating, ratingLabel };
-    });
-
-    const maxAmount = Math.max(...enriched.map((o) => o.amount), 0);
-    return enriched.map((o) => ({
-      ...o,
-      isBest: maxAmount > 0 && o.amount === maxAmount,
-    }));
-  }, [offers, calculation.value]);
-
   const updateItem = (id: number, field: keyof GoldItem, value: string | number) => {
     setItems((current) =>
       current.map((item) => (item.id === id ? { ...item, [field]: value } : item)),
@@ -299,17 +270,6 @@ export default function GoldCalculator() {
       ...items,
       { id: nextId, label: `Gold item ${nextId}`, weight: 5, unit: "g", karat: 14 },
     ]);
-  };
-
-  const updateOffer = (id: number, field: keyof BuyerOffer, value: string | number) => {
-    setOffers((current) =>
-      current.map((offer) => (offer.id === id ? { ...offer, [field]: value } : offer)),
-    );
-  };
-
-  const addOffer = () => {
-    const nextId = Math.max(...offers.map((offer) => offer.id), 0) + 1;
-    setOffers([...offers, { id: nextId, buyer: `Buyer ${nextId}`, amount: 0 }]);
   };
 
   const calculate = () => {
@@ -533,178 +493,6 @@ export default function GoldCalculator() {
                     Why is the payout lower? <Icon name="arrow" size={15} />
                   </a>
                 </aside>
-              </div>
-
-              <div className="breakdown-panel" id="breakdown">
-                <div className="subpanel-head">
-                  <div>
-                    <span className="section-kicker">DETAILED BREAKDOWN</span>
-                    <h3>Item-by-item melt calculation</h3>
-                  </div>
-                  <div className="breakdown-summary-pills">
-                    <span>
-                      Gross: <strong>{calculation.grossGrams.toFixed(2)} g</strong>
-                    </span>
-                    <span>
-                      Pure: <strong>{calculation.pureGrams.toFixed(2)} g</strong>
-                    </span>
-                    <span>
-                      Avg Purity: <strong>{calculation.avgPurityPct.toFixed(1)}%</strong>
-                    </span>
-                  </div>
-                </div>
-
-                <div className="breakdown-table-wrap">
-                  <table className="breakdown-table">
-                    <thead>
-                      <tr>
-                        <th>Item</th>
-                        <th>Input</th>
-                        <th>Gross (g)</th>
-                        <th>Karat &amp; Purity</th>
-                        <th>Pure Gold (g)</th>
-                        <th>Melt Value</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {calculation.lines.map((line, idx) => (
-                        <tr key={line.id}>
-                          <th>Item 0{idx + 1}</th>
-                          <td>
-                            {line.weight || 0} {line.unit}
-                          </td>
-                          <td>{line.grossGrams.toFixed(3)} g</td>
-                          <td>
-                            {line.karat}K ({line.purityPct.toFixed(1)}%)
-                          </td>
-                          <td>{line.pureGrams.toFixed(3)} g</td>
-                          <td className="value-cell">{money(line.value)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                    <tfoot>
-                      <tr>
-                        <th>Total ({calculation.lines.length} items)</th>
-                        <td>—</td>
-                        <td>{calculation.grossGrams.toFixed(3)} g</td>
-                        <td>{calculation.avgPurityPct.toFixed(1)}% avg</td>
-                        <td>{calculation.pureGrams.toFixed(3)} g</td>
-                        <td className="value-cell">{money(calculation.value)}</td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-
-                <div className="breakdown-mobile-cards">
-                  {calculation.lines.map((line, idx) => (
-                    <div className="breakdown-mobile-card" key={line.id}>
-                      <div className="breakdown-mobile-top">
-                        <strong>Item 0{idx + 1}</strong>
-                        <span>{money(line.value)}</span>
-                      </div>
-                      <div className="breakdown-mobile-meta">
-                        <span>
-                          Input: {line.weight || 0} {line.unit} ({line.grossGrams.toFixed(2)} g)
-                        </span>
-                        <span>
-                          {line.karat}K · {line.purityPct.toFixed(1)}% · Pure{" "}
-                          {line.pureGrams.toFixed(3)} g
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="offers-panel" id="compare-offers">
-                <div className="subpanel-head">
-                  <div>
-                    <span className="section-kicker">BUYER OFFER COMPARISON</span>
-                    <h3>Compare quotes against melt value</h3>
-                    <p className="subpanel-desc">
-                      Enter offers from local jewelers, pawn shops, or refiners to see who pays
-                      the highest percentage of your gold’s melt value.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="offers-grid">
-                  {evaluatedOffers.map((offer, idx) => (
-                    <div
-                      className={offer.isBest ? "offer-card best" : "offer-card"}
-                      key={offer.id}
-                    >
-                      <div className="offer-card-top">
-                        <span className={`offer-badge ${offer.rating}`}>
-                          {offer.isBest ? "Best Offer · " : ""}
-                          {offer.ratingLabel}
-                        </span>
-                        {offers.length > 1 && (
-                          <button
-                            type="button"
-                            className="offer-remove"
-                            onClick={() =>
-                              setOffers(offers.filter((current) => current.id !== offer.id))
-                            }
-                            aria-label={`Remove buyer offer ${idx + 1}`}
-                          >
-                            <Icon name="trash" size={15} />
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="offer-inputs">
-                        <label>
-                          <span>Buyer name</span>
-                          <input
-                            type="text"
-                            value={offer.buyer}
-                            placeholder="e.g. Local Jeweler"
-                            onChange={(e) => updateOffer(offer.id, "buyer", e.target.value)}
-                          />
-                        </label>
-                        <label>
-                          <span>Offered ($)</span>
-                          <input
-                            type="number"
-                            inputMode="decimal"
-                            min="0"
-                            step="1"
-                            value={offer.amount}
-                            onChange={(e) => {
-                              const parsed = Number(e.target.value);
-                              updateOffer(
-                                offer.id,
-                                "amount",
-                                Number.isFinite(parsed) ? parsed : 0,
-                              );
-                            }}
-                          />
-                        </label>
-                      </div>
-
-                      <div className="offer-metrics">
-                        <div>
-                          <small>% of Melt</small>
-                          <strong>{offer.pct.toFixed(1)}%</strong>
-                        </div>
-                        <div>
-                          <small>vs Melt Value</small>
-                          <strong className={offer.diff >= 0 ? "pos" : "neg"}>
-                            {offer.diff >= 0 ? "+" : ""}
-                            {money(offer.diff)}
-                          </strong>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {offers.length < 4 && (
-                  <button type="button" className="add-item" onClick={addOffer}>
-                    <Icon name="plus" size={18} /> Add another buyer quote
-                  </button>
-                )}
               </div>
             </div>
           </div>
@@ -1175,8 +963,8 @@ export default function GoldCalculator() {
                   ))}
                 </div>
 
-                <a className="text-link mt-4" href="#compare-offers">
-                  Compare buyer offers now <Icon name="arrow" size={16} />
+                <a className="text-link mt-4" href="#calculator">
+                  Calculate your gold value <Icon name="arrow" size={16} />
                 </a>
               </div>
             </div>
