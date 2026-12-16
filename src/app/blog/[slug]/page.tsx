@@ -27,10 +27,10 @@ export default function BlogPostPage() {
   const post = posts.find((p) => p.slug === params?.slug) || DEFAULT_BLOG_POSTS[0];
 
   return (
-    <div className="site-shell">
+    <div className="site-shell sc-page">
       <SiteHeader />
-      <main className="subpage-main">
-        <section className="subpage-hero">
+      <main>
+        <section className="sc-hero">
           <div className="container">
             <Breadcrumbs
               items={[
@@ -39,26 +39,28 @@ export default function BlogPostPage() {
                 { label: post.category },
               ]}
             />
-            <span className="section-kicker light">{post.category.toUpperCase()}</span>
+            <span className="sc-pill">{post.category.toUpperCase()}</span>
             <h1>{post.title}</h1>
-            <p className="subpage-lead">
+            <p className="sc-hero-lead">
               {post.date} · {post.readTime} · By {post.author}
             </p>
           </div>
         </section>
 
-        <section className="subpage-section">
+        <section className="sc-band-1">
           <div className="container">
-            <article className="subpage-card article-body">
+            <article className="sc-outer-card article-body">
               <p className="article-excerpt">{post.excerpt}</p>
               {post.content.map((para, i) => (
-                <p key={i}>{para}</p>
+                <p key={i} style={{ marginTop: "14px", color: "#475569", lineHeight: 1.75 }}>
+                  {para}
+                </p>
               ))}
               <div className="article-actions">
-                <Link href="/blog" className="text-link">
+                <Link href="/blog" className="sc-read-btn">
                   ← Back to all guides
                 </Link>
-                <Link href="/#calculator" className="button button-dark">
+                <Link href="/#calculator" className="sc-btn-primary">
                   Calculate Your Gold
                 </Link>
               </div>

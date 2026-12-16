@@ -10,34 +10,34 @@ export const metadata: Metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <div className="site-shell">
+    <div className="site-shell sc-page">
       <SiteHeader />
-      <main className="subpage-main">
-        <section className="subpage-hero">
+      <main>
+        <section className="sc-hero">
           <div className="container">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "How It Works" }]} />
-            <span className="section-kicker light">METHODOLOGY</span>
+            <span className="sc-pill">METHODOLOGY</span>
             <h1>How Our Scrap Gold Calculator Works</h1>
-            <p className="subpage-lead">
-              Every estimate follows standard precious-metals industry formulas—no hidden spreads,
-              blended rates, or guesswork.
+            <p className="sc-hero-lead">
+              Every estimate follows standard gold-market formulas—converting weight to grams,
+              applying karat purity, and multiplying by the live 24K spot price per gram.
             </p>
           </div>
         </section>
 
-        <section className="subpage-section">
+        <section className="sc-band-1">
           <div className="container">
-            <div className="subpage-card">
-              <span className="section-kicker">STEP-BY-STEP MATH</span>
+            <div className="sc-outer-card">
+              <span className="sc-pill">EXACT CONVERSIONS</span>
               <h2>1. Live Market Spot Price Per Gram</h2>
               <p>
                 Global gold prices are quoted per <strong>troy ounce</strong> (31.1034768 grams),
-                not a standard kitchen ounce (28.3495 grams). Our API route{" "}
-                <code>/api/gold-price</code> verifies the latest XAU/USD rate and divides it by{" "}
-                <code>31.1034768</code> to find the exact 24K price per gram.
+                not a standard kitchen ounce (28.3495 grams). Our <code>/api/gold-price</code>{" "}
+                route verifies the latest XAU/USD spot rate and divides it by{" "}
+                <code>31.1034768</code> for the 24K price per gram.
               </p>
-              <h2 className="mt-6">2. Unit &amp; Purity Conversion</h2>
-              <div className="price-table-wrap">
+
+              <div className="price-table-wrap mt-6">
                 <table>
                   <thead>
                     <tr>
@@ -59,7 +59,7 @@ export default function HowItWorksPage() {
                     </tr>
                     <tr>
                       <th>Troy Ounce (oz t)</th>
-                      <td>Global bullion standard</td>
+                      <td>Global gold standard</td>
                       <td>× 31.1034768 g</td>
                     </tr>
                     <tr>
@@ -71,9 +71,13 @@ export default function HowItWorksPage() {
                 </table>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="subpage-card mt-6">
-              <span className="section-kicker">COMMON QUESTIONS</span>
+        <section className="sc-band-2">
+          <div className="container">
+            <div className="sc-outer-card">
+              <span className="sc-pill">COMMON QUESTIONS</span>
               <h2>Methodology FAQ</h2>
               <div className="accordions mt-4">
                 <details open>
@@ -94,7 +98,7 @@ export default function HowItWorksPage() {
                   </summary>
                   <p>
                     No. 14K yellow, white, and rose gold all contain 58.5% pure gold. Only the
-                    remaining 41.5% alloy metals differ.
+                    remaining alloys differ.
                   </p>
                 </details>
                 <details>
@@ -109,11 +113,18 @@ export default function HowItWorksPage() {
                 </details>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="subpage-cta-box">
-              <h3>Test your pieces with live market pricing</h3>
-              <Link href="/#calculator" className="button button-dark">
-                Calculate My Gold Value
+        <section className="sc-band-cta">
+          <div className="container">
+            <div className="sc-dark-cta">
+              <div>
+                <h2>Test your gold pieces with live market pricing</h2>
+                <p>Calculate itemized melt values and compare buyer offers instantly.</p>
+              </div>
+              <Link href="/#calculator" className="sc-btn-white">
+                Calculate My Gold Value →
               </Link>
             </div>
           </div>

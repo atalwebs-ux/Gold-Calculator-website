@@ -19,7 +19,7 @@ export default function ContactUsPage() {
       id: Date.now().toString(),
       name: name.trim(),
       email: email.trim(),
-      subject: subject.trim() || "General Inquiry",
+      subject: subject.trim() || "General inquiry",
       message: message.trim(),
       createdAt: new Date().toISOString(),
       read: false,
@@ -29,7 +29,7 @@ export default function ContactUsPage() {
       const existing = JSON.parse(localStorage.getItem("gw_contact_messages") || "[]");
       localStorage.setItem("gw_contact_messages", JSON.stringify([entry, ...existing]));
     } catch {
-      // ignore storage errors
+      // ignore
     }
 
     setSubmitted(true);
@@ -40,102 +40,99 @@ export default function ContactUsPage() {
   };
 
   return (
-    <div className="site-shell">
+    <div className="site-shell sc-page">
       <SiteHeader />
-      <main className="subpage-main">
-        <section className="subpage-hero">
+      <main>
+        <section className="sc-hero">
           <div className="container">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
-            <span className="section-kicker light">GET IN TOUCH</span>
+            <span className="sc-pill">GET IN TOUCH</span>
             <h1>Contact Us – Your Feedback Matters</h1>
-            <p className="subpage-lead">
-              Have a question about gold purity, spot pricing, or a feature suggestion? Send us a
-              message anytime.
+            <p className="sc-hero-lead">
+              Have a question about gold purity, live spot pricing, or a feature suggestion? Send
+              us a note anytime.
             </p>
           </div>
         </section>
 
-        <section className="subpage-section">
-          <div className="container subpage-grid-2">
-            <div className="subpage-card">
-              <span className="section-kicker">START A CONVERSATION</span>
-              <h2>How We Can Help</h2>
+        <section className="sc-contact-layout">
+          <aside className="sc-contact-aside">
+            <div>
+              <div className="sc-aside-icon">✉️</div>
+              <h2>Start a conversation</h2>
               <p>
-                Whether you noticed a hallmark question, want to suggest a new karat unit, or have
-                feedback on the buyer comparison tool, we read every inquiry.
+                Whether you noticed a hallmark question, want to suggest a calculator feature, or
+                have feedback on buyer offer comparisons, our team reads every message.
               </p>
-              <div className="contact-info-box">
-                <div>
-                  <small>DIRECT EMAIL</small>
-                  <strong>hello@scrapgoldcalculatorusa.com</strong>
-                </div>
-                <div>
-                  <small>RESPONSE TIME</small>
-                  <strong>Within 1–2 business days</strong>
-                </div>
-              </div>
-              <h3 className="mt-6">What Happens After You Send a Message?</h3>
-              <ul className="subpage-list">
-                <li>Your message is logged securely for our editorial &amp; product team.</li>
-                <li>We review calculator suggestions and spot-feed questions daily.</li>
-                <li>We never share or sell your email address.</li>
-              </ul>
             </div>
+            <div className="sc-aside-note">
+              <strong>Direct Email:</strong> hello@scrapgoldcalculatorusa.com
+              <br />
+              Typical response time: 1–2 business days.
+            </div>
+          </aside>
 
-            <div className="subpage-card">
-              <span className="section-kicker">MESSAGE FORM</span>
-              <h2>Send Us a Note</h2>
-              {submitted && (
-                <div className="form-success-banner">
-                  Thank you! Your message has been sent and logged for review.
-                </div>
-              )}
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <label>
-                  <span>Your Name</span>
-                  <input
-                    type="text"
-                    required
-                    placeholder="John Doe"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </label>
-                <label>
-                  <span>Email Address</span>
-                  <input
-                    type="email"
-                    required
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </label>
-                <label>
-                  <span>Subject</span>
-                  <input
-                    type="text"
-                    placeholder="Calculator feedback, hallmark question..."
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                  />
-                </label>
-                <label>
-                  <span>Message</span>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder="Write your message here..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                  />
-                </label>
-                <button type="submit" className="calculate-button">
-                  Send Message
-                </button>
-              </form>
-            </div>
-          </div>
+          <form className="sc-contact-form" onSubmit={handleSubmit}>
+            {submitted && (
+              <div className="form-success-banner">
+                Thank you! Your message has been sent and logged for review.
+              </div>
+            )}
+            <label>
+              <span>Your Name</span>
+              <input
+                type="text"
+                required
+                placeholder="John Doe"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </label>
+            <label>
+              <span>Email Address</span>
+              <input
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </label>
+            <label>
+              <span>Subject</span>
+              <input
+                type="text"
+                placeholder="Calculator feedback, hallmark question..."
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+              />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea
+                rows={4}
+                required
+                placeholder="Write your message here..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+            </label>
+            <button type="submit" className="sc-btn-primary" style={{ justifySelf: "start" }}>
+              Send Message
+            </button>
+          </form>
+        </section>
+
+        <section className="sc-contact-after">
+          <span className="sc-pill">RESPONSE PROCESS</span>
+          <h2 className="mt-4" style={{ fontSize: "22px", fontWeight: 800 }}>
+            What Happens After You Send a Message?
+          </h2>
+          <p className="mt-2" style={{ color: "#587083", fontSize: "14.5px", lineHeight: 1.7 }}>
+            Your inquiry is routed directly to our editorial &amp; product inbox (visible in the
+            Admin Inquiries tab). We never sell or share your email address with gold buyers or
+            third-party marketers.
+          </p>
         </section>
       </main>
       <SiteFooter />

@@ -20,6 +20,7 @@ export function Logo() {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isSubpage = pathname !== "/";
 
   const navItems = [
     { href: "/", label: "Home" },
@@ -31,7 +32,7 @@ export function SiteHeader() {
   ];
 
   return (
-    <header className="site-header">
+    <header className={isSubpage ? "site-header sc-header" : "site-header"}>
       <div className="container header-inner">
         <Logo />
         <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
@@ -91,8 +92,11 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const isSubpage = pathname !== "/";
+
   return (
-    <footer id="footer">
+    <footer id="footer" className={isSubpage ? "sc-footer" : undefined}>
       <div className="container footer-top">
         <div className="footer-brand">
           <Logo />

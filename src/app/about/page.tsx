@@ -10,79 +10,107 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="site-shell">
+    <div className="site-shell sc-page">
       <SiteHeader />
-      <main className="subpage-main">
-        <section className="subpage-hero">
+      <main>
+        <section className="sc-hero">
           <div className="container">
-            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-            <span className="section-kicker light">ABOUT GOLDWORTH</span>
-            <h1>Built for Clarity Before You Sell Your Gold.</h1>
-            <p className="subpage-lead">
-              GoldWorth is an independent scrap gold valuation tool designed to give sellers the
-              exact market math before visiting a jeweler, refiner, or pawn shop.
+            <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
+            <span className="sc-pill">THE GOLDWORTH DIFFERENCE</span>
+            <h1>About GoldWorth</h1>
+            <p className="sc-hero-lead">
+              GoldWorth is an independent scrap gold valuation tool built to give sellers exact
+              live-market melt math and transparent buyer offer comparisons before they sell.
             </p>
           </div>
         </section>
 
-        <section className="subpage-section">
-          <div className="container subpage-grid-2">
-            <div className="subpage-card">
-              <span className="section-kicker">OUR MISSION</span>
+        <section className="sc-band-1">
+          <div className="container">
+            <div className="sc-outer-card">
+              <span className="sc-pill">OUR COMMITMENTS</span>
               <h2>What Drives GoldWorth Forward</h2>
               <p>
-                Most gold sellers walk into a shop without knowing their pure gold weight or today’s
-                live spot price per gram. That information gap often leads to accepting 50%–65% of
-                melt value when fair buyers pay 80%–90%.
+                Most gold sellers walk into a shop without knowing their pure gold weight or
+                today&apos;s live XAU/USD price per gram. We close that gap with clear, real-time
+                math.
               </p>
-              <p>
-                We built GoldWorth with zero commissions, zero sign-up walls, and transparent
-                troy-ounce math so every seller can benchmark offers in seconds.
-              </p>
-            </div>
-            <div className="subpage-card">
-              <span className="section-kicker">INDEPENDENCE</span>
-              <h2>Trust Begins With Transparency</h2>
-              <p>
-                We do not buy gold, run pawn shops, or take referral fees from dealers. Every
-                calculation uses live XAU/USD market feeds with clear timestamps and purity ratios.
-              </p>
-              <ul className="subpage-list">
-                <li>Live XAU/USD market spot verification</li>
-                <li>Exact gram, pennyweight (DWT), and troy ounce math</li>
-                <li>Side-by-side buyer offer comparison</li>
-              </ul>
+              <div className="sc-grid-2">
+                <div className="sc-ice-card">
+                  <div className="sc-icon-circle">🎯</div>
+                  <h3>Our Mission</h3>
+                  <p>
+                    Empower everyday jewelry and gold sellers with instant, zero-commission melt
+                    value calculations based on live spot prices.
+                  </p>
+                </div>
+                <div className="sc-ice-card">
+                  <div className="sc-icon-circle">🔍</div>
+                  <h3>Our Vision</h3>
+                  <p>
+                    Make precious-metal pricing easy to understand—from 10K to 24K hallmarks,
+                    pennyweight conversions, and dealer payout spreads.
+                  </p>
+                </div>
+                <div className="sc-mint-card">
+                  <div className="sc-icon-circle green">✓</div>
+                  <h3>Our Purpose — Fast · Simple · Transparent</h3>
+                  <p>
+                    We do not buy gold, run pawn shops, or take referral fees. Every calculation is
+                    100% independent and private in your browser.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="subpage-section alt-bg">
+        <section className="sc-band-2">
           <div className="container">
-            <div className="section-heading centered">
-              <span className="section-kicker">3 SIMPLE STEPS</span>
-              <h2>Your Gold Estimate in Seconds</h2>
+            <div className="sc-outer-card">
+              <span className="sc-pill">SIMPLE PROCESS</span>
+              <h2>Your Gold Valuation in 3 Simple Steps</h2>
+              <div className="sc-grid-3">
+                <div className="sc-ice-card" style={{ textAlign: "center" }}>
+                  <div className="sc-step-icon">⚖️</div>
+                  <span className="sc-step-pill">STEP 01</span>
+                  <h3>Enter Gold Weight</h3>
+                  <p>Weigh your gold items in grams, pennyweight (DWT), or troy ounces.</p>
+                </div>
+                <div className="sc-ice-card" style={{ textAlign: "center" }}>
+                  <div className="sc-step-icon">✨</div>
+                  <span className="sc-step-pill">STEP 02</span>
+                  <h3>Select Gold Purity</h3>
+                  <p>Choose 10K, 14K, 18K, 22K, or 24K matching the hallmark stamp.</p>
+                </div>
+                <div className="sc-ice-card" style={{ textAlign: "center" }}>
+                  <div className="sc-step-icon">📊</div>
+                  <span className="sc-step-pill">STEP 03</span>
+                  <h3>Compare Offers</h3>
+                  <p>Review your live melt value and benchmark multiple buyer quotes instantly.</p>
+                </div>
+              </div>
+              <div className="mt-6" style={{ textAlign: "center" }}>
+                <Link href="/how-it-works" className="sc-pill-green">
+                  Explore Full Methodology →
+                </Link>
+              </div>
             </div>
-            <div className="steps">
-              <article className="step">
-                <span className="step-number">01</span>
-                <h3>Weigh Your Items</h3>
-                <p>Enter weight in grams, pennyweights (DWT), or troy ounces for each piece.</p>
-              </article>
-              <article className="step">
-                <span className="step-number">02</span>
-                <h3>Select Karat Purity</h3>
-                <p>Pick 10K, 14K, 18K, 22K, or 24K based on the hallmark stamp on your item.</p>
-              </article>
-              <article className="step">
-                <span className="step-number">03</span>
-                <h3>Compare Real Offers</h3>
-                <p>Review your itemized melt value and benchmark dealer quotes side-by-side.</p>
-              </article>
-            </div>
-            <div className="subpage-cta-box">
-              <h3>Ready to check what your gold is worth today?</h3>
-              <Link href="/#calculator" className="button button-dark">
-                Open Scrap Gold Calculator
+          </div>
+        </section>
+
+        <section className="sc-band-cta">
+          <div className="container">
+            <div className="sc-dark-cta">
+              <div>
+                <h2>Ready to check what your gold is worth today?</h2>
+                <p>
+                  Get live XAU/USD melt values, itemized breakdowns, and buyer offer comparisons in
+                  seconds.
+                </p>
+              </div>
+              <Link href="/#calculator" className="sc-btn-white">
+                Open Scrap Gold Calculator →
               </Link>
             </div>
           </div>

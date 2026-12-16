@@ -21,7 +21,7 @@ export default function BlogDirectory() {
         }
       }
     } catch {
-      // fallback to defaults
+      // ignore
     }
   }, []);
 
@@ -40,55 +40,73 @@ export default function BlogDirectory() {
 
   return (
     <>
-      <div className="blog-controls">
-        <div className="blog-filters" role="tablist" aria-label="Blog topics">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={category === cat ? "filter-pill active" : "filter-pill"}
-              onClick={() => setCategory(cat)}
-            >
-              {cat}
-            </button>
-          ))}
+      <section className="sc-blog-hero">
+        <div className="container">
+          <span className="sc-pill">GOLD GUIDES &amp; RESOURCES</span>
+          <h1>Smarter Gold Selling Guides</h1>
+          <p>
+            Practical guides on gold hallmarks, unit conversions, and maximizing scrap gold
+            payouts.
+          </p>
+          <div className="sc-blog-search-bar">
+            <span className="sc-search-bubble" aria-hidden="true">
+              🔍
+            </span>
+            <input
+              type="search"
+              placeholder="Search gold guides, hallmarks, or selling tips..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search blog articles"
+            />
+            <span className="sc-guide-count">{posts.length} guides</span>
+          </div>
         </div>
-        <input
-          type="search"
-          className="blog-search"
-          placeholder="Search guides..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search blog articles"
-        />
-      </div>
+      </section>
 
-      {filtered.length === 0 ? (
-        <div className="subpage-card mt-6">
-          <p>No guides matched your search. Try another keyword or reset filters.</p>
+      <section className="sc-band-1">
+        <div className="container">
+          <div className="sc-cat-pills" role="tablist" aria-label="Blog topics">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={category === cat ? "sc-cat-pill active" : "sc-cat-pill"}
+                onClick={() => setCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {filtered.length === 0 ? (
+            <div className="sc-outer-card">
+              <p>No guides matched your search. Try another keyword or reset filters.</p>
+            </div>
+          ) : (
+            <div className="sc-post-grid">
+              {filtered.map((post) => (
+                <article className="sc-post-card" key={post.id}>
+                  <div className="blog-card-meta">
+                    <span className="sc-post-cat">{post.category}</span>
+                    <span>{post.readTime}</span>
+                  </div>
+                  <h2>{post.title}</h2>
+                  <p>{post.excerpt}</p>
+                  <div className="sc-post-footer">
+                    <small style={{ color: "#6c8696" }}>
+                      {post.date} · {post.author}
+                    </small>
+                    <Link href={`/blog/${post.slug}`} className="sc-read-btn">
+                      Read Full Guide →
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="blog-grid">
-          {filtered.map((post) => (
-            <article className="blog-card" key={post.id}>
-              <div className="blog-card-meta">
-                <span className="blog-cat">{post.category}</span>
-                <span>{post.readTime}</span>
-              </div>
-              <h2>{post.title}</h2>
-              <p>{post.excerpt}</p>
-              <div className="blog-card-footer">
-                <small>
-                  {post.date} · {post.author}
-                </small>
-                <Link href={`/blog/${post.slug}`} className="text-link">
-                  Read Full Guide →
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
+      </section>
     </>
   );
 }
