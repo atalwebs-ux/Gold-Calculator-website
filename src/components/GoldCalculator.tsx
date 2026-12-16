@@ -833,9 +833,9 @@ export default function GoldCalculator() {
                 Understand the metal.
               </h2>
               <p className="lead">
-                A karat mark tells you how much of an item is pure gold. The rest is alloy—usually
-                silver, copper, zinc, or palladium—added for strength and color (yellow, white, or
-                rose gold all share the same pure gold content at a given karat).
+                A karat mark tells you how much of an item is pure gold. The rest is strengthening
+                base alloys—added for durability and color (yellow, white, or rose gold all share the
+                same pure gold content at a given karat).
               </p>
               <div className="purity-note">
                 <Icon name="spark" size={22} />
@@ -852,7 +852,7 @@ export default function GoldCalculator() {
                   <span>GP (Gold Plated)</span>
                   <span>GF (Gold Filled)</span>
                   <span>GEP / HGE (Electroplated)</span>
-                  <span>925 (Sterling Silver)</span>
+                  <span>RGP (Rolled Gold Plate)</span>
                 </div>
               </div>
             </div>
@@ -951,7 +951,7 @@ export default function GoldCalculator() {
               <div className="buyer-benchmarks">
                 <h4>TYPICAL PAYOUT BY BUYER TYPE</h4>
                 <div className="benchmark-row">
-                  <span>Direct Precious-Metal Refiner</span>
+                  <span>Direct Gold Refiner</span>
                   <strong>85% – 95%</strong>
                 </div>
                 <div className="benchmark-row">
@@ -1043,7 +1043,7 @@ export default function GoldCalculator() {
                 ],
                 [
                   "What if my gold has no hallmark?",
-                  "Do not guess if value matters. A jeweler or precious-metals buyer can test unmarked pieces using acid, electronic, or X-ray fluorescence methods.",
+                  "Do not guess if value matters. A jeweler or gold buyer can test unmarked pieces using acid, electronic, or X-ray fluorescence methods.",
                 ],
                 [
                   "Are gemstones included in the estimate?",

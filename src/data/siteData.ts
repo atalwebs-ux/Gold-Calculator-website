@@ -43,7 +43,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     content: [
       "Every solid gold piece sold in the US or Europe typically carries a fineness stamp or karat mark. Understanding these numbers prevents you from underpricing 18K jewelry or mistaking gold-plated items for solid gold.",
       "Common solid gold marks include 10K (417 = 41.7% pure gold), 14K (585 = 58.5% pure gold), 18K (750 = 75.0% pure gold), 22K (916 = 91.6% pure gold), and 24K (999 = 99.9% pure gold).",
-      "Be cautious of stamps such as GP (Gold Plated), GF (Gold Filled), HGE (Heavy Gold Electroplate), and 925 (Sterling Silver). These contain minimal or zero solid gold melt value.",
+      "Be cautious of stamps such as GP (Gold Plated), GF (Gold Filled), HGE (Heavy Gold Electroplate), and RGP (Rolled Gold Plate). These contain minimal or zero solid gold melt value.",
     ],
     seoTitle: "How to Read Gold Hallmarks (417, 585, 750, 999) | GoldWorth",
     seoDescription:
@@ -61,7 +61,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "Understand refining fees, assay testing, and dealer margins so you can negotiate closer to 85%–90% of true melt value.",
     content: [
       "Melt value represents 100% of the pure gold content inside your item multiplied by the live spot price per gram. No buyer pays 100% of melt value because they incur refining, assaying, insurance, and operating costs.",
-      "Direct precious-metal refiners and reputable bullion dealers typically pay 80% to 95% of melt value. Local jewelers often range from 75% to 85%, while pawn shops may offer 50% to 70%.",
+      "Direct gold refiners and reputable bullion dealers typically pay 80% to 95% of melt value. Local jewelers often range from 75% to 85%, while pawn shops may offer 50% to 70%.",
       "Always separate your jewelry by karat before requesting quotes. Mixed lots weighed together are frequently priced at the lowest karat in the pile.",
     ],
     seoTitle: "Melt Value vs Buyer Payout Explained | GoldWorth",
@@ -77,7 +77,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     date: "Dec 01, 2026",
     author: "GoldWorth Editorial",
     excerpt:
-      "Precious metals use troy weights, not kitchen ounces. Here is the exact math dealers use at the counter.",
+      "Gold is weighed in troy units, not kitchen ounces. Here is the exact math dealers use at the counter.",
     content: [
       "Unlike everyday food or postal scales that use avoirdupois ounces (28.35 grams), gold is traded globally in troy ounces (31.1035 grams).",
       "Many US jewelers and pawn shops weigh scrap gold in pennyweights (DWT). One troy ounce equals exactly 20 pennyweights, meaning 1 DWT = 1.55517 grams.",
@@ -118,7 +118,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "Color comes from the alloy metals, not the gold content. Compare 14K yellow, white, and rose gold melt values.",
     content: [
       "14K yellow gold, 14K white gold, and 14K rose gold all contain the exact same 58.5% pure gold by weight.",
-      "The remaining 41.5% consists of different alloy metals: copper and silver for yellow gold, palladium or nickel for white gold, and higher copper ratios for rose gold.",
+      "The remaining 41.5% consists of goldsmith alloys tailored for yellow, white, or rose gold finishes.",
       "Because scrap payouts are based strictly on pure gold content, color does not lower your melt value.",
     ],
     seoTitle: "White Gold vs Rose Gold vs Yellow Gold Scrap Value | GoldWorth",
@@ -260,7 +260,7 @@ export const DEFAULT_FAQS: FaqItem[] = [
     id: "faq-3",
     question: "What if my gold has no hallmark stamp?",
     answer:
-      "Do not guess. A jeweler or precious-metals buyer can verify purity non-destructively using an XRF analyzer or electronic/acid testing.",
+      "Do not guess. A jeweler or gold buyer can verify purity non-destructively using an XRF analyzer or electronic/acid testing.",
   },
   {
     id: "faq-4",
