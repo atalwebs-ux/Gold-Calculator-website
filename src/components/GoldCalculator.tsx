@@ -857,6 +857,14 @@ export default function GoldCalculator() {
               </p>
             </div>
 
+            <div className="purity-visual-banner">
+              <img
+                src="/images/gold-hallmarks-purity.jpg"
+                alt="10K to 24K gold jewelry and bullion purity comparison"
+                loading="lazy"
+              />
+            </div>
+
             <div className="purity-cards-5">
               {[
                 {
@@ -995,6 +1003,12 @@ export default function GoldCalculator() {
               <article className="vs-card">
                 <span className="vs-letter">A</span>
                 <div className="vs-card-body">
+                  <img
+                    src="/images/gold-bars-hero.jpg"
+                    alt="24K fine gold bullion bars representing 100% melt value"
+                    className="vs-card-img"
+                    loading="lazy"
+                  />
                   <span className="vs-tag gold">THEORETICAL VALUE</span>
                   <h3>Melt Value</h3>
                   <p>
@@ -1015,6 +1029,12 @@ export default function GoldCalculator() {
               <article className="vs-card">
                 <span className="vs-letter">B</span>
                 <div className="vs-card-body">
+                  <img
+                    src="/images/gold-cash-payout.jpg"
+                    alt="US dollar cash payout representing real-world buyer offer"
+                    className="vs-card-img"
+                    loading="lazy"
+                  />
                   <span className="vs-tag green">REAL-WORLD PAYOUT</span>
                   <h3>Cash Offer</h3>
                   <p>
@@ -1047,6 +1067,14 @@ export default function GoldCalculator() {
                 Prepare your gold before visiting a buyer so you know your benchmark and keep more
                 of your melt value.
               </p>
+
+              <div className="selling-visual-card">
+                <img
+                  src="/images/gold-scale-weighing.jpg"
+                  alt="Weighing gold rings and chain on a digital pocket scale"
+                  loading="lazy"
+                />
+              </div>
 
               <div className="buyer-benchmarks">
                 <h4>TYPICAL PAYOUT BY BUYER TYPE</h4>

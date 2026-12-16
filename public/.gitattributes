@@ -1,2 +1,4 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
+# Store site images directly in git without requiring Git LFS.
 favicon.png -filter -diff -merge -text
+images/*.jpg -filter -diff -merge -text
+images/*.png -filter -diff -merge -text

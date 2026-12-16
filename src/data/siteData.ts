@@ -8,6 +8,8 @@ export interface BlogPost {
   author: string;
   excerpt: string;
   content: string[];
+  image?: string;
+  imageAlt?: string;
   seoTitle: string;
   seoDescription: string;
 }
@@ -40,6 +42,8 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     author: "GoldWorth Editorial",
     excerpt:
       "Learn where to find karat stamps on rings, chains, and clasps—and how to spot plated marks like GP or GF before you sell.",
+    image: "/images/gold-hallmarks-purity.jpg",
+    imageAlt: "10K to 24K gold jewelry and bullion purity comparison",
     content: [
       "Every solid gold piece sold in the US or Europe typically carries a fineness stamp or karat mark. Understanding these numbers prevents you from underpricing 18K jewelry or mistaking gold-plated items for solid gold.",
       "Common solid gold marks include 10K (417 = 41.7% pure gold), 14K (585 = 58.5% pure gold), 18K (750 = 75.0% pure gold), 22K (916 = 91.6% pure gold), and 24K (999 = 99.9% pure gold).",
@@ -59,6 +63,8 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     author: "GoldWorth Editorial",
     excerpt:
       "Understand refining fees, assay testing, and dealer margins so you can negotiate closer to 85%–90% of true melt value.",
+    image: "/images/gold-cash-payout.jpg",
+    imageAlt: "US dollar cash payout representing scrap gold buyer offer",
     content: [
       "Melt value represents 100% of the pure gold content inside your item multiplied by the live spot price per gram. No buyer pays 100% of melt value because they incur refining, assaying, insurance, and operating costs.",
       "Direct gold refiners and reputable bullion dealers typically pay 80% to 95% of melt value. Local jewelers often range from 75% to 85%, while pawn shops may offer 50% to 70%.",
@@ -78,6 +84,8 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     author: "GoldWorth Editorial",
     excerpt:
       "Gold is weighed in troy units, not kitchen ounces. Here is the exact math dealers use at the counter.",
+    image: "/images/gold-bars-hero.jpg",
+    imageAlt: "24K 999.9 fine gold bullion bars stacked neatly",
     content: [
       "Unlike everyday food or postal scales that use avoirdupois ounces (28.35 grams), gold is traded globally in troy ounces (31.1035 grams).",
       "Many US jewelers and pawn shops weigh scrap gold in pennyweights (DWT). One troy ounce equals exactly 20 pennyweights, meaning 1 DWT = 1.55517 grams.",
@@ -97,6 +105,8 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     author: "GoldWorth Editorial",
     excerpt:
       "Should you remove diamonds or stones before selling scrap gold? Follow this step-by-step checklist.",
+    image: "/images/gold-scale-weighing.jpg",
+    imageAlt: "Gold rings and curb chain weighed on a digital jeweler scale",
     content: [
       "Scrap gold buyers only pay for the metal weight—not gemstones—unless the piece has independent estate or designer resale value.",
       "If a ring holds a valuable diamond or heirloom stone, ask a local jeweler to remove it before you sell the gold setting for scrap.",
@@ -116,6 +126,8 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     author: "GoldWorth Editorial",
     excerpt:
       "Color comes from the alloy metals, not the gold content. Compare 14K yellow, white, and rose gold melt values.",
+    image: "/images/gold-hallmarks-purity.jpg",
+    imageAlt: "Comparison of gold tones from 10K to 24K purity",
     content: [
       "14K yellow gold, 14K white gold, and 14K rose gold all contain the exact same 58.5% pure gold by weight.",
       "The remaining 41.5% consists of goldsmith alloys tailored for yellow, white, or rose gold finishes.",
@@ -135,6 +147,8 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     author: "GoldWorth Editorial",
     excerpt:
       "Spot uncalibrated scales, blended-karat pricing, and hidden assay fees before handing over your gold.",
+    image: "/images/gold-scale-weighing.jpg",
+    imageAlt: "Weighing scrap gold accurately on a digital pocket scale",
     content: [
       "Never accept an offer from a buyer who weighs your gold out of sight or refuses to state the exact gram weight and karat breakdown.",
       "Watch out for 'blended' offers where 10K, 14K, and 18K pieces are weighed together and priced as 10K.",

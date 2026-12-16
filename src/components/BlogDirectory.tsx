@@ -87,6 +87,14 @@ export default function BlogDirectory() {
             <div className="sc-post-grid">
               {filtered.map((post) => (
                 <article className="sc-post-card" key={post.id}>
+                  <Link href={`/blog/${post.slug}`} className="sc-post-thumb-wrap">
+                    <img
+                      src={post.image || "/images/gold-bars-hero.jpg"}
+                      alt={post.imageAlt || post.title}
+                      className="sc-post-thumb"
+                      loading="lazy"
+                    />
+                  </Link>
                   <div className="blog-card-meta">
                     <span className="sc-post-cat">{post.category}</span>
                     <span>{post.readTime}</span>

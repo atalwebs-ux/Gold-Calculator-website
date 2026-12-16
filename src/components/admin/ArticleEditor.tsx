@@ -57,7 +57,7 @@ export default function ArticleEditor({
       content: [""],
       featured: false,
       tags: ["gold", "melt value"],
-      heroImage: "/favicon.png",
+      heroImage: "/images/gold-bars-hero.jpg",
       heroAlt: "",
       heroCaption: "",
       robots: "index, follow",

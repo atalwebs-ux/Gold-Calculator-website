@@ -50,6 +50,11 @@ export default function BlogPostPage() {
         <section className="sc-band-1">
           <div className="container">
             <article className="sc-outer-card article-body">
+              <img
+                src={post.image || "/images/gold-bars-hero.jpg"}
+                alt={post.imageAlt || post.title}
+                className="sc-article-hero-img"
+              />
               <p className="article-excerpt">{post.excerpt}</p>
               {post.content.map((para, i) => (
                 <p key={i} style={{ marginTop: "14px", color: "#475569", lineHeight: 1.75 }}>

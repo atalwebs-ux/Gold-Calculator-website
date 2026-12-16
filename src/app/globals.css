@@ -4079,3 +4079,66 @@ footer .logo-mark {
     font-size: 16px;
   }
 }
+
+
+/* Blog & Homepage Editorial Images */
+.sc-post-thumb-wrap {
+  display: block;
+  margin: -26px -26px 16px;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  border-bottom: 1px solid #e2ebf0;
+  background: #f8fafc;
+}
+.sc-post-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.sc-post-card:hover .sc-post-thumb {
+  transform: scale(1.03);
+}
+.sc-article-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 22px;
+  border: 1px solid #e2e8f0;
+}
+
+.purity-visual-banner {
+  margin-top: 28px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2dfd5;
+  box-shadow: 0 10px 26px rgba(23, 33, 43, 0.06);
+}
+.purity-visual-banner img {
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  display: block;
+}
+.vs-card-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #e7e3d6;
+}
+.selling-visual-card {
+  margin-top: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e4e1d8;
+}
+.selling-visual-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
