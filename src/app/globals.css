@@ -3477,10 +3477,10 @@ footer .logo-mark {
 }
 
 
-/* Snowcast Subpages Design System (.sc-*) */
+/* Snowcast-Layout Subpages Unified with GoldWorth Homepage Color Theme (.sc-*) */
 .sc-page {
-  background: linear-gradient(180deg, #f8fafc, #f0f6fa 50%, #f8fafc);
-  color: #08233c;
+  background: linear-gradient(180deg, var(--cream), #f3efe4 50%, var(--cream));
+  color: var(--ink);
   min-height: 100vh;
 }
 .sc-header {
@@ -3488,94 +3488,96 @@ footer .logo-mark {
   top: 0;
   z-index: 30;
   height: 76px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(2, 132, 199, 0.12);
-  box-shadow: 0 4px 20px -4px rgba(8, 35, 60, 0.04);
+  border-bottom: 1px solid #eceae2;
+  box-shadow: 0 4px 20px -4px rgba(23, 33, 43, 0.05);
 }
 .sc-header .logo {
-  color: #08233c;
+  color: var(--charcoal);
 }
 .sc-header .logo-mark {
-  border-color: #0284c7;
-  background: #f0f9ff;
+  border-color: var(--gold);
+  background: #ffffff;
 }
-.sc-header .logo-mark span {
-  color: #0284c7;
-}
+.sc-header .logo-mark span,
 .sc-header .logo-type span {
-  color: #0284c7;
+  color: var(--gold-dark);
 }
 .sc-header .main-nav a {
-  color: #334155;
+  color: #4d5660;
 }
 .sc-header .main-nav a:hover,
 .sc-header .active-nav-link {
-  color: #0284c7 !important;
+  color: var(--gold-dark) !important;
 }
 .sc-header .header-cta,
 .sc-header .mobile-nav-cta {
-  background: linear-gradient(135deg, #0284c7, #0369a1);
+  background: var(--charcoal);
   color: white;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px -2px rgba(2, 132, 199, 0.3);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px -2px rgba(23, 33, 43, 0.22);
+}
+.sc-header .header-cta:hover,
+.sc-header .mobile-nav-cta:hover {
+  background: var(--gold-dark);
 }
 .sc-footer {
-  background: #08233c;
+  background: #111a22;
   color: white;
 }
 .sc-footer .logo-mark {
-  border-color: #38bdf8;
-  background: rgba(2, 132, 199, 0.15);
+  border-color: var(--gold);
+  background: transparent;
 }
 .sc-footer .logo-mark span,
 .sc-footer .logo-type span,
 .sc-footer h3 {
-  color: #7dd3fc;
+  color: #caa654;
 }
 .sc-footer .footer-bottom {
-  border-top-color: rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
+  border-top-color: #29323a;
+  color: #68737c;
 }
 
 .sc-hero {
-  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 55%, #ffffff 100%);
-  border-bottom: 1px solid #e2ebef;
+  background: linear-gradient(180deg, #efe9d8 0%, #f7f4ec 58%, #ffffff 100%);
+  border-bottom: 1px solid #e6e2d6;
   padding: 52px 0 36px;
 }
 .sc-hero h1 {
   font-family: var(--font-poppins), sans-serif;
   font-size: clamp(30px, 4.4vw, 48px);
   font-weight: 800;
-  color: #08233c;
+  color: var(--charcoal);
   line-height: 1.18;
   letter-spacing: -0.025em;
   margin-top: 8px;
 }
 .sc-hero-lead {
-  color: #475569;
+  color: var(--slate);
   font-size: 16.5px;
   line-height: 1.65;
   max-width: 760px;
   margin-top: 12px;
 }
 .sc-hero .breadcrumbs {
-  color: #587083;
+  color: var(--slate);
   font-size: 13px;
   margin-bottom: 14px;
 }
 .sc-hero .breadcrumbs a {
-  color: #0284c7;
+  color: var(--gold-dark);
   font-weight: 600;
 }
 .sc-hero .breadcrumb-current {
-  color: #08233c;
+  color: var(--charcoal);
   font-weight: 700;
 }
 .sc-pill {
   display: inline-block;
-  color: #0284c7;
-  background: #e0f2fe;
+  color: var(--gold-dark);
+  background: #f3ecda;
   border-radius: 9999px;
   padding: 5px 16px;
   font-size: 11.5px;
@@ -3585,19 +3587,20 @@ footer .logo-mark {
 }
 .sc-pill-green {
   display: inline-block;
-  background: #ecfdf5;
-  color: #059669;
-  border: 1px solid #a7f3d0;
+  background: #f5f1e6;
+  color: var(--gold-dark);
+  border: 1px solid #dfd3b4;
   padding: 6px 18px;
   border-radius: 9999px;
   font-size: 13px;
   font-weight: 700;
+  text-decoration: none;
 }
 .sc-step-pill {
   display: inline-block;
-  color: #0284c7;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
+  color: var(--gold-dark);
+  background: #faf6eb;
+  border: 1px solid #e6d8b5;
   padding: 3px 14px;
   border-radius: 9999px;
   font-size: 11px;
@@ -3606,40 +3609,40 @@ footer .logo-mark {
 }
 
 .sc-band-1 {
-  background: linear-gradient(180deg, #ffffff 0%, #f0f7fe 50%, #ffffff 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8f6ef 50%, #ffffff 100%);
   padding: 40px 0;
-  border-bottom: 1px solid #e2ebf0;
+  border-bottom: 1px solid #e6e2d6;
 }
 .sc-band-2 {
-  background: linear-gradient(180deg, #f0f7fe 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #f8f6ef 0%, #ffffff 100%);
   padding: 40px 0;
-  border-bottom: 1px solid #e2ebf0;
+  border-bottom: 1px solid #e6e2d6;
 }
 .sc-band-3 {
-  background: linear-gradient(180deg, #e0f0fa 0%, #e8f4fc 50%, #edf6fd 100%);
+  background: linear-gradient(180deg, #f5f1e6 0%, #f8f6ef 50%, #fbfaf7 100%);
   padding: 40px 0;
 }
 .sc-band-cta {
-  background: linear-gradient(180deg, #edf6fd 0%, #dbeafe 100%);
+  background: linear-gradient(180deg, #f7f5ef 0%, #ede7d6 100%);
   padding: 36px 0 72px;
 }
 
 .sc-outer-card {
   background: #ffffff;
-  border-radius: 28px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05);
+  border-radius: 24px;
+  border: 1px solid #e3e0d6;
+  box-shadow: 0 4px 24px -2px rgba(23, 33, 43, 0.05);
   padding: 44px 36px;
 }
 .sc-outer-card h2 {
   font-family: var(--font-poppins), sans-serif;
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 800;
-  color: #08233c;
+  color: var(--charcoal);
   margin: 10px 0 12px;
 }
 .sc-outer-card > p {
-  color: #475569;
+  color: var(--slate);
   font-size: 15px;
   line-height: 1.7;
 }
@@ -3656,41 +3659,41 @@ footer .logo-mark {
   margin-top: 24px;
 }
 .sc-ice-card {
-  background: #f0f7fe;
-  border-radius: 18px;
+  background: #faf8f2;
+  border-radius: 16px;
   padding: 28px 24px;
-  border: 1px solid rgba(2, 132, 199, 0.12);
-  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.03);
+  border: 1px solid #e5dfd0;
+  box-shadow: 0 2px 10px rgba(23, 33, 43, 0.03);
 }
 .sc-mint-card {
   grid-column: 1 / -1;
-  background: #f0fdf4;
-  border-radius: 18px;
+  background: #f6f2e4;
+  border-radius: 16px;
   padding: 28px 24px;
-  border: 1px solid rgba(16, 185, 129, 0.22);
-  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.03);
+  border: 1px solid #dfd3b4;
+  box-shadow: 0 2px 10px rgba(167, 123, 47, 0.05);
 }
 .sc-icon-circle {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #dbeafe;
-  color: #0284c7;
+  background: #f3ecda;
+  color: var(--gold-dark);
   display: grid;
   place-items: center;
   font-weight: 800;
   margin-bottom: 12px;
 }
 .sc-icon-circle.green {
-  background: #dcfce7;
-  color: #059669;
+  background: var(--charcoal);
+  color: var(--gold);
 }
 .sc-step-icon {
   width: 64px;
   height: 64px;
-  border-radius: 20px;
-  background: #e0f2fe;
-  color: #0284c7;
+  border-radius: 18px;
+  background: #f3ecda;
+  color: var(--gold-dark);
   display: grid;
   place-items: center;
   font-size: 24px;
@@ -3701,21 +3704,21 @@ footer .logo-mark {
 .sc-mint-card h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #08233c;
+  color: var(--charcoal);
   margin-bottom: 8px;
 }
 .sc-ice-card p,
 .sc-mint-card p {
   font-size: 14px;
   line-height: 1.7;
-  color: #475569;
+  color: var(--slate);
 }
 .sc-dark-cta {
-  background: linear-gradient(135deg, #093b5e 0%, #0c4a75 50%, #07314f 100%);
+  background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-2) 60%, #111a22 100%);
   color: white;
-  border-radius: 26px;
+  border-radius: 22px;
   padding: 48px 36px;
-  box-shadow: 0 10px 30px rgba(7, 49, 79, 0.18);
+  box-shadow: 0 12px 30px rgba(23, 33, 43, 0.18);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3728,57 +3731,61 @@ footer .logo-mark {
   font-weight: 800;
 }
 .sc-dark-cta p {
-  color: #cbd5e1;
+  color: #b8c0c7;
   font-size: 15px;
   margin-top: 8px;
   max-width: 560px;
 }
 .sc-btn-white {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--gold);
+  color: var(--charcoal);
   font-weight: 800;
-  font-size: 15px;
-  padding: 14px 30px;
+  font-size: 14px;
+  padding: 14px 28px;
   border-radius: 9999px;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 18px rgba(167, 123, 47, 0.25);
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
+.sc-btn-white:hover {
+  background: #d1aa5b;
+}
 .sc-btn-primary {
-  background: linear-gradient(135deg, #0284c7, #0369a1);
-  color: #ffffff;
-  border: 1px solid rgba(2, 132, 199, 0.35);
-  border-radius: 13px;
+  background: var(--gold);
+  color: var(--charcoal);
+  border: 1px solid #b58c38;
+  border-radius: 6px;
   min-height: 50px;
   padding: 0 26px;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 20px -2px rgba(2, 132, 199, 0.32);
+  box-shadow: 0 6px 18px rgba(167, 123, 47, 0.22);
+}
+.sc-btn-primary:hover {
+  background: #d1aa5b;
 }
 
-/* Snowcast Contact Layout */
+/* Snowcast-Layout Contact with GoldWorth Colors */
 .sc-contact-layout {
   width: min(940px, calc(100% - 48px));
   margin: 38px auto 48px;
   display: grid;
   grid-template-columns: 310px 1fr;
-  border: 1px solid #dce8ef;
-  border-radius: 23px;
+  border: 1px solid #e2dfd5;
+  border-radius: 20px;
   overflow: hidden;
   background: white;
-  box-shadow:
-    0 20px 60px -10px rgba(8, 35, 60, 0.12),
-    0 0 0 1px rgba(2, 132, 199, 0.08);
+  box-shadow: 0 20px 60px -10px rgba(23, 33, 43, 0.12);
 }
 .sc-contact-aside {
-  background: linear-gradient(180deg, #061e35, #0c3c66);
+  background: linear-gradient(180deg, var(--charcoal), var(--charcoal-2));
   color: white;
   padding: 40px 32px;
   display: flex;
@@ -3788,9 +3795,9 @@ footer .logo-mark {
 .sc-aside-icon {
   width: 50px;
   height: 50px;
-  border-radius: 15px;
-  background: #123c5a;
-  color: #7ed4ef;
+  border-radius: 14px;
+  background: rgba(196, 154, 69, 0.18);
+  color: #e2bf76;
   display: grid;
   place-items: center;
   font-size: 22px;
@@ -3803,15 +3810,15 @@ footer .logo-mark {
   margin-bottom: 12px;
 }
 .sc-contact-aside p {
-  color: #b4cad7;
+  color: #b8c0c7;
   font-size: 13.5px;
   line-height: 1.7;
 }
 .sc-aside-note {
-  border-top: 1px solid #26485f;
+  border-top: 1px solid #303d49;
   margin-top: 32px;
   padding-top: 20px;
-  color: #93adbd;
+  color: #9ba5ae;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -3824,49 +3831,50 @@ footer .logo-mark {
   display: block;
   font-size: 14px;
   font-weight: 700;
-  color: #08233c;
+  color: var(--charcoal);
   margin-bottom: 6px;
 }
 .sc-contact-form input,
 .sc-contact-form textarea {
   width: 100%;
-  border: 1.5px solid #c8dbe4;
-  border-radius: 12px;
-  background: #ffffff;
+  border: 1.5px solid #dcd9cf;
+  border-radius: 10px;
+  background: #fbfbf9;
   padding: 12px 16px;
   font-size: 15px;
-  color: #08233c;
+  color: var(--ink);
 }
 .sc-contact-form input:focus,
 .sc-contact-form textarea:focus {
-  border-color: #0284c7;
+  border-color: var(--gold);
+  background: white;
   outline: 0;
 }
 .sc-contact-after {
   width: min(940px, calc(100% - 48px));
   margin: 0 auto 64px;
   background: white;
-  border: 1px solid #d8e5eb;
+  border: 1px solid #e2dfd5;
   border-radius: 20px;
   padding: 36px 42px;
-  box-shadow: 0 10px 35px rgba(17, 62, 83, 0.05);
+  box-shadow: 0 10px 35px rgba(23, 33, 43, 0.05);
 }
 
-/* Snowcast Blog */
+/* Snowcast-Layout Blog with GoldWorth Colors */
 .sc-blog-hero {
-  background: linear-gradient(180deg, #dbeafe, #eff6ff 55%, #ffffff);
+  background: linear-gradient(180deg, #efe9d8, #f7f4ec 58%, #ffffff);
   padding: 46px 20px 36px;
   text-align: center;
-  border-bottom: 1px solid #e2ebef;
+  border-bottom: 1px solid #e6e2d6;
 }
 .sc-blog-hero h1 {
   font-size: clamp(28px, 4vw, 42px);
   font-weight: 800;
-  color: #08233c;
+  color: var(--charcoal);
   margin-top: 10px;
 }
 .sc-blog-hero p {
-  color: #475569;
+  color: var(--slate);
   font-size: 15.5px;
   max-width: 640px;
   margin: 10px auto 0;
@@ -3876,9 +3884,9 @@ footer .logo-mark {
   margin: 22px auto 0;
   background: white;
   border-radius: 999px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #dcd7c8;
   padding: 6px 14px 6px 8px;
-  box-shadow: 0 10px 28px -6px rgba(2, 132, 199, 0.22);
+  box-shadow: 0 10px 28px -6px rgba(167, 123, 47, 0.16);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -3887,8 +3895,8 @@ footer .logo-mark {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0284c7, #0369a1);
-  color: white;
+  background: var(--charcoal);
+  color: var(--gold);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -3901,8 +3909,8 @@ footer .logo-mark {
   background: transparent;
 }
 .sc-guide-count {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #f3ecda;
+  color: var(--gold-dark);
   font-size: 12px;
   font-weight: 700;
   padding: 4px 10px;
@@ -3922,14 +3930,14 @@ footer .logo-mark {
   font-size: 13px;
   font-weight: 700;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #1e293b;
+  border: 1px solid #dcd8cc;
+  color: var(--ink);
   cursor: pointer;
 }
 .sc-cat-pill.active {
-  background: linear-gradient(135deg, #0284c7, #2563eb);
-  color: white;
-  border-color: transparent;
+  background: var(--charcoal);
+  color: var(--gold);
+  border-color: var(--charcoal);
 }
 .sc-post-grid {
   display: grid;
@@ -3938,64 +3946,65 @@ footer .logo-mark {
 }
 .sc-post-card {
   background: #ffffff;
-  border: 1.5px solid #d8e5eb;
-  border-radius: 22px;
+  border: 1.5px solid #e2dfd5;
+  border-radius: 20px;
   padding: 26px;
-  box-shadow: 0 4px 18px rgba(8, 35, 60, 0.04);
+  box-shadow: 0 4px 18px rgba(23, 33, 43, 0.04);
   display: flex;
   flex-direction: column;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 .sc-post-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 42px rgba(8, 35, 60, 0.1);
-  border-color: #b7d6e6;
+  box-shadow: 0 20px 42px rgba(23, 33, 43, 0.1);
+  border-color: var(--gold);
 }
 .sc-post-cat {
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #1375a8;
+  color: var(--gold-dark);
 }
 .sc-post-card h2 {
   font-size: 19px;
   font-weight: 700;
-  color: #08233c;
+  color: var(--charcoal);
   margin: 10px 0;
   line-height: 1.35;
 }
 .sc-post-card p {
   font-size: 13.5px;
   line-height: 1.65;
-  color: #587083;
+  color: var(--slate);
   flex: 1;
 }
 .sc-post-footer {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid #edf4f8;
+  border-top: 1px solid #efede6;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 .sc-read-btn {
-  background: #eef7fc;
-  color: #1375a8;
-  border: 1px solid #cce4f0;
-  border-radius: 10px;
+  background: #f5f1e6;
+  color: var(--gold-dark);
+  border: 1px solid #e2d7bc;
+  border-radius: 8px;
   padding: 8px 14px;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
 .sc-read-btn:hover {
-  background: #1375a8;
+  background: var(--charcoal);
   color: white;
+  border-color: var(--charcoal);
 }
 
-/* Snowcast Legal Pages */
+/* Snowcast-Layout Legal Pages with GoldWorth Colors */
 .sc-policy {
   width: min(920px, calc(100% - 48px));
   margin: auto;
@@ -4006,16 +4015,16 @@ footer .logo-mark {
   font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #1375a8;
+  color: var(--gold-dark);
 }
 .sc-policy h1 {
   font-size: clamp(34px, 5vw, 52px);
   font-weight: 800;
-  color: #08233c;
+  color: var(--charcoal);
   margin: 8px 0 12px;
 }
 .sc-policy-lead {
-  color: #587083;
+  color: var(--slate);
   font-size: 16px;
   line-height: 1.7;
   max-width: 720px;
@@ -4025,27 +4034,27 @@ footer .logo-mark {
   margin-top: 32px;
 }
 .sc-policy-body section {
-  border-top: 1px solid #d8e5eb;
+  border-top: 1px solid #e2dfd5;
   padding: 28px 0;
 }
 .sc-policy-body section > span {
   font-size: 11px;
-  color: #1375a8;
+  color: var(--gold-dark);
   font-weight: 800;
 }
 .sc-policy-body h2 {
   font-size: 24px;
   font-weight: 700;
-  color: #08233c;
+  color: var(--charcoal);
   margin: 6px 0 10px;
 }
 .sc-policy-body p {
   font-size: 14.5px;
   line-height: 1.75;
-  color: #587083;
+  color: var(--slate);
 }
 .sc-policy-body a {
-  color: #0284c7;
+  color: var(--gold-dark);
   font-weight: 600;
 }
 
