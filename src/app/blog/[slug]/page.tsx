@@ -248,21 +248,25 @@ export default function BlogPostPage() {
                   </Link>
                 )}
               </div>
-
-              {/* Bottom CTA Banner */}
-              <div className="sc-dark-cta mt-6">
-                <div>
-                  <h2>Curious what your gold is worth today?</h2>
-                  <p>
-                    Run our live scrap gold calculator in seconds with exact karat purity and buyer
-                    offer comparison.
-                  </p>
-                </div>
-                <Link href="/#calculator" className="sc-btn-white">
-                  Try the Calculator →
-                </Link>
-              </div>
             </article>
+          </div>
+        </section>
+
+        {/* Full-width Bottom CTA Banner */}
+        <section className="sc-band-cta">
+          <div className="container">
+            <div className="sc-dark-cta">
+              <div>
+                <h2>Curious what your gold is worth today?</h2>
+                <p>
+                  Run our live scrap gold calculator in seconds with exact karat purity and buyer
+                  offer comparison.
+                </p>
+              </div>
+              <Link href="/#calculator" className="sc-btn-white">
+                Try the Calculator →
+              </Link>
+            </div>
           </div>
         </section>
       </main>
