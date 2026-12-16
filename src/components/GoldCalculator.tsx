@@ -1057,67 +1057,19 @@ export default function GoldCalculator() {
           </div>
         </section>
 
-        {/* Fold 7: Tips Before Selling Scrap Gold */}
+        {/* Fold 7: Tips Before Selling Scrap Gold (Redesigned) */}
         <section className="selling-section section" id="selling-guide">
-          <div className="container selling-grid">
-            <div>
+          <div className="container">
+            <div className="section-heading centered">
               <span className="section-kicker">SELL SMARTER</span>
               <h2>Tips Before Selling Scrap Gold</h2>
-              <p className="lead">
+              <p>
                 Prepare your gold before visiting a buyer so you know your benchmark and keep more
                 of your melt value.
               </p>
-
-              <div className="selling-visual-card">
-                <img
-                  src="/images/gold-scale-weighing.jpg"
-                  alt="Weighing gold rings and chain on a digital pocket scale"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="buyer-benchmarks">
-                <h4>TYPICAL PAYOUT BY BUYER TYPE</h4>
-                <div className="benchmark-row">
-                  <span>Direct Gold Refiner</span>
-                  <strong>85% – 95%</strong>
-                </div>
-                <div className="benchmark-row">
-                  <span>Coin &amp; Bullion Dealer</span>
-                  <strong>80% – 90%</strong>
-                </div>
-                <div className="benchmark-row">
-                  <span>Local Jeweler</span>
-                  <strong>75% – 85%</strong>
-                </div>
-                <div className="benchmark-row">
-                  <span>Pawn Shop</span>
-                  <strong>50% – 70%</strong>
-                </div>
-              </div>
-
-              <div className="pre-sale-checklist">
-                <h4>PRE-SALE CHECKLIST</h4>
-                {[
-                  "Weighed items separately at home in grams",
-                  "Sorted pieces by karat (10K, 14K, 18K, 22K, 24K)",
-                  "Checked if any stones or designer value apply",
-                  "Compared at least 3 offers in the calculator",
-                ].map((label, idx) => (
-                  <label key={label} className="checklist-item">
-                    <input
-                      type="checkbox"
-                      checked={Boolean(checklist[idx])}
-                      onChange={(e) =>
-                        setChecklist((prev) => ({ ...prev, [idx]: e.target.checked }))
-                      }
-                    />
-                    <span>{label}</span>
-                  </label>
-                ))}
-              </div>
             </div>
-            <div className="tip-list">
+
+            <div className="sell-tips-grid">
               {[
                 [
                   "Check Gold Purity",
@@ -1136,14 +1088,97 @@ export default function GoldCalculator() {
                   "Ask about assay fees, shipping, and refining charges upfront before handing over your gold.",
                 ],
               ].map((tip, index) => (
-                <article key={tip[0]}>
-                  <span>0{index + 1}</span>
-                  <div>
-                    <h3>{tip[0]}</h3>
-                    <p>{tip[1]}</p>
-                  </div>
+                <article className="sell-tip-card" key={tip[0]}>
+                  <span className="sell-tip-num">0{index + 1}</span>
+                  <h3>{tip[0]}</h3>
+                  <p>{tip[1]}</p>
                 </article>
               ))}
+            </div>
+
+            <div className="sell-tools-grid">
+              <div className="sell-tool-card">
+                <div className="sell-tool-head">
+                  <div>
+                    <span className="section-kicker">MARKET BENCHMARKS</span>
+                    <h3>Typical Payout by Buyer Type</h3>
+                  </div>
+                </div>
+                <div className="sell-bars">
+                  {[
+                    { name: "Direct Gold Refiner", range: "85% – 95%", pct: 95, tone: "high" },
+                    { name: "Coin & Bullion Dealer", range: "80% – 90%", pct: 88, tone: "high" },
+                    { name: "Local Jeweler", range: "75% – 85%", pct: 80, tone: "mid" },
+                    { name: "Pawn Shop", range: "50% – 70%", pct: 65, tone: "low" },
+                  ].map((b) => (
+                    <div className="sell-bar-item" key={b.name}>
+                      <div className="sell-bar-label">
+                        <span>{b.name}</span>
+                        <strong>{b.range}</strong>
+                      </div>
+                      <div className="sell-bar-track">
+                        <div
+                          className={`sell-bar-fill ${b.tone}`}
+                          style={{ width: `${b.pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="sell-tool-note">
+                  Higher-volume refiners and bullion dealers typically pay closer to melt value than
+                  walk-in pawn shops.
+                </p>
+              </div>
+
+              <div className="sell-tool-card">
+                <div className="sell-tool-head">
+                  <div>
+                    <span className="section-kicker">GET PREPARED</span>
+                    <h3>Pre-Sale Checklist</h3>
+                  </div>
+                  <span className="sell-ready-badge">
+                    {Object.values(checklist).filter(Boolean).length} / 4 Ready
+                  </span>
+                </div>
+
+                <div className="sell-checklist-banner">
+                  <img
+                    src="/images/gold-scale-weighing.jpg"
+                    alt="Weighing gold rings and chain on a digital pocket scale"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="sell-checklist-list">
+                  {[
+                    "Weighed items separately at home in grams",
+                    "Sorted pieces by karat (10K, 14K, 18K, 22K, 24K)",
+                    "Checked if any stones or designer value apply",
+                    "Compared at least 3 offers in the calculator",
+                  ].map((label, idx) => (
+                    <label
+                      key={label}
+                      className={
+                        checklist[idx] ? "checklist-item checked" : "checklist-item"
+                      }
+                    >
+                      <input
+                        type="checkbox"
+                        checked={Boolean(checklist[idx])}
+                        onChange={(e) =>
+                          setChecklist((prev) => ({ ...prev, [idx]: e.target.checked }))
+                        }
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
+
+                <a className="text-link mt-4" href="#compare-offers">
+                  Compare buyer offers now <Icon name="arrow" size={16} />
+                </a>
+              </div>
             </div>
           </div>
         </section>

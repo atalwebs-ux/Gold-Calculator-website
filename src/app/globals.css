@@ -4501,3 +4501,168 @@ footer .logo-mark {
     flex-direction: column;
   }
 }
+
+
+/* Redesigned Fold 7: SELL SMARTER */
+.sell-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+}
+.sell-tip-card {
+  background: white;
+  border: 1px solid #e3e0d6;
+  border-radius: 10px;
+  padding: 22px 20px;
+  box-shadow: 0 6px 18px rgba(23, 33, 43, 0.03);
+}
+.sell-tip-num {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f3ecda;
+  color: var(--gold-dark);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.sell-tip-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+.sell-tip-card p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+.sell-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 22px;
+  align-items: stretch;
+}
+.sell-tool-card {
+  background: white;
+  border: 1px solid #e3e0d6;
+  border-radius: 12px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 22px rgba(23, 33, 43, 0.04);
+}
+.sell-tool-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sell-tool-head h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-top: 4px;
+}
+.sell-ready-badge {
+  background: #f3ecda;
+  color: var(--gold-dark);
+  border: 1px solid #e2d5b5;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sell-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.sell-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.sell-bar-label span {
+  font-weight: 600;
+  color: var(--ink);
+}
+.sell-bar-label strong {
+  color: var(--charcoal);
+}
+.sell-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #efede6;
+  overflow: hidden;
+}
+.sell-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.sell-bar-fill.high {
+  background: linear-gradient(90deg, #b88b32, #d4aa52);
+}
+.sell-bar-fill.mid {
+  background: #c49a45;
+}
+.sell-bar-fill.low {
+  background: #9aa3ab;
+}
+.sell-tool-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #efede6;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--slate);
+}
+.sell-checklist-banner {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e4e1d8;
+  margin-bottom: 14px;
+}
+.sell-checklist-banner img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+.sell-checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.checklist-item.checked span {
+  text-decoration: line-through;
+  color: var(--slate);
+}
+
+@media (max-width: 960px) {
+  .sell-tips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sell-tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .sell-tips-grid {
+    grid-template-columns: 1fr;
+  }
+  .sell-tool-card {
+    padding: 20px 18px;
+  }
+}
