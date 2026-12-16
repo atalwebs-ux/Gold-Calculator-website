@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
@@ -350,12 +351,8 @@ export default function GoldCalculator() {
                 <Icon name="check" size={17} /> Buyer offer comparison
               </span>
             </div>
-          </div>
-        </section>
 
-        <section className="calculator-wrap" id="calculator">
-          <div className="container">
-            <div className="calculator-card">
+            <div className="calculator-card" id="calculator">
               <div className="calculator-head">
                 <div>
                   <span className="section-kicker">SCRAP GOLD CALCULATOR</span>
@@ -717,65 +714,85 @@ export default function GoldCalculator() {
           <div className="container">
             <div className="section-heading split-heading">
               <div>
-                <span className="section-kicker">TODAY’S GOLD PRICES</span>
-                <h2>Know the price at every karat.</h2>
+                <span className="section-kicker">LIVE USA GOLD RATES</span>
+                <h2>Today&apos;s Gold Prices in the USA</h2>
               </div>
               <p>
-                Gold jewelry is priced by its pure gold content. These values use the same market
-                reference as the calculator above.
+                Live USD gold rates by karat purity, calculated directly from the same{" "}
+                {priceMeta.status === "live" ? "live XAU/USD feed" : "market reference"} used in
+                the calculator above.
               </p>
             </div>
             <div className="price-grid">
-              {KARATS.slice()
-                .reverse()
-                .map((karat, index) => {
-                  const perGram = calculation.pricePerGram24k * PURITY[karat];
-                  return (
-                    <article
-                      className={index === 0 ? "price-card featured" : "price-card"}
-                      key={karat}
-                    >
-                      <div>
-                        <span>{karat}K</span>
-                        <small>{(PURITY[karat] * 100).toFixed(1)}% PURE</small>
-                      </div>
-                      <strong>{money(perGram)}</strong>
-                      <p>per gram</p>
-                    </article>
-                  );
-                })}
+              {KARATS.map((karat) => {
+                const perGram = calculation.pricePerGram24k * PURITY[karat];
+                return (
+                  <article
+                    className={karat === 24 ? "price-card featured" : "price-card"}
+                    key={karat}
+                  >
+                    <div>
+                      <span>{karat}K Gold Price</span>
+                      <small>{(PURITY[karat] * 100).toFixed(1)}% PURE</small>
+                    </div>
+                    <strong>{money(perGram)}</strong>
+                    <p>per gram · {money(perGram * GRAMS_PER_UNIT.oz)} / oz</p>
+                  </article>
+                );
+              })}
             </div>
-            <div className="price-table-wrap">
-              <table>
-                <caption>Gold price comparison by purity and weight</caption>
-                <thead>
-                  <tr>
-                    <th>Karat</th>
-                    <th>Purity</th>
-                    <th>Hallmark</th>
-                    <th>Price / gram</th>
-                    <th>Price / DWT</th>
-                    <th>Price / troy oz</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {KARATS.slice()
-                    .reverse()
-                    .map((karat) => {
+            <div className="price-update-card">
+              <div className="price-update-head">
+                <div>
+                  <h3>Price Update</h3>
+                  <p>
+                    {formattedUpdated
+                      ? `Updated ${formattedUpdated} · ${priceMeta.source}`
+                      : `Source: ${priceMeta.source}`}
+                  </p>
+                </div>
+                <svg
+                  width="54"
+                  height="42"
+                  viewBox="0 0 54 42"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M27 2v4M17 6l2 3M37 6l-2 3M11 14h4M39 14h4" stroke="#E5A93B" strokeWidth="1.8" strokeLinecap="round" />
+                  <rect x="20" y="10" width="14" height="8" rx="1.5" fill="#FBBF24" stroke="#D97706" strokeWidth="1.2" />
+                  <rect x="13" y="19" width="14" height="8" rx="1.5" fill="#FBBF24" stroke="#D97706" strokeWidth="1.2" />
+                  <rect x="27" y="19" width="14" height="8" rx="1.5" fill="#F59E0B" stroke="#D97706" strokeWidth="1.2" />
+                  <rect x="6" y="28" width="14" height="8" rx="1.5" fill="#FBBF24" stroke="#D97706" strokeWidth="1.2" />
+                  <rect x="20" y="28" width="14" height="8" rx="1.5" fill="#F59E0B" stroke="#D97706" strokeWidth="1.2" />
+                  <rect x="34" y="28" width="14" height="8" rx="1.5" fill="#D97706" stroke="#B45309" strokeWidth="1.2" />
+                </svg>
+              </div>
+              <div className="price-table-wrap price-update-table-wrap">
+                <table>
+                  <caption>Today&apos;s Gold Prices in the USA by karat and weight</caption>
+                  <thead>
+                    <tr>
+                      <th>Gold Karat</th>
+                      <th>Purity Percentage</th>
+                      <th>Price Per Gram</th>
+                      <th>Price Per Troy Ounce</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {KARATS.map((karat) => {
                       const gram = calculation.pricePerGram24k * PURITY[karat];
                       return (
                         <tr key={karat}>
                           <th>{karat}K Gold</th>
                           <td>{(PURITY[karat] * 100).toFixed(1)}%</td>
-                          <td>{Math.round(PURITY[karat] * 1000)}</td>
                           <td>{money(gram)}</td>
-                          <td>{money(gram * GRAMS_PER_UNIT.dwt)}</td>
                           <td>{money(gram * GRAMS_PER_UNIT.oz)}</td>
                         </tr>
                       );
                     })}
-                </tbody>
-              </table>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>
@@ -783,10 +800,11 @@ export default function GoldCalculator() {
         <section className="how-section section" id="about">
           <div className="container">
             <div className="section-heading centered">
-              <span className="section-kicker">SIMPLE &amp; TRANSPARENT</span>
-              <h2>From jewelry box to informed offer.</h2>
+              <span className="section-kicker">STEP-BY-STEP GUIDE</span>
+              <h2>How Does a Gold Calculator Work?</h2>
               <p>
-                Three straightforward steps give you a reliable benchmark before you visit a buyer.
+                Three simple steps turn your scale weight and karat stamp into an instant,
+                live-market melt value estimate.
               </p>
             </div>
             <div className="steps">
@@ -794,20 +812,23 @@ export default function GoldCalculator() {
                 {
                   icon: "scale" as const,
                   n: "01",
-                  title: "Weigh your gold",
-                  text: "Use a digital scale and choose grams, pennyweight (DWT), or troy ounces.",
+                  title: "Enter Gold Weight",
+                  text: "Add the weight of your gold item in grams, pennyweight (DWT), or troy ounces.",
+                  badge: "Grams · DWT · Troy oz",
                 },
                 {
                   icon: "spark" as const,
                   n: "02",
-                  title: "Select the purity",
-                  text: "Find the 10K, 14K, 18K, 22K, or 24K stamp and choose the closest match.",
+                  title: "Select Gold Purity",
+                  text: "Choose 10K, 14K, 18K, 22K or 24K based on the hallmark stamp on your gold.",
+                  badge: "10K · 14K · 18K · 22K · 24K",
                 },
                 {
                   icon: "chart" as const,
                   n: "03",
-                  title: "Compare buyer offers",
-                  text: "Check melt value and test every dealer quote against real market percentages.",
+                  title: "Calculate Gold Value",
+                  text: "Get your estimated gold melt value instantly using the live XAU/USD spot price.",
+                  badge: "Weight × Purity % × Spot = $$$",
                 },
               ].map((step) => (
                 <article className="step" key={step.n}>
@@ -817,35 +838,83 @@ export default function GoldCalculator() {
                   </div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
+                  <div className="step-pill">{step.badge}</div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
+        {/* Fold 4: Understand Different Gold Purities */}
         <section className="purity-section section" id="guides">
-          <div className="container purity-grid">
-            <div>
+          <div className="container">
+            <div className="section-heading centered">
               <span className="section-kicker">GOLD PURITY GUIDE</span>
-              <h2>
-                Read the marks.
-                <br />
-                Understand the metal.
-              </h2>
-              <p className="lead">
-                A karat mark tells you how much of an item is pure gold. The rest is strengthening
-                base alloys—added for durability and color (yellow, white, or rose gold all share the
-                same pure gold content at a given karat).
+              <h2>Understand Different Gold Purities</h2>
+              <p>
+                A karat mark tells you how much of an item is pure gold. Compare 10K through 24K
+                purity percentages, hallmark stamps, and color richness.
               </p>
-              <div className="purity-note">
-                <Icon name="spark" size={22} />
-                <p>
-                  <strong>Where should I look?</strong>
-                  <br />
-                  Check the inside of rings, necklace clasps, bracelet backs, and earring posts
-                  under bright light.
-                </p>
-              </div>
+            </div>
+
+            <div className="purity-cards-5">
+              {[
+                {
+                  type: "10K",
+                  mark: "417",
+                  purity: "41.7%",
+                  note: "Most durable, paler cool yellow",
+                  tone: "#e6d294",
+                },
+                {
+                  type: "14K",
+                  mark: "585",
+                  purity: "58.5%",
+                  note: "Balanced strength, rich medium yellow",
+                  tone: "#e0be68",
+                },
+                {
+                  type: "18K",
+                  mark: "750",
+                  purity: "75%",
+                  note: "Deeper color, softer for everyday",
+                  tone: "#d8aa43",
+                },
+                {
+                  type: "22K",
+                  mark: "916",
+                  purity: "91.6%",
+                  note: "Intense rich color, very soft",
+                  tone: "#cf992b",
+                },
+                {
+                  type: "24K",
+                  mark: "999",
+                  purity: "99.9%",
+                  note: "Pure gold, deepest yellow, investment",
+                  tone: "#c58818",
+                },
+              ].map((card) => (
+                <article className="purity-card-item" key={card.type}>
+                  <div className="purity-card-top">
+                    <span className="purity-card-type">{card.type} Gold</span>
+                    <small className="purity-card-mark">({card.mark})</small>
+                  </div>
+                  <div
+                    className="purity-swatch"
+                    style={{ background: card.tone }}
+                    aria-hidden="true"
+                  >
+                    <span>{card.mark}</span>
+                  </div>
+                  <div className="purity-card-pct">{card.purity}</div>
+                  <small className="purity-card-label">Gold Purity</small>
+                  <p className="purity-card-note">{card.note}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="purity-footer-row">
               <div className="purity-warning">
                 <strong>Watch for plated or filled stamps (not solid gold):</strong>
                 <div className="stamp-chips">
@@ -855,97 +924,128 @@ export default function GoldCalculator() {
                   <span>RGP (Rolled Gold Plate)</span>
                 </div>
               </div>
-            </div>
-            <div className="purity-list">
-              {[
-                [24, "999", "99.9%", "Investment bars & coins"],
-                [22, "916", "91.6%", "High-purity jewelry"],
-                [18, "750", "75.0%", "Fine jewelry"],
-                [14, "585", "58.5%", "Most US jewelry"],
-                [10, "417", "41.7%", "Durable everyday jewelry"],
-              ].map(([karat, mark, purity, use]) => (
-                <div className="purity-row" key={karat}>
-                  <span className="karat-badge">
-                    {karat}
-                    <small>K</small>
-                  </span>
-                  <div>
-                    <small>HALLMARK</small>
-                    <strong>{mark}</strong>
-                  </div>
-                  <div>
-                    <small>PURE GOLD</small>
-                    <strong>{purity}</strong>
-                  </div>
-                  <div>
-                    <small>COMMON USE</small>
-                    <strong>{use}</strong>
-                  </div>
-                </div>
-              ))}
+              <Link href="/blog/how-to-read-gold-hallmarks" className="button button-dark">
+                Learn More About Gold Purity <Icon name="arrow" size={16} />
+              </Link>
             </div>
           </div>
         </section>
 
+        {/* Fold 5: How Is Scrap Gold Value Calculated? */}
         <section className="formula-section section">
           <div className="container formula-grid">
             <div>
-              <span className="section-kicker light">OUR METHODOLOGY</span>
-              <h2>
-                Nothing hidden.
-                <br />
-                Here’s the exact math.
-              </h2>
+              <span className="section-kicker light">TRANSPARENT MATH</span>
+              <h2>How Is Scrap Gold Value Calculated?</h2>
               <p>
-                We convert your item to grams, apply its gold purity, then multiply the pure gold
-                weight by the current 24K market price per gram.
+                We convert your gold weight to grams, multiply by the karat purity percentage, and
+                then multiply by the 24K gold price per gram.
               </p>
               <div className="formula">
-                <span>Weight in grams</span>
+                <strong>Melt Value</strong>
+                <b>=</b>
+                <span>Weight (g)</span>
                 <b>×</b>
                 <span>Purity</span>
                 <b>×</b>
-                <span>24K price / g</span>
-                <b>=</b>
-                <strong>Melt value</strong>
+                <span>24K Price per Gram</span>
               </div>
             </div>
             <div className="example-card">
-              <span className="section-kicker">WORKED EXAMPLE</span>
+              <span className="section-kicker">ILLUSTRATIVE EXAMPLE (NOT A LIVE QUOTE)</span>
               <h3>10 grams of 14K gold</h3>
               <div>
-                <span>Gold weight</span>
-                <strong>10.00 g</strong>
+                <span>Gold Weight</span>
+                <strong>10 grams</strong>
               </div>
               <div>
-                <span>14K purity</span>
-                <strong>× 0.585</strong>
+                <span>Purity</span>
+                <strong>14K (58.5% Gold Purity)</strong>
               </div>
               <div>
-                <span>Pure gold weight</span>
-                <strong>5.85 g</strong>
+                <span>24K Price (illustrative example)</span>
+                <strong>$100.00 per gram</strong>
               </div>
               <div>
-                <span>24K price per gram</span>
-                <strong>× {money(calculation.pricePerGram24k)}</strong>
+                <span>Estimated pure gold weight</span>
+                <strong>5.85 grams</strong>
               </div>
               <div className="example-total">
                 <span>Estimated melt value</span>
-                <strong>{money(5.85 * calculation.pricePerGram24k)}</strong>
+                <strong>$585.00</strong>
               </div>
-              <small>Example updates with the market reference shown above.</small>
+              <small>
+                Note: This is an illustrative example using $100/g for demonstration—not a live
+                market quote.
+              </small>
             </div>
           </div>
         </section>
 
+        {/* Fold 6: Melt Value vs Buyer Payout */}
+        <section className="vs-section section" id="melt-vs-payout">
+          <div className="container">
+            <div className="section-heading centered">
+              <span className="section-kicker">UNDERSTANDING YOUR OFFER</span>
+              <h2>Melt Value vs Buyer Payout</h2>
+              <p>Know the difference between raw value and cash in your hand.</p>
+            </div>
+
+            <div className="vs-grid">
+              <article className="vs-card">
+                <span className="vs-letter">A</span>
+                <div className="vs-card-body">
+                  <span className="vs-tag gold">THEORETICAL VALUE</span>
+                  <h3>Melt Value</h3>
+                  <p>
+                    The total value of your gold based on current market prices. Calculated at 100%
+                    of the spot price for the purity and weight of your items.
+                  </p>
+                </div>
+                <div className="vs-card-foot">
+                  <strong>100% MARKET VALUE</strong>
+                  <small>This is the theoretical maximum value of your gold.</small>
+                </div>
+              </article>
+
+              <div className="vs-divider" aria-hidden="true">
+                <span>VS</span>
+              </div>
+
+              <article className="vs-card">
+                <span className="vs-letter">B</span>
+                <div className="vs-card-body">
+                  <span className="vs-tag green">REAL-WORLD PAYOUT</span>
+                  <h3>Cash Offer</h3>
+                  <p>
+                    The actual amount you receive after deducting refining costs, assaying fees,
+                    and dealer overhead &amp; profit.
+                  </p>
+                </div>
+                <div className="vs-card-foot">
+                  <strong className="green-text">LESS THAN MARKET VALUE</strong>
+                  <small>The final payout reflects necessary costs and dealer margins.</small>
+                </div>
+              </article>
+            </div>
+
+            <div className="vs-takeaway">
+              <strong>THE KEY TAKEAWAY:</strong>
+              <span>Melt Value is what your gold is worth in the market.</span>
+              <span>Cash Offer is what you take home.</span>
+            </div>
+          </div>
+        </section>
+
+        {/* Fold 7: Tips Before Selling Scrap Gold */}
         <section className="selling-section section" id="selling-guide">
           <div className="container selling-grid">
             <div>
               <span className="section-kicker">SELL SMARTER</span>
-              <h2>Turn an estimate into a better offer.</h2>
+              <h2>Tips Before Selling Scrap Gold</h2>
               <p className="lead">
-                Melt value is your benchmark—not necessarily what a buyer will pay. Refining,
-                testing, operating costs, and profit are deducted from the final offer.
+                Prepare your gold before visiting a buyer so you know your benchmark and keep more
+                of your melt value.
               </p>
 
               <div className="buyer-benchmarks">
@@ -972,7 +1072,7 @@ export default function GoldCalculator() {
                 <h4>PRE-SALE CHECKLIST</h4>
                 {[
                   "Weighed items separately at home in grams",
-                  "Sorted pieces by karat (10K, 14K, 18K, 22K)",
+                  "Sorted pieces by karat (10K, 14K, 18K, 22K, 24K)",
                   "Checked if any stones or designer value apply",
                   "Compared at least 3 offers in the calculator",
                 ].map((label, idx) => (
@@ -988,28 +1088,24 @@ export default function GoldCalculator() {
                   </label>
                 ))}
               </div>
-
-              <a className="text-link" href="#calculator">
-                Calculate before you sell <Icon name="arrow" size={17} />
-              </a>
             </div>
             <div className="tip-list">
               {[
                 [
-                  "Get at least three quotes",
-                  "Compare local jewelers, refiners, and reputable online buyers using the comparison tool above.",
+                  "Check Gold Purity",
+                  "Identify the karat (10K, 14K, 18K, 22K, or 24K) before selling and separate pieces by stamp.",
                 ],
                 [
-                  "Ask for the payout percentage",
-                  "A transparent buyer should explain their offer as a percentage of today's melt value.",
+                  "Weigh Your Gold",
+                  "Know the accurate weight in grams, pennyweight (DWT), or troy ounces on a digital scale.",
                 ],
                 [
-                  "Separate by karat first",
-                  "Never let mixed 10K and 18K pieces be weighed together and valued at one blended low rate.",
+                  "Compare Buyer Offers",
+                  "Check multiple buyers using the comparison tool above to find the highest payout percentage.",
                 ],
                 [
-                  "Watch for hidden assay or mail fees",
-                  "Confirm shipping, insurance, refining, and return fees before handing over your gold.",
+                  "Understand Deductions",
+                  "Ask about assay fees, shipping, and refining charges upfront before handing over your gold.",
                 ],
               ].map((tip, index) => (
                 <article key={tip[0]}>
@@ -1024,7 +1120,54 @@ export default function GoldCalculator() {
           </div>
         </section>
 
-        <section className="faq-section section">
+        {/* Fold 8: Why Use Our Scrap Gold Calculator? */}
+        <section className="benefits-section section" id="why-use">
+          <div className="container">
+            <div className="section-heading centered">
+              <span className="section-kicker">BUILT FOR SELLERS</span>
+              <h2>Why Use Our Scrap Gold Calculator?</h2>
+              <p>
+                Everything you need to value gold jewelry, coins, or scrap accurately with zero
+                commissions.
+              </p>
+            </div>
+            <div className="benefits-grid">
+              {[
+                {
+                  icon: "check" as const,
+                  title: "Free to Use",
+                  text: "No account required, no subscriptions, and zero hidden charges.",
+                },
+                {
+                  icon: "clock" as const,
+                  title: "Instant Gold Value Estimates",
+                  text: "Real-time melt value and payout ranges update as you type.",
+                },
+                {
+                  icon: "spark" as const,
+                  title: "Multiple Gold Purity Options",
+                  text: "Supports 10K, 14K, 18K, 22K, and 24K gold across multiple items.",
+                },
+                {
+                  icon: "shield" as const,
+                  title: "Transparent Calculation Formula",
+                  text: "Clear gram, DWT, and troy ounce math backed by live XAU/USD rates.",
+                },
+              ].map((b) => (
+                <article className="benefit-card" key={b.title}>
+                  <div className="benefit-icon">
+                    <Icon name={b.icon} size={22} />
+                  </div>
+                  <h3>{b.title}</h3>
+                  <p>{b.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Fold 9: FAQ's */}
+        <section className="faq-section section" id="faq">
           <div className="container faq-grid">
             <div>
               <span className="section-kicker">COMMON QUESTIONS</span>
@@ -1062,6 +1205,28 @@ export default function GoldCalculator() {
                   <p>{faq[1]}</p>
                 </details>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Fold 10: Final CTA */}
+        <section className="final-cta-section">
+          <div className="container final-cta-card">
+            <div>
+              <span className="section-kicker light">READY TO VALUE YOUR GOLD?</span>
+              <h2>Calculate Your Scrap Gold Value Before You Sell.</h2>
+              <p>
+                Get live XAU/USD melt values, itemized karat breakdowns, and buyer offer
+                comparisons in seconds—100% free.
+              </p>
+            </div>
+            <div className="final-cta-actions">
+              <a href="#calculator" className="calculate-button final-cta-btn">
+                Calculate My Gold Value <Icon name="arrow" size={18} />
+              </a>
+              <Link href="/blog" className="button button-outline">
+                Read Gold Guides
+              </Link>
             </div>
           </div>
         </section>
