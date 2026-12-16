@@ -3414,10 +3414,11 @@ footer .logo-mark {
 }
 .final-cta-card {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
 }
 .final-cta-card h2 {
   font-size: clamp(26px, 3.2vw, 36px);
@@ -3427,12 +3428,14 @@ footer .logo-mark {
 .final-cta-card p {
   color: #b8c0c7;
   font-size: 14px;
-  max-width: 560px;
+  max-width: 620px;
+  margin: 0 auto;
   line-height: 1.7;
 }
 .final-cta-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
 }

@@ -1067,8 +1067,8 @@ export default function GoldCalculator() {
               <span className="section-kicker light">READY TO VALUE YOUR GOLD?</span>
               <h2>Calculate Your Scrap Gold Value Before You Sell.</h2>
               <p>
-                Get live XAU/USD melt values, itemized karat breakdowns, and buyer offer
-                comparisons in seconds—100% free.
+                Get live XAU/USD melt values, karat purity benchmarks, and expected payout ranges in
+                seconds—100% free.
               </p>
             </div>
             <div className="final-cta-actions">
@@ -1079,17 +1079,6 @@ export default function GoldCalculator() {
                 Read Gold Guides
               </Link>
             </div>
-          </div>
-        </section>
-
-        <section className="disclaimer">
-          <div className="container disclaimer-inner">
-            <Icon name="shield" size={24} />
-            <p>
-              <strong>Important:</strong> Estimates are informational only and are not an offer to
-              buy. Actual value depends on professional testing, exact weight, market price, and
-              buyer terms.
-            </p>
           </div>
         </section>
       </main>
