@@ -6,7 +6,7 @@ import { DEFAULT_FAQS } from "@/data/siteData";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | GoldWorth",
   description:
-    "Clear answers to common questions about scrap gold melt value, hallmarks, gemstones, and buyer payouts.",
+    "All the facts you must know prior to weighing, counting or selling your gold scraps.",
 };
 
 export default function FaqPage() {
@@ -20,7 +20,7 @@ export default function FaqPage() {
             <span className="sc-pill">COMMON QUESTIONS</span>
             <h1>Frequently Asked Questions</h1>
             <p className="sc-hero-lead">
-              Everything you need to know before weighing, calculating, or selling scrap gold.
+              All the facts you must know prior to weighing, counting or selling your gold scraps.
             </p>
           </div>
         </section>

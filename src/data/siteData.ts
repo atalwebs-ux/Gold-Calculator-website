@@ -260,33 +260,51 @@ export const DEFAULT_CATEGORIES = [
 export const DEFAULT_FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "How accurate is this scrap gold calculator?",
+    question: "1. Can I work out the number of gold coins and bars?",
     answer:
-      "The unit conversion and purity math are exact. Your final offer depends on professional karat testing, calibrated scale weight, and the buyer's payout percentage.",
+      "Yes, our scrap gold calculator can accept the weight and purity of gold coins or gold bars to calculate what they are worth today.",
   },
   {
     id: "faq-2",
-    question: "What is the difference between melt value and buyer payout?",
+    question: "2. Does the calculator have gemstones included in the total gold weight?",
     answer:
-      "Melt value is 100% of the pure gold market value. Buyer payouts are typically 75%–90% of melt value after refining, testing, and dealer overhead.",
+      "No, gemstones are not included in the calculation. Measure the gold separately to give a more accurate estimate, using the gold scrap calculator.",
   },
   {
     id: "faq-3",
-    question: "What if my gold has no hallmark stamp?",
+    question: "3. If I don't know the karat purity of my gold, what should I do?",
     answer:
-      "Do not guess. A jeweler or gold buyer can verify purity non-destructively using an XRF analyzer or electronic/acid testing.",
+      "Look at the hallmark or ask a jeweller to test to see if it is pure. If you have not been misled into believing the karat of a gold piece, type the correct karat number into the calculator for gold.",
   },
   {
     id: "faq-4",
-    question: "Are diamonds or gemstones included in the estimate?",
+    question: "4. How would one go about converting the 24K gold price from troy ounces to grams?",
     answer:
-      "No. Weigh only the gold content when possible, as scrap buyers generally exclude non-gold stone weight from melt payouts.",
+      "To accurately value gold scrap, the price of gold in troy ounces is divided by 31.1035 to convert it to the price per gram.",
   },
   {
     id: "faq-5",
-    question: "What do stamps like GP, GF, or HGE mean?",
+    question: "5. Is it possible for two gold objects of equal weight to be of unequal value?",
     answer:
-      "GP (Gold Plated), GF (Gold Filled), and HGE (Heavy Gold Electroplate) indicate a thin gold layer over base metal—not solid gold.",
+      "Yes, 2 items can be of different value due to different karat purities. A goldcalc estimate takes into account the weight of the gold and its purity.",
+  },
+  {
+    id: "faq-6",
+    question: "6. Is the calculator displaying the guaranteed sum I will receive?",
+    answer:
+      "No, the scrap gold calculator USA does not guarantee a payout, it is rather an estimate of the value of the gold that can be melted down. Testing and refining fees and buyer deductions are the components of final offers.",
+  },
+  {
+    id: "faq-7",
+    question: "7. What other information should I look for when determining which gold buyer to choose?",
+    answer:
+      "Know your estimated value using a gold scrap price calculator, compare buyer payouts, service fees and final offers before selling gold.",
+  },
+  {
+    id: "faq-8",
+    question: "8. Does the estimated value of the scrap gold change in the market?",
+    answer:
+      "Yes, your estimated value may change if you change market rates. A new scrap gold calculator assists in getting a sense of the current gold spot rates.",
   },
 ];
 
