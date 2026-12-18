@@ -292,7 +292,7 @@ export default function GoldCalculator() {
               <span /> Trusted scrap gold calculator
             </div>
             <h1>
-              Know Your Scrap Gold Worth With Our <em>Scrap Gold Calculator</em>
+              Scrap Gold Calculator: <em>Know Your Gold&apos;s Worth</em>
             </h1>
             <p className="hero-copy">
               Get a quick and clear estimate of your scrap gold value with our scrap gold calculator
