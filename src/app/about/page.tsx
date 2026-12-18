@@ -32,43 +32,39 @@ export default function AboutPage() {
               <span className="sc-pill">OUR COMMITMENTS</span>
               <h2>What Drives Us Forward?</h2>
               <p>
-                Most gold retailers make house calls without verification of the gold content of the
-                jewellery and the current price of gold. We have a gold value calculator to make it
-                easier to determine the value of gold before you decide to sell it.
+                Many gold sellers visit buyers without knowing the actual gold content of their
+                jewelry or the current market price. Our gold value calculator makes it easier to
+                understand your gold&apos;s estimated worth before deciding to sell.
               </p>
               <div className="sc-grid-2">
                 <div className="sc-ice-card">
                   <div className="sc-icon-circle">🎯</div>
                   <h3>Our Mission</h3>
                   <p>
-                    Empower your everyday jewellery owner and gold sellers with immediate and simple
-                    to understand estimates of the melt value of gold jewellery. The current spot
-                    prices and standard purity calculations are used in our gold calculator,
-                    ensuring that our users are able to make informed decisions without commission
-                    or hidden charges.
+                    Empower everyday jewelry owners and gold sellers with quick, easy-to-understand
+                    estimates of their gold&apos;s melt value. Our gold calculator uses current spot
+                    prices and standard purity calculations to help users make informed decisions
+                    without commissions or hidden charges.
                   </p>
                 </div>
                 <div className="sc-ice-card">
                   <div className="sc-icon-circle">🔍</div>
                   <h3>Our Vision</h3>
                   <p>
-                    Valuing precious metals, from the 10K to 24K hallmarks, and even converting
-                    pennyweight to grams and comparing dealer payout percentages are here to make it
-                    accessible to everyone. No matter what type of gold pricing calculator you are
-                    using, we are looking to simplify and clarify the prices of gold. We also hope
-                    to provide sellers at all locations in the USA with reliable valuation
-                    information via our scrap gold calculator USA.
+                    Make precious metal valuation accessible to everyone, from understanding 10K to
+                    24K hallmarks to converting pennyweight into grams and comparing dealer payout
+                    percentages. We also aim to provide sellers across the USA with reliable
+                    valuation information through our scrap gold calculator USA.
                   </p>
                 </div>
                 <div className="sc-mint-card">
                   <div className="sc-icon-circle green">✓</div>
                   <h3>Our Purpose</h3>
                   <p>
-                    Scrap gold calculator does not deal in gold, nor run a pawn shop or collect
-                    referral fees. Our goldcalc methodology is based on individual calculations that
-                    enable the user to get an idea of the estimated melt value before contacting the
-                    buyer. We are focused on simplicity of results, ease of pricing method and user
-                    privacy while at the same time making the calculations easy and accessible.
+                    Our scrap gold calculator does not buy gold, operate pawn shops, or collect
+                    referral fees. Our GoldCalc methodology focuses on independent calculations that
+                    help users understand their estimated melt value before approaching a gold
+                    buyer.
                   </p>
                 </div>
               </div>
