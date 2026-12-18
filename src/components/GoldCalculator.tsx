@@ -292,23 +292,22 @@ export default function GoldCalculator() {
               <span /> Trusted scrap gold calculator
             </div>
             <h1>
-              Calculate Your Scrap
-              <br />
-              Gold Value <em>Instantly</em>
+              Know Your Scrap Gold Worth With Our <em>Scrap Gold Calculator</em>
             </h1>
             <p className="hero-copy">
-              Get a clear estimate based on the latest gold price. Compare buyer offers, inspect
-              exact gram-by-gram math, and know your benchmark before you sell.
+              Get a quick and clear estimate of your scrap gold value with our scrap gold calculator
+              using the latest gold prices. Check purity, calculate weight-based value, and compare
+              buyer offers before you sell.
             </p>
             <div className="trust-row">
               <span>
-                <Icon name="check" size={17} /> Verified market price
+                <Icon name="check" size={17} /> LIVE GOLD PRICE
               </span>
               <span>
-                <Icon name="check" size={17} /> Itemized breakdown
+                <Icon name="check" size={17} /> ACCURATE VALUE ESTIMATE
               </span>
               <span>
-                <Icon name="check" size={17} /> Buyer offer comparison
+                <Icon name="check" size={17} /> SMART OFFER COMPARISON
               </span>
             </div>
 
@@ -589,10 +588,11 @@ export default function GoldCalculator() {
           <div className="container">
             <div className="section-heading centered">
               <span className="section-kicker">STEP-BY-STEP GUIDE</span>
-              <h2>How Does a Gold Calculator Work?</h2>
+              <h2>How to Calculate Your Gold Value in 3 Easy Steps?</h2>
               <p>
-                Three simple steps turn your scale weight and karat stamp into an instant,
-                live-market melt value estimate.
+                Find out what your gold is worth in just three simple steps. Our scrap gold
+                calculator makes it easy to enter your weight, select its purity, and get an instant
+                estimate based on the latest market price.
               </p>
             </div>
             <div className="steps">
@@ -601,22 +601,22 @@ export default function GoldCalculator() {
                   icon: "scale" as const,
                   n: "01",
                   title: "Enter Gold Weight",
-                  text: "Add the weight of your gold item in grams, pennyweight (DWT), or troy ounces.",
-                  badge: "Grams · DWT · Troy oz",
+                  text: "Start by entering the weight of your gold item. Choose your preferred measurement unit to get a clear and accurate calculation with our scrap gold calculator.",
+                  badge: "Grams · DWT · Troy Ounces",
                 },
                 {
                   icon: "spark" as const,
                   n: "02",
-                  title: "Select Gold Purity",
-                  text: "Choose 10K, 14K, 18K, 22K or 24K based on the hallmark stamp on your gold.",
+                  title: "Select Your Gold Purity",
+                  text: "Check the hallmark on your gold item and choose its karat value. Whether your gold is 10K, 14K, 18K, 22K, or 24K, the gold calculator adjusts the estimated value according to its purity.",
                   badge: "10K · 14K · 18K · 22K · 24K",
                 },
                 {
                   icon: "chart" as const,
                   n: "03",
-                  title: "Calculate Gold Value",
-                  text: "Get your estimated gold melt value instantly using the live XAU/USD spot price.",
-                  badge: "Weight × Purity % × Spot = $$$",
+                  title: "Calculate Your Gold Value",
+                  text: "Get an instant estimate of your gold's melt value using the current XAU/USD spot price. Use our scrap gold calculator usa to understand your gold's worth and compare buyer offers before selling.",
+                  badge: "Weight × Purity × Live Spot Price = Estimated Gold Value",
                 },
               ].map((step) => (
                 <article className="step" key={step.n}>
@@ -638,10 +638,11 @@ export default function GoldCalculator() {
           <div className="container">
             <div className="section-heading centered">
               <span className="section-kicker">GOLD PURITY GUIDE</span>
-              <h2>Understand Different Gold Purities</h2>
+              <h2>Scrap Gold Calculator: Understand Different Gold Purities</h2>
               <p>
-                A karat mark tells you how much of an item is pure gold. Compare 10K through 24K
-                purity percentages, hallmark stamps, and color richness.
+                A karat mark reveals how much pure gold your item contains. Use goldcalc to explore
+                10K to 24K purity levels, compare gold percentages, and understand hallmark stamps
+                and color differences.
               </p>
             </div>
 
@@ -732,19 +733,21 @@ export default function GoldCalculator() {
           <div className="container formula-grid">
             <div>
               <span className="section-kicker light">TRANSPARENT MATH</span>
-              <h2>How Is Scrap Gold Value Calculated?</h2>
+              <h2>How Does A Scrap Gold Calculator Determine Your Gold&apos;s Value?</h2>
               <p>
-                We convert your gold weight to grams, multiply by the karat purity percentage, and
-                then multiply by the 24K gold price per gram.
+                A gold scrap calculator will convert your gold weight to grams, multiply by the
+                percentage of karat purity and then by the current gold price of 24K gold per gram.
+                Understand the approximate gold scrap melt value before selling with this simple
+                calculation.
               </p>
               <div className="formula">
-                <strong>Melt Value</strong>
+                <strong>MELT VALUE</strong>
                 <b>=</b>
-                <span>Weight (g)</span>
+                <span>WEIGHT (G)</span>
                 <b>×</b>
-                <span>Purity</span>
+                <span>PURITY (%)</span>
                 <b>×</b>
-                <span>24K Price per Gram</span>
+                <span>24K PRICE PER GRAM</span>
               </div>
             </div>
             <div className="example-card">
@@ -850,10 +853,11 @@ export default function GoldCalculator() {
           <div className="container">
             <div className="section-heading centered">
               <span className="section-kicker">SELL SMARTER</span>
-              <h2>Tips Before Selling Scrap Gold</h2>
+              <h2>Tips to Follow Before Selling Your Scrap Gold</h2>
               <p>
-                Prepare your gold before visiting a buyer so you know your benchmark and keep more
-                of your melt value.
+                Become prepared before going to a gold buyer. Weigh yourself, get an idea of the
+                value of your gold and compare offers with a gold scale calculator before you make
+                your selling decision.
               </p>
             </div>
 
@@ -861,19 +865,19 @@ export default function GoldCalculator() {
               {[
                 [
                   "Check Gold Purity",
-                  "Identify the karat (10K, 14K, 18K, 22K, or 24K) before selling and separate pieces by stamp.",
+                  "Identify the karat (10K, 14K, 18K, 22K, or 24K) before selling. Sort out the gold pieces by purity stamps to facilitate judging.",
                 ],
                 [
-                  "Weigh Your Gold",
-                  "Know the accurate weight in grams, pennyweight (DWT), or troy ounces on a digital scale.",
+                  "Weigh Your Gold Accurately",
+                  "Always weigh your gold in grams, DWT or troy ounces on a reliable digital scale. Getting an accurate weight will give you a better estimated value.",
                 ],
                 [
                   "Compare Buyer Offers",
-                  "Check multiple buyers using the comparison tool above to find the highest payout percentage.",
+                  "You can use the scrap gold calculator usa to get a better appreciation of the value of your gold and check out numerous offers provided by different gold purchasers. Compare the payout percentage of the game before you play.",
                 ],
                 [
-                  "Understand Deductions",
-                  "Ask about assay fees, shipping, and refining charges upfront before handing over your gold.",
+                  "Understand All Deductions",
+                  "Before you give gold to the buyers, inquire about the assay fee, shipping costs and refining fees. The goldcalc scrap gold calculator can assist you set a value benchmark and what deductions may influence your end of the chain payoff.",
                 ],
               ].map((tip, index) => (
                 <article className="sell-tip-card" key={tip[0]}>
@@ -976,33 +980,34 @@ export default function GoldCalculator() {
           <div className="container">
             <div className="section-heading centered">
               <span className="section-kicker">BUILT FOR SELLERS</span>
-              <h2>Why Use Our Scrap Gold Calculator?</h2>
+              <h2>What Makes Our Scrap Gold Calculator Better?</h2>
               <p>
-                Everything you need to value gold jewelry, coins, or scrap accurately with zero
-                commissions.
+                Use the simple calculations, current gold prices, and tools to get a clear picture
+                of your gold&apos;s value. All the tools necessary to make sure you are getting the
+                highest value and the best deal on gold.
               </p>
             </div>
             <div className="benefits-grid">
               {[
                 {
                   icon: "check" as const,
-                  title: "Free to Use",
-                  text: "No account required, no subscriptions, and zero hidden charges.",
+                  title: "01. Free and Easy to Use",
+                  text: "Estimate the value of your gold without subscriptions, registration or fees. Get started in just a few clicks.",
                 },
                 {
                   icon: "clock" as const,
-                  title: "Instant Gold Value Estimates",
-                  text: "Real-time melt value and payout ranges update as you type.",
+                  title: "02. Instant Gold Value Estimates",
+                  text: "Rapidly receive up to the date value estimates in line with market rates. Our gold scale calculator helps to verify weight and determine the value of your gold.",
                 },
                 {
                   icon: "spark" as const,
-                  title: "Multiple Gold Purity Options",
-                  text: "Supports 10K, 14K, 18K, 22K, and 24K gold across multiple items.",
+                  title: "03. Multiple Gold Purity Options",
+                  text: "Determine the purity of gold coins – 10K, 14K, 18K, 22K, and 24K. If you're working with gold jewelry, or scrap gold, choose the appropriate gold purity level for your calculation.",
                 },
                 {
                   icon: "shield" as const,
-                  title: "Transparent Calculation Formula",
-                  text: "Clear gram, DWT, and troy ounce math backed by live XAU/USD rates.",
+                  title: "04. Perform clear and transparent calculations",
+                  text: "Know the impact of weight, purity and live gold rates on the estimated value. You can use the scrap gold calculator usa to help you determine the value of your gold and consider the offers of buyers before selling.",
                 },
               ].map((b) => (
                 <article className="benefit-card" key={b.title}>
@@ -1022,30 +1027,37 @@ export default function GoldCalculator() {
           <div className="container faq-grid">
             <div>
               <span className="section-kicker">COMMON QUESTIONS</span>
-              <h2>Before you weigh, calculate, or sell.</h2>
-              <p>Clear answers to the questions we hear most often.</p>
+              <h2>Before You Weigh, Calculate, or Sell</h2>
+              <p>
+                Know how to apply a scrap gold calculator and what you&apos;re likely to get for
+                your gold before you take an offer.
+              </p>
             </div>
             <div className="accordions">
               {[
                 [
-                  "How accurate is this scrap gold calculator?",
-                  "The unit conversion and purity math are precise. Your final offer can vary after professional testing, scale calibration, buyer costs, and market movement.",
+                  "1. How is the Scrap Gold Calculator Accurate?",
+                  "A scrap gold calculator helps with estimating the value of gold based on its weight, purity, and the prevailing market price. Final offer for purchase may change due to the testing and refining costs, and other deductions.",
                 ],
                 [
-                  "What is the difference between melt value and payout?",
-                  "Melt value is the theoretical value of the pure gold content. A buyer payout is lower because buyers cover testing, refining, overhead, and margin.",
+                  "2. What's the difference between a Gold Calculator and a Gold Scrap Calculator?",
+                  "There are gold calculator and gold scrap calculator to estimate the value of gold and gold scrap based on its purity and weight respectively.",
                 ],
                 [
-                  "What if my gold has no hallmark?",
-                  "Do not guess if value matters. A jeweler or gold buyer can test unmarked pieces using acid, electronic, or X-ray fluorescence methods.",
+                  "3. What is the price of gold scraps?",
+                  "A gold scrap price calculator works out the current gold market rate, the weight of the item and the karat purity to determine the value of your gold.",
                 ],
                 [
-                  "Are gemstones included in the estimate?",
-                  "No. Enter the approximate gold-only weight when possible. This calculator does not value gemstones or collectible craftsmanship.",
+                  "4. Do I have a Scrap Gold Calculator USA to compare the offers of the buyers?",
+                  "Yes. A scrap gold calculator assists you in knowing the value of your gold and also contrasting the offers from other gold purchasers prior to offering gold.",
                 ],
                 [
-                  "Why does the gold price change?",
-                  "Gold trades globally throughout the day. Currency, interest rates, inflation expectations, and demand all influence the spot price.",
+                  "5. What's the purpose of a gold value calculator on a gold scale?",
+                  "A gold scale calculator is a handy tool for measuring gold weight in grams, penny weight (DWT) or troy ounces. Weight is crucial to obtaining a value estimate that is accurate.",
+                ],
+                [
+                  "6. What is Goldcalc and how does it help to calculate the value of gold?",
+                  "Goldcalc is a simple way to understand gold value calculations. Enter your item's weight and purity to estimate its worth using the current market price.",
                 ],
               ].map((faq, index) => (
                 <details key={faq[0]} open={index === 0}>
@@ -1064,19 +1076,19 @@ export default function GoldCalculator() {
         <section className="final-cta-section">
           <div className="container final-cta-card">
             <div>
-              <span className="section-kicker light">READY TO VALUE YOUR GOLD?</span>
-              <h2>Calculate Your Scrap Gold Value Before You Sell.</h2>
+              <span className="section-kicker light">READY TO KNOW YOUR GOLD&apos;S WORTH?</span>
+              <h2>Calculate Your Scrap Gold Value with Confidence.</h2>
               <p>
-                Get live XAU/USD melt values, karat purity benchmarks, and expected payout ranges in
-                seconds—100% free.
+                Get an instant estimate using current gold prices, karat purity, and accurate weight
+                calculations. Know your gold&apos;s worth before accepting a buyer&apos;s offer.
               </p>
             </div>
             <div className="final-cta-actions">
               <a href="#calculator" className="calculate-button final-cta-btn">
-                Calculate My Gold Value <Icon name="arrow" size={18} />
+                CALCULATE GOLD VALUE <Icon name="arrow" size={18} />
               </a>
               <Link href="/blog" className="button button-outline">
-                Read Gold Guides
+                EXPLORE GOLD GUIDES
               </Link>
             </div>
           </div>
