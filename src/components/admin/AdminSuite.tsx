@@ -159,9 +159,9 @@ export default function AdminSuite() {
       <div className="admin-login-shell">
         <div className="admin-login-card">
           <div className="admin-login-brand">
-            <img src="/images/logo.png" alt="GoldWorth logo" className="logo-img" />
+            <img src="/images/logo.png" alt="Scrap Gold logo" className="logo-img" />
             <span className="logo-type">
-              GOLD<span>WORTH</span>
+              SCRAP <span>GOLD</span>
             </span>
           </div>
           <h1>GoldWorth Admin Panel</h1>
@@ -241,8 +241,8 @@ export default function AdminSuite() {
           >
             ☰
           </button>
-          <img src="/images/logo.png" alt="GoldWorth logo" className="sa-brand-logo" />
-          <strong>GoldWorth</strong>
+          <img src="/images/logo.png" alt="Scrap Gold logo" className="sa-brand-logo" />
+          <strong>Scrap Gold</strong>
           <span className="sa-suite-badge">ADMIN SUITE</span>
         </div>
         <div className="sa-header-actions">

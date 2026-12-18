@@ -6,10 +6,10 @@ import { useState } from "react";
 
 export function Logo() {
   return (
-    <Link className="logo" href="/" aria-label="GoldWorth home">
-      <img src="/images/logo.png" alt="GoldWorth logo" className="logo-img" />
+    <Link className="logo" href="/" aria-label="Scrap Gold home">
+      <img src="/images/logo.png" alt="Scrap Gold logo" className="logo-img" />
       <span className="logo-type">
-        GOLD<span>WORTH</span>
+        SCRAP <span>GOLD</span>
       </span>
     </Link>
   );
