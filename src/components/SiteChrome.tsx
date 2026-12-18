@@ -97,9 +97,15 @@ export function SiteFooter() {
     <footer id="footer" className={isSubpage ? "sc-footer" : undefined}>
       <div className="container footer-top">
         <div className="footer-brand">
-          <Logo />
+          <Link className="logo" href="/" aria-label="Scrap Gold Calculator home">
+            <img src="/images/logo.png" alt="Scrap Gold Calculator logo" className="logo-img" />
+            <span className="logo-type">
+              SCRAP GOLD <span>CALCULATOR</span>
+            </span>
+          </Link>
           <p>
-            A clear, independent benchmark for anyone buying, selling, or learning about scrap gold.
+            A simple, independent scrap gold calculator to help you estimate gold value,
+            understand market prices, and make informed selling decisions with confidence.
           </p>
         </div>
         <div>
