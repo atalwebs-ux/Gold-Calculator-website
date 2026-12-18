@@ -865,19 +865,19 @@ export default function GoldCalculator() {
               {[
                 [
                   "Check Gold Purity",
-                  "Identify the karat (10K, 14K, 18K, 22K, or 24K) before selling. Sort out the gold pieces by purity stamps to facilitate judging.",
+                  "Identify your gold's karat (10K, 14K, 18K, 22K, or 24K) before selling. Separate your gold items according to their purity stamps for easier evaluation.",
                 ],
                 [
                   "Weigh Your Gold Accurately",
-                  "Always weigh your gold in grams, DWT or troy ounces on a reliable digital scale. Getting an accurate weight will give you a better estimated value.",
+                  "Measure your gold in grams, DWT, or troy ounces using a reliable digital scale. Accurate weight measurements help provide a more dependable estimate of your gold's value.",
                 ],
                 [
                   "Compare Buyer Offers",
-                  "You can use the scrap gold calculator usa to get a better appreciation of the value of your gold and check out numerous offers provided by different gold purchasers. Compare the payout percentage of the game before you play.",
+                  "Use the scrap gold calculator USA to understand your gold's estimated value and evaluate offers from different gold buyers. Compare their payout percentages to make a more informed selling decision.",
                 ],
                 [
                   "Understand All Deductions",
-                  "Before you give gold to the buyers, inquire about the assay fee, shipping costs and refining fees. The goldcalc scrap gold calculator can assist you set a value benchmark and what deductions may influence your end of the chain payoff.",
+                  "Before selling your gold, ask buyers about assay charges, shipping costs, and refining fees. GoldCalc helps establish a value benchmark so you can understand how deductions may affect your final payout.",
                 ],
               ].map((tip, index) => (
                 <article className="sell-tip-card" key={tip[0]}>
@@ -982,32 +982,32 @@ export default function GoldCalculator() {
               <span className="section-kicker">BUILT FOR SELLERS</span>
               <h2>What Makes Our Scrap Gold Calculator Better?</h2>
               <p>
-                Use the simple calculations, current gold prices, and tools to get a clear picture
-                of your gold&apos;s value. All the tools necessary to make sure you are getting the
-                highest value and the best deal on gold.
+                Use straightforward calculations, updated gold prices, and helpful tools to
+                understand your gold&apos;s estimated value. Everything you need to evaluate your
+                gold and make more informed selling decisions.
               </p>
             </div>
             <div className="benefits-grid">
               {[
                 {
                   icon: "check" as const,
-                  title: "01. Free and Easy to Use",
-                  text: "Estimate the value of your gold without subscriptions, registration or fees. Get started in just a few clicks.",
+                  title: "1. Free and Easy to Use",
+                  text: "Calculate your gold's estimated value with our simple calculator. No subscriptions, registration, or hidden fees are required. Just enter your gold weight and purity to receive an estimate in seconds.",
                 },
                 {
                   icon: "clock" as const,
-                  title: "02. Instant Gold Value Estimates",
-                  text: "Rapidly receive up to the date value estimates in line with market rates. Our gold scale calculator helps to verify weight and determine the value of your gold.",
+                  title: "2. Instant Gold Value Estimates",
+                  text: "Quickly receive up-to-date value estimates based on current market rates. Our gold scale calculator helps you check the weight and understand the estimated worth of your gold items.",
                 },
                 {
                   icon: "spark" as const,
-                  title: "03. Multiple Gold Purity Options",
-                  text: "Determine the purity of gold coins – 10K, 14K, 18K, 22K, and 24K. If you're working with gold jewelry, or scrap gold, choose the appropriate gold purity level for your calculation.",
+                  title: "3. Multiple Gold Purity Options",
+                  text: "Calculate the value of gold in different purity levels, including 10K, 14K, 18K, 22K, and 24K. Whether you have gold jewelry or scrap gold, select the correct karat purity for your calculation.",
                 },
                 {
                   icon: "shield" as const,
-                  title: "04. Perform clear and transparent calculations",
-                  text: "Know the impact of weight, purity and live gold rates on the estimated value. You can use the scrap gold calculator usa to help you determine the value of your gold and consider the offers of buyers before selling.",
+                  title: "4. Clear and Transparent Calculations",
+                  text: "Understand how weight, purity, and current gold prices affect your estimated value. Use our scrap gold calculator USA to check your gold's worth and evaluate different buyer offers before making your selling decision.",
                 },
               ].map((b) => (
                 <article className="benefit-card" key={b.title}>
