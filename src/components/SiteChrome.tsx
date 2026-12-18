@@ -7,9 +7,7 @@ import { useState } from "react";
 export function Logo() {
   return (
     <Link className="logo" href="/" aria-label="GoldWorth home">
-      <span className="logo-mark">
-        <span>G</span>
-      </span>
+      <img src="/images/logo.png" alt="GoldWorth logo" className="logo-img" />
       <span className="logo-type">
         GOLD<span>WORTH</span>
       </span>
