@@ -17,10 +17,11 @@ export default function HowItWorksPage() {
           <div className="container">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "How It Works" }]} />
             <span className="sc-pill">METHODOLOGY</span>
-            <h1>How Our Scrap Gold Calculator Works</h1>
+            <h1>How Our Scrap Gold Calculator Works?</h1>
             <p className="sc-hero-lead">
-              Every estimate follows standard gold-market formulas—converting weight to grams,
-              applying karat purity, and multiplying by the live 24K spot price per gram.
+              Our scrap gold calculator helps you estimate the value of your gold based on its
+              weight, karat purity, and the current 24K gold market price. Simply enter your gold
+              weight, select the purity level, and get an estimated scrap value.
             </p>
           </div>
         </section>
@@ -80,37 +81,36 @@ export default function HowItWorksPage() {
               <span className="sc-pill">COMMON QUESTIONS</span>
               <h2>Methodology FAQ</h2>
               <div className="accordions mt-4">
-                <details open>
-                  <summary>
-                    Why does a buyer offer less than 100% of melt value?
-                    <span />
-                  </summary>
-                  <p>
-                    Buyers deduct refining fees, assay testing, insurance, and operating margin. A
-                    fair payout is typically 75% to 90% of melt value depending on volume and buyer
-                    type.
-                  </p>
-                </details>
-                <details>
-                  <summary>
-                    Does yellow, white, or rose gold change the formula?
-                    <span />
-                  </summary>
-                  <p>
-                    No. 14K yellow, white, and rose gold all contain 58.5% pure gold. Only the
-                    remaining alloys differ.
-                  </p>
-                </details>
-                <details>
-                  <summary>
-                    How often is the spot price verified?
-                    <span />
-                  </summary>
-                  <p>
-                    Each page load fetches the latest XAU/USD price via our server route, and you
-                    can click Refresh anytime inside the calculator header.
-                  </p>
-                </details>
+                {[
+                  [
+                    "1. Why is the selling price of the scrap gold less than the value calculated?",
+                    "A scrap gold calculator works out the value of your gold based on weight, purity and gold market rates. But gold buyers can deduct the refining costs, testing fees and handling charges. It is also dependent upon the amount of gold scrap available and the policy of the buyer.",
+                  ],
+                  [
+                    "2. Does gold color impact the calculation of the Scrap gold?",
+                    "No. Yellow, White and Rose Gold are all considered to have a gold content with a karat purity. Their alloy contents vary, but a gold scrap calculator has the same formula based on the purity of the gold.",
+                  ],
+                  [
+                    "3. How often is the gold price changed?",
+                    "The gold calculator uses the latest available 24K gold spot price per gram to estimate your gold's value. You can refresh the price to obtain a different estimate. In any gold standard calculator, it is essential to check the current market price to ensure accurate valuation.",
+                  ],
+                  [
+                    "4. How does a scrap gold calculator determine the value of gold?",
+                    "There are three factors to be taken into account while making use of a gold scrap price calculator, which happen to be gold weight, karat purity and the spot price of gold. A gold scale calculator can also be used to check the weight prior to putting it into the calculator.",
+                  ],
+                  [
+                    "5. What is the price of a gold with 2 different karat?",
+                    "Yes. A scrap gold calculator USA can be used to determine the value of various gold purities such as 10K, 14K, 18K, 22K and 24K. Just type in the weight, choose the karat number and an approximation of its value will be provided given the prevailing market value.",
+                  ],
+                ].map(([q, a], idx) => (
+                  <details key={q} open={idx === 0}>
+                    <summary>
+                      {q}
+                      <span />
+                    </summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
               </div>
             </div>
           </div>
@@ -120,8 +120,11 @@ export default function HowItWorksPage() {
           <div className="container">
             <div className="sc-dark-cta">
               <div>
-                <h2>Test your gold pieces with live market pricing</h2>
-                <p>Calculate itemized melt values and compare buyer offers instantly.</p>
+                <h2>Get the Best Value for Your Scrap Gold</h2>
+                <p>
+                  Check your gold&apos;s estimated melt value using its weight, karat purity, and
+                  the latest market price.
+                </p>
               </div>
               <Link href="/#calculator" className="sc-btn-white">
                 Calculate My Gold Value →
