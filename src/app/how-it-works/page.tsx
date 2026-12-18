@@ -78,6 +78,84 @@ export default function HowItWorksPage() {
         <section className="sc-band-2">
           <div className="container">
             <div className="sc-outer-card">
+              <div className="sc-formula-split">
+                <div>
+                  <span className="sc-pill">GOLD VALUE FORMULA</span>
+                  <h2>How Does Scrap Gold Calculator Calculate Value?</h2>
+                  <p>
+                    The gold scrap calculator uses a straightforward formula to estimate the melt
+                    value of your gold items. Each calculation considers three important factors:
+                    weight, purity, and the current gold market price.
+                  </p>
+                  <div className="sc-formula-box">
+                    <small>GOLD VALUE FORMULA</small>
+                    <strong>Gold Value = Weight (g) × Purity × 24K Price / g</strong>
+                  </div>
+                </div>
+                <div className="sc-formula-img-wrap">
+                  <img
+                    src="/images/gold-calculator-formula.jpg"
+                    alt="Gold bullion bars, gold coins, and calculator on desk"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="sc-band-1">
+          <div className="container">
+            <div className="sc-outer-card">
+              <span className="sc-pill">WHY YOUR FINAL OFFER CAN VARY?</span>
+              <h2>Why Your Final Gold Offer Can Be Different?</h2>
+              <p>
+                The calculated melt value is the estimated market value of the gold in the items you
+                are selling. However, the price that is offered by a buyer may be lower. When
+                purchasing, buyers should consider:
+              </p>
+
+              <div className="sc-offer-grid-4">
+                {[
+                  {
+                    icon: "🔥",
+                    title: "Costs of refining and processing",
+                    text: "Refiners charge processing fees to melt and separate pure gold from alloyed jewelry.",
+                  },
+                  {
+                    icon: "⚖️",
+                    title: "Assay and purity testing",
+                    text: "Buyers verify karat fineness using XRF, electronic, or acid testing before paying.",
+                  },
+                  {
+                    icon: "🛡️",
+                    title: "Insurance and handling costs",
+                    text: "Secure transport, vaulting, and transaction insurance are factored into dealer quotes.",
+                  },
+                  {
+                    icon: "🤝",
+                    title: "Business operating margins",
+                    text: "Dealers deduct store overhead and resale margin from the 100% melt benchmark.",
+                  },
+                ].map((item) => (
+                  <article className="sc-offer-factor-card" key={item.title}>
+                    <span className="sc-offer-factor-icon" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="sc-band-2">
+          <div className="container">
+            <div className="sc-outer-card">
               <span className="sc-pill">COMMON QUESTIONS</span>
               <h2>Methodology FAQ</h2>
               <div className="accordions mt-4">

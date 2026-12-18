@@ -4669,3 +4669,100 @@ footer .logo-mark {
     padding: 20px 18px;
   }
 }
+
+
+/* How It Works: Gold Value Formula & Offer Factors */
+.sc-formula-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+.sc-formula-box {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--charcoal);
+  color: white;
+  border-radius: 14px;
+}
+.sc-formula-box small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #e2bf76;
+  margin-bottom: 6px;
+}
+.sc-formula-box strong {
+  font-size: 16px;
+  color: white;
+}
+.sc-formula-img-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2dfd5;
+  box-shadow: 0 10px 26px rgba(23, 33, 43, 0.08);
+}
+.sc-formula-img-wrap img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.sc-offer-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.sc-offer-factor-card {
+  background: #faf8f2;
+  border: 1px solid #e5dfd0;
+  border-radius: 16px;
+  padding: 20px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 2px 10px rgba(23, 33, 43, 0.03);
+}
+.sc-offer-factor-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f3e4bd;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.sc-offer-factor-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+.sc-offer-factor-card p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--slate);
+}
+
+@media (max-width: 1024px) {
+  .sc-offer-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .sc-formula-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .sc-offer-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
