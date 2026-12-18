@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "About GoldWorth | Independent Scrap Gold Benchmark",
+  title: "About Our Scrap Gold Calculator | GoldWorth",
   description:
-    "Learn how GoldWorth delivers transparent scrap gold melt values, live market verification, and buyer offer comparisons.",
+    "With a focus on clear calculations and straightforward information, our gold scrap calculator helps you explore gold melt values before selling.",
 };
 
 export default function AboutPage() {
@@ -16,11 +16,12 @@ export default function AboutPage() {
         <section className="sc-hero">
           <div className="container">
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
-            <span className="sc-pill">THE GOLDWORTH DIFFERENCE</span>
-            <h1>About GoldWorth</h1>
+            <span className="sc-pill">THE DIFFERENCE</span>
+            <h1>About Our Scrap Gold Calculator</h1>
             <p className="sc-hero-lead">
-              GoldWorth is an independent scrap gold valuation tool built to give sellers exact
-              live-market melt math and transparent buyer offer comparisons before they sell.
+              With a focus on clear calculations and straightforward information, our gold scrap
+              calculator helps you explore gold melt values and compare potential buyer offers before
+              making a selling decision.
             </p>
           </div>
         </section>
@@ -29,35 +30,45 @@ export default function AboutPage() {
           <div className="container">
             <div className="sc-outer-card">
               <span className="sc-pill">OUR COMMITMENTS</span>
-              <h2>What Drives GoldWorth Forward</h2>
+              <h2>What Drives Us Forward?</h2>
               <p>
-                Most gold sellers walk into a shop without knowing their pure gold weight or
-                today&apos;s live XAU/USD price per gram. We close that gap with clear, real-time
-                math.
+                Most gold retailers make house calls without verification of the gold content of the
+                jewellery and the current price of gold. We have a gold value calculator to make it
+                easier to determine the value of gold before you decide to sell it.
               </p>
               <div className="sc-grid-2">
                 <div className="sc-ice-card">
                   <div className="sc-icon-circle">🎯</div>
                   <h3>Our Mission</h3>
                   <p>
-                    Empower everyday jewelry and gold sellers with instant, zero-commission melt
-                    value calculations based on live spot prices.
+                    Empower your everyday jewellery owner and gold sellers with immediate and simple
+                    to understand estimates of the melt value of gold jewellery. The current spot
+                    prices and standard purity calculations are used in our gold calculator,
+                    ensuring that our users are able to make informed decisions without commission
+                    or hidden charges.
                   </p>
                 </div>
                 <div className="sc-ice-card">
                   <div className="sc-icon-circle">🔍</div>
                   <h3>Our Vision</h3>
                   <p>
-                    Make precious-metal pricing easy to understand—from 10K to 24K hallmarks,
-                    pennyweight conversions, and dealer payout spreads.
+                    Valuing precious metals, from the 10K to 24K hallmarks, and even converting
+                    pennyweight to grams and comparing dealer payout percentages are here to make it
+                    accessible to everyone. No matter what type of gold pricing calculator you are
+                    using, we are looking to simplify and clarify the prices of gold. We also hope
+                    to provide sellers at all locations in the USA with reliable valuation
+                    information via our scrap gold calculator USA.
                   </p>
                 </div>
                 <div className="sc-mint-card">
                   <div className="sc-icon-circle green">✓</div>
-                  <h3>Our Purpose — Fast · Simple · Transparent</h3>
+                  <h3>Our Purpose</h3>
                   <p>
-                    We do not buy gold, run pawn shops, or take referral fees. Every calculation is
-                    100% independent and private in your browser.
+                    Scrap gold calculator does not deal in gold, nor run a pawn shop or collect
+                    referral fees. Our goldcalc methodology is based on individual calculations that
+                    enable the user to get an idea of the estimated melt value before contacting the
+                    buyer. We are focused on simplicity of results, ease of pricing method and user
+                    privacy while at the same time making the calculations easy and accessible.
                   </p>
                 </div>
               </div>
@@ -69,25 +80,34 @@ export default function AboutPage() {
           <div className="container">
             <div className="sc-outer-card">
               <span className="sc-pill">SIMPLE PROCESS</span>
-              <h2>Your Gold Valuation in 3 Simple Steps</h2>
+              <h2>Get Your Gold Value in 3 Easy Steps</h2>
               <div className="sc-grid-3">
                 <div className="sc-ice-card" style={{ textAlign: "center" }}>
                   <div className="sc-step-icon">⚖️</div>
                   <span className="sc-step-pill">STEP 01</span>
-                  <h3>Enter Gold Weight</h3>
-                  <p>Weigh your gold items in grams, pennyweight (DWT), or troy ounces.</p>
+                  <h3>Type in the weight of Your Gold</h3>
+                  <p>
+                    Add your gold item&apos;s weight in grams, pennyweight (DWT), or troy ounces to
+                    get started.
+                  </p>
                 </div>
                 <div className="sc-ice-card" style={{ textAlign: "center" }}>
                   <div className="sc-step-icon">✨</div>
                   <span className="sc-step-pill">STEP 02</span>
-                  <h3>Select Gold Purity</h3>
-                  <p>Choose 10K, 14K, 18K, 22K, or 24K matching the hallmark stamp.</p>
+                  <h3>Select your gold&apos;s purity</h3>
+                  <p>
+                    Choose the appropriate karat value—for example 10K, 14K, 18K, 22K or 24K—by
+                    examining the hallmarks on the item.
+                  </p>
                 </div>
                 <div className="sc-ice-card" style={{ textAlign: "center" }}>
                   <div className="sc-step-icon">📊</div>
                   <span className="sc-step-pill">STEP 03</span>
-                  <h3>Compare Offers</h3>
-                  <p>Review your live melt value and benchmark multiple buyer quotes instantly.</p>
+                  <h3>Compute and compare the value of gold</h3>
+                  <p>
+                    Determine a gold value based on the current gold market price and compare offers
+                    from gold buyers to see how much your gold may be worth.
+                  </p>
                 </div>
               </div>
               <div className="mt-6" style={{ textAlign: "center" }}>
@@ -103,14 +123,14 @@ export default function AboutPage() {
           <div className="container">
             <div className="sc-dark-cta">
               <div>
-                <h2>Ready to check what your gold is worth today?</h2>
+                <h2>Know the True Value of Your Scrap Gold</h2>
                 <p>
-                  Get live XAU/USD melt values, itemized breakdowns, and buyer offer comparisons in
-                  seconds.
+                  Calculate your gold&apos;s estimated melt value using its weight, purity, and the
+                  latest market prices.
                 </p>
               </div>
               <Link href="/#calculator" className="sc-btn-white">
-                Open Scrap Gold Calculator →
+                Calculate Gold Value →
               </Link>
             </div>
           </div>
