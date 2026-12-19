@@ -60,12 +60,10 @@
 }
 .site-header {
   height: 78px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
+  background: var(--paper);
   border-bottom: 1px solid #ecebe6;
-  position: sticky;
-  top: 0;
-  z-index: 30;
+  position: relative;
+  z-index: 20;
 }
 .header-inner {
   height: 100%;
@@ -106,16 +104,15 @@
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 37px;
   margin-left: auto;
-  margin-right: 24px;
+  margin-right: 42px;
 }
 .main-nav a {
   color: #4d5660;
   font-weight: 600;
   font-size: 13px;
   text-decoration: none;
-  white-space: nowrap;
 }
 .main-nav a:hover {
   color: var(--gold-dark);
@@ -4794,85 +4791,5 @@ footer .logo-mark {
   .logo-img {
     width: 46px;
     height: 46px;
-  }
-}
-
-
-/* Header Categories Dropdown Submenu */
-.nav-dropdown {
-  position: relative;
-}
-.nav-dropdown-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 0;
-  background: transparent;
-  color: #4d5660;
-  font-weight: 600;
-  font-size: 13px;
-  cursor: pointer;
-  padding: 6px 0;
-  white-space: nowrap;
-}
-.nav-dropdown-trigger:hover {
-  color: var(--gold-dark);
-}
-.nav-caret {
-  font-size: 10px;
-  transition: transform 0.18s ease;
-}
-.nav-dropdown.open .nav-caret {
-  transform: rotate(180deg);
-}
-.nav-dropdown-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: -10px;
-  min-width: 205px;
-  background: white;
-  border: 1px solid #e3e0d6;
-  border-radius: 10px;
-  padding: 8px;
-  box-shadow: 0 16px 36px rgba(23, 33, 43, 0.14);
-  z-index: 50;
-  flex-direction: column;
-  gap: 2px;
-}
-.nav-dropdown.open .nav-dropdown-menu {
-  display: flex;
-}
-.nav-dropdown-menu a {
-  padding: 9px 12px !important;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink) !important;
-  border-bottom: 0 !important;
-}
-.nav-dropdown-menu a:hover {
-  background: #f5f1e6;
-  color: var(--gold-dark) !important;
-}
-
-@media (max-width: 680px) {
-  .nav-dropdown {
-    width: 100%;
-  }
-  .nav-dropdown-trigger {
-    width: 100%;
-    justify-content: space-between;
-    padding: 12px 7px;
-    border-bottom: 1px solid #eee;
-  }
-  .nav-dropdown-menu {
-    position: static;
-    box-shadow: none;
-    border: 0;
-    background: #f8f7f2;
-    border-radius: 8px;
-    margin: 4px 0 8px;
-    padding: 6px 10px;
   }
 }
