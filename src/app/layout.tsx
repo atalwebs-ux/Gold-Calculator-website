@@ -43,14 +43,39 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "Scrap Gold Calculator USA",
-  url: "https://scrapgoldcalculatorusa.com/",
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "Any",
-  description:
-    "A free calculator for estimating scrap gold melt value and buyer payout ranges by weight and karat.",
-  offers: { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "Scrap Gold Calculator USA",
+      url: "https://scrapgoldcalculatorusa.com/",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Any",
+      description:
+        "A free calculator for estimating scrap gold melt value and buyer payout ranges by weight and karat.",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    {
+      "@type": "Organization",
+      name: "Scrap Gold Calculator",
+      url: "https://scrapgoldcalculatorusa.com/",
+      logo: "https://scrapgoldcalculatorusa.com/images/logo.png",
+      email: "hello@scrapgoldcalculatorusa.com",
+      telephone: "+1-800-555-0199",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "550 Madison Ave",
+        addressLocality: "New York",
+        addressRegion: "NY",
+        postalCode: "10022",
+        addressCountry: "US",
+      },
+      sameAs: [
+        "https://github.com/atalwebs-ux/Gold-Calculator-website",
+        "https://x.com/scrapgoldcalc",
+        "https://www.linkedin.com/company/scrap-gold-calculator",
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({

@@ -227,6 +227,84 @@ export default function GoldCalculator() {
     loadPrice();
   }, [loadPrice]);
 
+  useEffect(() => {
+    type WebMcpNavigator = Navigator & {
+      modelContext?: {
+        registerTool?: (tool: {
+          name: string;
+          description: string;
+          inputSchema: Record<string, unknown>;
+          execute: (args: Record<string, unknown>) => Promise<unknown>;
+        }) => void;
+      };
+    };
+
+    const nav = navigator as WebMcpNavigator;
+    if (!nav?.modelContext?.registerTool) return;
+
+    try {
+      nav.modelContext.registerTool({
+        name: "calculate_scrap_gold_value",
+        description:
+          "Calculate scrap gold melt value and expected buyer payout range from weight, unit (g, dwt, oz), and karat purity (10, 14, 18, 22, 24).",
+        inputSchema: {
+          type: "object",
+          properties: {
+            weight: { type: "number", description: "Weight of gold item" },
+            unit: { type: "string", enum: ["g", "dwt", "oz"] },
+            karat: { type: "number", enum: [10, 14, 18, 22, 24] },
+          },
+          required: ["weight", "unit", "karat"],
+        },
+        execute: async (args) => {
+          const weight = Math.max(0, Number(args?.weight ?? 10));
+          const unit = (["g", "dwt", "oz"].includes(String(args?.unit)) ? args.unit : "g") as Unit;
+          const karat = ([10, 14, 18, 22, 24].includes(Number(args?.karat))
+            ? Number(args.karat)
+            : 14) as Karat;
+          const pricePerGram24k = spotPrice / 31.1034768;
+          const grossGrams = weight * GRAMS_PER_UNIT[unit];
+          const pureGrams = grossGrams * PURITY[karat];
+          const meltValue = pureGrams * pricePerGram24k;
+          return {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify({
+                  weight,
+                  unit,
+                  karat,
+                  grossGrams: Number(grossGrams.toFixed(3)),
+                  pureGrams: Number(pureGrams.toFixed(3)),
+                  spotPricePerOz: spotPrice,
+                  meltValue: Number(meltValue.toFixed(2)),
+                  expectedPayoutLow: Number((meltValue * 0.75).toFixed(2)),
+                  expectedPayoutHigh: Number((meltValue * 0.9).toFixed(2)),
+                }),
+              },
+            ],
+          };
+        },
+      });
+
+      nav.modelContext.registerTool({
+        name: "get_live_gold_spot_price",
+        description:
+          "Fetch the live XAU/USD gold spot price per troy ounce and 10K-24K per-gram rates.",
+        inputSchema: { type: "object", properties: {} },
+        execute: async () => {
+          const res = await fetch("/api/gold-price", { cache: "no-store" });
+          const data = await res.json();
+          return {
+            content: [{ type: "text", text: JSON.stringify(data) }],
+          };
+        },
+      });
+    } catch {
+      // Ignore duplicate registration across hot reloads
+    }
+  }, [spotPrice]);
+
   const calculation = useMemo(() => {
     const pricePerGram24k = spotPrice / 31.1034768;
     const lines = items.map((item) => {
