@@ -164,7 +164,7 @@ export default function AdminSuite() {
               SCRAP <span>GOLD</span>
             </span>
           </div>
-          <h1>GoldWorth Admin Panel</h1>
+          <h1>Scrap Gold Calculator Admin Panel</h1>
           <p>Sign in to manage blog articles and SEO metadata</p>
 
           {authError && <div className="admin-error">{authError}</div>}
@@ -354,7 +354,7 @@ export default function AdminSuite() {
             <div>
               <div className="sa-page-head">
                 <div>
-                  <h1>Welcome to GoldWorth Admin</h1>
+                  <h1>Welcome to Scrap Gold Calculator Admin</h1>
                   <p className="sa-subtitle">
                     Manage blog publications, structured content, and search engine optimization.
                   </p>

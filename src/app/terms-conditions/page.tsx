@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | GoldWorth",
-  description: "Terms and conditions governing the use of GoldWorth Scrap Gold Calculator.",
+  title: "Terms & Conditions | Scrap Gold Calculator",
+  description: "Terms and conditions governing the use of Scrap Gold Calculator.",
 };
 
 export default function TermsConditionsPage() {
@@ -24,7 +24,7 @@ export default function TermsConditionsPage() {
             <span>01</span>
             <h2>Acceptance of Terms</h2>
             <p>
-              By accessing or using GoldWorth, you agree to be bound by these Terms &amp; Conditions
+              By accessing or using Scrap Gold Calculator, you agree to be bound by these Terms &amp; Conditions
               and all applicable laws.
             </p>
           </section>
@@ -41,7 +41,7 @@ export default function TermsConditionsPage() {
             <span>03</span>
             <h2>Intellectual Property</h2>
             <p>
-              All site design, code, guides, and branding belong to GoldWorth and may not be
+              All site design, code, guides, and branding belong to Scrap Gold Calculator and may not be
               republished commercially without permission.
             </p>
           </section>
@@ -49,7 +49,7 @@ export default function TermsConditionsPage() {
             <span>04</span>
             <h2>Limitation of Liability</h2>
             <p>
-              GoldWorth is not responsible for pricing differences, assay results, or transactions
+              Scrap Gold Calculator is not responsible for pricing differences, assay results, or transactions
               conducted with third-party jewelers, refiners, or buyers.
             </p>
           </section>

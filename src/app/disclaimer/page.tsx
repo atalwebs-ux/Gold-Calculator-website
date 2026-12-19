@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Disclaimer | GoldWorth",
-  description: "Important valuation and market rate disclaimers for GoldWorth.",
+  title: "Disclaimer | Scrap Gold Calculator",
+  description: "Important valuation and market rate disclaimers for Scrap Gold Calculator.",
 };
 
 export default function DisclaimerPage() {
@@ -22,7 +22,7 @@ export default function DisclaimerPage() {
             <span>01</span>
             <h2>No Offer to Buy or Sell</h2>
             <p>
-              GoldWorth is an independent calculation tool. We do not purchase scrap gold, issue
+              Scrap Gold Calculator is an independent calculation tool. We do not purchase scrap gold, issue
               appraisals, or broker transactions between sellers and dealers.
             </p>
           </section>

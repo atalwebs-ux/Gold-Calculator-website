@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | GoldWorth",
-  description: "Read how GoldWorth protects your privacy and handles calculator data.",
+  title: "Privacy Policy | Scrap Gold Calculator",
+  description: "Read how Scrap Gold Calculator protects your privacy and handles calculator data.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
             <span>01</span>
             <h2>Information We Process</h2>
             <p>
-              GoldWorth does not require account registration. Gold weights, karats, and buyer
+              Scrap Gold Calculator does not require account registration. Gold weights, karats, and buyer
               quotes entered into the calculator are processed locally in your browser and are never
               transmitted to our servers.
             </p>

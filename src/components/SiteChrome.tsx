@@ -133,7 +133,7 @@ export function SiteFooter() {
       </div>
       <div className="container footer-bottom">
         <span suppressHydrationWarning>
-          © {new Date().getFullYear()} GoldWorth. All rights reserved.
+          © {new Date().getFullYear()} Scrap Gold Calculator. All rights reserved.
         </span>
         <span>Built for clarity, not commissions.</span>
       </div>

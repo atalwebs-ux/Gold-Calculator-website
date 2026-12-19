@@ -39,7 +39,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     category: "Purity Basics",
     readTime: "4 min read",
     date: "Dec 10, 2026",
-    author: "GoldWorth Editorial",
+    author: "Scrap Gold Calculator Editorial",
     excerpt:
       "Learn where to find karat stamps on rings, chains, and clasps—and how to spot plated marks like GP or GF before you sell.",
     image: "/images/gold-hallmarks-purity.jpg",
@@ -49,7 +49,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "Common solid gold marks include 10K (417 = 41.7% pure gold), 14K (585 = 58.5% pure gold), 18K (750 = 75.0% pure gold), 22K (916 = 91.6% pure gold), and 24K (999 = 99.9% pure gold).",
       "Be cautious of stamps such as GP (Gold Plated), GF (Gold Filled), HGE (Heavy Gold Electroplate), and RGP (Rolled Gold Plate). These contain minimal or zero solid gold melt value.",
     ],
-    seoTitle: "How to Read Gold Hallmarks (417, 585, 750, 999) | GoldWorth",
+    seoTitle: "How to Read Gold Hallmarks (417, 585, 750, 999) | Scrap Gold Calculator",
     seoDescription:
       "Decode gold jewelry stamps and hallmarks accurately before calculating scrap melt value.",
   },
@@ -60,7 +60,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     category: "Selling Strategy",
     readTime: "5 min read",
     date: "Dec 06, 2026",
-    author: "GoldWorth Editorial",
+    author: "Scrap Gold Calculator Editorial",
     excerpt:
       "Understand refining fees, assay testing, and dealer margins so you can negotiate closer to 85%–90% of true melt value.",
     image: "/images/gold-cash-payout.jpg",
@@ -70,7 +70,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "Direct gold refiners and reputable bullion dealers typically pay 80% to 95% of melt value. Local jewelers often range from 75% to 85%, while pawn shops may offer 50% to 70%.",
       "Always separate your jewelry by karat before requesting quotes. Mixed lots weighed together are frequently priced at the lowest karat in the pile.",
     ],
-    seoTitle: "Melt Value vs Buyer Payout Explained | GoldWorth",
+    seoTitle: "Melt Value vs Buyer Payout Explained | Scrap Gold Calculator",
     seoDescription:
       "Learn why scrap gold buyers pay a percentage of melt value and how to compare offers.",
   },
@@ -81,7 +81,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     category: "Market Literacy",
     readTime: "3 min read",
     date: "Dec 01, 2026",
-    author: "GoldWorth Editorial",
+    author: "Scrap Gold Calculator Editorial",
     excerpt:
       "Gold is weighed in troy units, not kitchen ounces. Here is the exact math dealers use at the counter.",
     image: "/images/gold-bars-hero.jpg",
@@ -91,7 +91,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "Many US jewelers and pawn shops weigh scrap gold in pennyweights (DWT). One troy ounce equals exactly 20 pennyweights, meaning 1 DWT = 1.55517 grams.",
       "If a buyer quotes a price per DWT, multiply that number by 20 and compare it against the live troy ounce melt value to verify the payout percentage.",
     ],
-    seoTitle: "Grams, Pennyweight (DWT), and Troy Ounce Gold Conversions | GoldWorth",
+    seoTitle: "Grams, Pennyweight (DWT), and Troy Ounce Gold Conversions | Scrap Gold Calculator",
     seoDescription:
       "Convert grams, DWT, and troy ounces accurately when weighing scrap gold.",
   },
@@ -102,7 +102,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     category: "Jewelry Care",
     readTime: "4 min read",
     date: "Nov 25, 2026",
-    author: "GoldWorth Editorial",
+    author: "Scrap Gold Calculator Editorial",
     excerpt:
       "Should you remove diamonds or stones before selling scrap gold? Follow this step-by-step checklist.",
     image: "/images/gold-scale-weighing.jpg",
@@ -112,7 +112,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "If a ring holds a valuable diamond or heirloom stone, ask a local jeweler to remove it before you sell the gold setting for scrap.",
       "Weigh each karat group on a 0.01g digital scale at home and use our Buyer Offer Comparison tool to benchmark at least three quotes.",
     ],
-    seoTitle: "How to Prepare Broken Gold Jewelry for Sale | GoldWorth",
+    seoTitle: "How to Prepare Broken Gold Jewelry for Sale | Scrap Gold Calculator",
     seoDescription:
       "Step-by-step checklist for sorting, weighing, and selling broken gold jewelry.",
   },
@@ -123,7 +123,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     category: "Purity Basics",
     readTime: "3 min read",
     date: "Nov 18, 2026",
-    author: "GoldWorth Editorial",
+    author: "Scrap Gold Calculator Editorial",
     excerpt:
       "Color comes from the alloy metals, not the gold content. Compare 14K yellow, white, and rose gold melt values.",
     image: "/images/gold-hallmarks-purity.jpg",
@@ -133,7 +133,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "The remaining 41.5% consists of goldsmith alloys tailored for yellow, white, or rose gold finishes.",
       "Because scrap payouts are based strictly on pure gold content, color does not lower your melt value.",
     ],
-    seoTitle: "White Gold vs Rose Gold vs Yellow Gold Scrap Value | GoldWorth",
+    seoTitle: "White Gold vs Rose Gold vs Yellow Gold Scrap Value | Scrap Gold Calculator",
     seoDescription:
       "Find out whether gold color affects scrap melt value across 10K, 14K, and 18K jewelry.",
   },
@@ -144,7 +144,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     category: "Selling Strategy",
     readTime: "5 min read",
     date: "Nov 12, 2026",
-    author: "GoldWorth Editorial",
+    author: "Scrap Gold Calculator Editorial",
     excerpt:
       "Spot uncalibrated scales, blended-karat pricing, and hidden assay fees before handing over your gold.",
     image: "/images/gold-scale-weighing.jpg",
@@ -154,7 +154,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
       "Watch out for 'blended' offers where 10K, 14K, and 18K pieces are weighed together and priced as 10K.",
       "For mail-in refiners, confirm return shipping and insurance terms in writing before mailing your items.",
     ],
-    seoTitle: "5 Red Flags When Selling Scrap Gold | GoldWorth",
+    seoTitle: "5 Red Flags When Selling Scrap Gold | Scrap Gold Calculator",
     seoDescription:
       "Protect yourself from lowball offers, blended karat pricing, and hidden fees.",
   },
@@ -171,37 +171,37 @@ export const DEFAULT_SEO_PAGES: SeoPageConfig[] = [
   {
     path: "/about",
     label: "About",
-    title: "About GoldWorth | Independent Scrap Gold Benchmark",
+    title: "About Scrap Gold Calculator | Independent Scrap Gold Benchmark",
     description:
-      "Learn how GoldWorth delivers transparent scrap gold melt values and buyer payout benchmarks.",
+      "Learn how Scrap Gold Calculator delivers transparent scrap gold melt values and buyer payout benchmarks.",
   },
   {
     path: "/how-it-works",
     label: "How It Works",
-    title: "How It Works | Scrap Gold Math & Methodology | GoldWorth",
+    title: "How It Works | Scrap Gold Math & Methodology | Scrap Gold Calculator",
     description:
       "See the exact troy-ounce to gram conversion and karat purity formula behind our calculator.",
   },
   {
     path: "/blog",
     label: "Blog & Guides",
-    title: "Gold Guides & Selling Resources | GoldWorth",
+    title: "Gold Guides & Selling Resources | Scrap Gold Calculator",
     description:
       "Read practical guides on reading gold hallmarks, comparing buyer offers, and maximizing scrap gold payouts.",
   },
   {
     path: "/faq",
     label: "FAQ",
-    title: "Frequently Asked Questions | GoldWorth",
+    title: "Frequently Asked Questions | Scrap Gold Calculator",
     description:
       "Answers to common questions about gold purity, melt value, gemstones, and buyer payouts.",
   },
   {
     path: "/contact-us",
     label: "Contact Us",
-    title: "Contact Us | GoldWorth",
+    title: "Contact Us | Scrap Gold Calculator",
     description:
-      "Send questions, feedback, or partnership inquiries to the GoldWorth team.",
+      "Send questions, feedback, or partnership inquiries to the Scrap Gold Calculator team.",
   },
 ];
 
@@ -352,14 +352,14 @@ export const DEFAULT_REVIEWS: ReviewItem[] = [
 ];
 
 export const DEFAULT_GLOBAL_SEO: GlobalSeoConfig = {
-  siteName: "GoldWorth",
-  titleTemplate: "%s | GoldWorth",
+  siteName: "Scrap Gold Calculator",
+  titleTemplate: "%s | Scrap Gold Calculator",
   defaultTitle: "Scrap Gold Calculator USA | Live Gold Value Estimate",
   defaultDescription:
     "Calculate your scrap gold melt value instantly with live XAU/USD market prices, unit conversions, and buyer offer comparisons.",
   canonicalBaseUrl: "https://scrapgoldcalculatorusa.com",
   defaultOgImage: "/favicon.png",
-  twitterHandle: "@goldworthusa",
+  twitterHandle: "@scrapgoldcalc",
   twitterCardType: "summary_large_image",
   robotsDirective: "index, follow",
   gscVerification: "",
@@ -370,26 +370,26 @@ export const DEFAULT_PAGE_SEO_FULL: PageSeoFull[] = DEFAULT_SEO_PAGES.concat([
   {
     path: "/privacy-policy",
     label: "Privacy Policy",
-    title: "Privacy Policy | GoldWorth",
-    description: "Read how GoldWorth protects your privacy and handles calculator data.",
+    title: "Privacy Policy | Scrap Gold Calculator",
+    description: "Read how Scrap Gold Calculator protects your privacy and handles calculator data.",
   },
   {
     path: "/terms-conditions",
     label: "Terms & Conditions",
-    title: "Terms & Conditions | GoldWorth",
-    description: "Terms and conditions governing the use of GoldWorth Scrap Gold Calculator.",
+    title: "Terms & Conditions | Scrap Gold Calculator",
+    description: "Terms and conditions governing the use of Scrap Gold Calculator.",
   },
   {
     path: "/disclaimer",
     label: "Disclaimer",
-    title: "Disclaimer | GoldWorth",
-    description: "Important valuation and market rate disclaimers for GoldWorth.",
+    title: "Disclaimer | Scrap Gold Calculator",
+    description: "Important valuation and market rate disclaimers for Scrap Gold Calculator.",
   },
   {
     path: "/cookie-policy",
     label: "Cookie Policy",
-    title: "Cookie Policy | GoldWorth",
-    description: "Details on browser storage and cookies used by GoldWorth.",
+    title: "Cookie Policy | Scrap Gold Calculator",
+    description: "Details on browser storage and cookies used by Scrap Gold Calculator.",
   },
 ]).map((p) => ({
   ...p,
@@ -412,7 +412,7 @@ export const DEFAULT_PAGE_SEO_FULL: PageSeoFull[] = DEFAULT_SEO_PAGES.concat([
   ogTitle: p.title,
   ogDescription: p.description,
   ogImage: "/favicon.png",
-  ogAlt: `${p.label} — GoldWorth`,
+  ogAlt: `${p.label} — Scrap Gold Calculator`,
   customSchemas: [
     {
       id: "schema-org",
@@ -421,7 +421,7 @@ export const DEFAULT_PAGE_SEO_FULL: PageSeoFull[] = DEFAULT_SEO_PAGES.concat([
         {
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "GoldWorth",
+          name: "Scrap Gold Calculator",
           url: "https://scrapgoldcalculatorusa.com",
         },
         null,

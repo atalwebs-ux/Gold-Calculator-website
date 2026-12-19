@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "About Our Scrap Gold Calculator | GoldWorth",
+  title: "About Our Scrap Gold Calculator | Scrap Gold Calculator",
   description:
     "With a focus on clear calculations and straightforward information, our gold scrap calculator helps you explore gold melt values before selling.",
 };

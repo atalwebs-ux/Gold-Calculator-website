@@ -191,7 +191,7 @@ export function PageSeoTab({
         <div>
           <h1>Page-by-Page SEO Metadata</h1>
           <p className="sa-subtitle">
-            Customize specific Meta Titles, Descriptions, and Schemas for every route on GoldWorth.
+            Customize specific Meta Titles, Descriptions, and Schemas for every route on Scrap Gold Calculator.
           </p>
         </div>
       </div>
@@ -505,7 +505,7 @@ type CrawlResult = {
 
 const CRAWL_TARGETS: { path: string; group: CrawlResult["group"]; title: string }[] = [
   { path: "/", group: "core", title: "Scrap Gold Calculator USA" },
-  { path: "/about", group: "core", title: "About GoldWorth" },
+  { path: "/about", group: "core", title: "About Scrap Gold Calculator" },
   { path: "/how-it-works", group: "core", title: "How It Works" },
   { path: "/blog", group: "guides", title: "Blog & Gold Guides" },
   { path: "/faq", group: "core", title: "Frequently Asked Questions" },

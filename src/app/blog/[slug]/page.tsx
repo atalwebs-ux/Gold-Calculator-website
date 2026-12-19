@@ -203,9 +203,9 @@ export default function BlogPostPage() {
                   i
                 </span>
                 <p>
-                  <strong>Important Notice:</strong> GoldWorth calculations are informational
-                  benchmarks based on live XAU/USD spot prices. Final buyer offers depend on
-                  professional purity testing, scale verification, and dealer terms.
+                  <strong>Important Notice:</strong> Scrap Gold Calculator calculations are
+                  informational benchmarks based on live XAU/USD spot prices. Final buyer offers
+                  depend on professional purity testing, scale verification, and dealer terms.
                 </p>
               </div>
 

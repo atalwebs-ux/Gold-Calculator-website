@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | GoldWorth",
-  description: "Details on browser storage and cookies used by GoldWorth.",
+  title: "Cookie Policy | Scrap Gold Calculator",
+  description: "Details on browser storage and cookies used by Scrap Gold Calculator.",
 };
 
 export default function CookiePolicyPage() {
@@ -22,7 +22,7 @@ export default function CookiePolicyPage() {
             <span>01</span>
             <h2>How We Use Browser Storage</h2>
             <p>
-              GoldWorth minimizes tracking. We use local browser storage only for essential features
+              Scrap Gold Calculator minimizes tracking. We use local browser storage only for essential features
               such as your admin session state and saved editorial updates.
             </p>
           </section>

@@ -51,7 +51,7 @@ export default function ArticleEditor({
       readTime: "5 min read",
       date: today,
       modifiedDate: today,
-      author: "GoldWorth Editorial",
+      author: "Scrap Gold Calculator Editorial",
       authorRole: "Precious Metals Analyst",
       excerpt: "",
       content: [""],
@@ -699,7 +699,7 @@ export default function ArticleEditor({
             https://scrapgoldcalculatorusa.com › blog › {computedSlug}
           </div>
           <div className="sa-serp-title">
-            {form.seoTitle || form.title || "Article Title | GoldWorth"}
+            {form.seoTitle || form.title || "Article Title | Scrap Gold Calculator"}
           </div>
           <div className="sa-serp-desc">
             {form.seoDescription ||

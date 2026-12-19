@@ -160,7 +160,7 @@ function Icon({
 }
 
 const Logo = () => (
-  <a className="logo" href="#top" aria-label="GoldWorth home">
+  <a className="logo" href="#top" aria-label="Scrap Gold Calculator home">
     <span className="logo-mark">
       <span>G</span>
     </span>

@@ -4,7 +4,7 @@ import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DEFAULT_FAQS } from "@/data/siteData";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | GoldWorth",
+  title: "Frequently Asked Questions | Scrap Gold Calculator",
   description:
     "All the facts you must know prior to weighing, counting or selling your gold scraps.",
 };

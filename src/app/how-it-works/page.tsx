@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
-  title: "How It Works | Scrap Gold Math & Methodology | GoldWorth",
+  title: "How It Works | Scrap Gold Math & Methodology | Scrap Gold Calculator",
   description:
-    "See how GoldWorth converts weight units, applies karat fineness, and calculates real-time scrap gold melt value.",
+    "See how Scrap Gold Calculator converts weight units, applies karat fineness, and calculates real-time scrap gold melt value.",
 };
 
 export default function HowItWorksPage() {
