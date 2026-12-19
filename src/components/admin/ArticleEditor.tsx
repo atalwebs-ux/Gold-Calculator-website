@@ -1,7 +1,36 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { BlogPost } from "@/data/siteData";
+
+const RichTextEditor = dynamic(() => import("@/components/admin/RichTextEditor"), {
+  ssr: false,
+  loading: () => (
+    <div style={{ padding: "20px", color: "#64748b", fontSize: "13px" }}>
+      Loading CKEditor 5...
+    </div>
+  ),
+});
+
+function ensureHtmlForEditor(article: Partial<BlogPost> | null): string {
+  if (article?.htmlContent && article.htmlContent.trim()) {
+    return article.htmlContent;
+  }
+  const blocks = article?.content || [];
+  if (blocks.length === 0) return "<p></p>";
+  return blocks
+    .map((block) => {
+      const trimmed = block.trim();
+      if (!trimmed) return "";
+      if (trimmed.startsWith("<")) return trimmed;
+      if (trimmed.startsWith("## ")) return `<h2>${trimmed.slice(3)}</h2>`;
+      if (trimmed.startsWith("### ")) return `<h3>${trimmed.slice(4)}</h3>`;
+      return `<p>${trimmed}</p>`;
+    })
+    .filter(Boolean)
+    .join("\n");
+}
 
 export type ExtendedArticle = BlogPost & {
   modifiedDate?: string;
@@ -75,13 +104,13 @@ export default function ArticleEditor({
 
   const [mode, setMode] = useState<EditorMode>("editor");
   const [tagInput, setTagInput] = useState("");
-  const [bodyText, setBodyText] = useState((form.content || [""]).join("\n\n"));
+  const [bodyText, setBodyText] = useState(() => ensureHtmlForEditor(initial));
   const [sections, setSections] = useState<
     { heading: string; paragraphs: string; takeaway: string; quote: string }[]
   >([
     {
       heading: "Key Valuation Overview",
-      paragraphs: bodyText,
+      paragraphs: (form.content || [""]).join("\n\n"),
       takeaway: "",
       quote: "",
     },
@@ -104,33 +133,40 @@ export default function ArticleEditor({
     setTagInput("");
   };
 
-  const insertSnippet = (snippet: string) => {
-    setBodyText((prev) => (prev ? `${prev}\n\n${snippet}` : snippet));
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.title.trim()) return;
 
-    const finalParagraphs =
+    const htmlOutput =
       mode === "sections"
         ? sections
-            .flatMap((s) => [
-              s.heading ? `## ${s.heading}` : "",
-              ...s.paragraphs.split(/\n{2,}/),
-              s.takeaway ? `Takeaway: ${s.takeaway}` : "",
-              s.quote ? `"${s.quote}"` : "",
-            ])
-            .filter((p) => p.trim().length > 0)
-        : bodyText
-            .replace(/<[^>]+>/g, " ")
-            .split(/\n{2,}/)
-            .map((p) => p.trim())
-            .filter(Boolean);
+            .map((s) =>
+              [
+                s.heading ? `<h2>${s.heading}</h2>` : "",
+                ...s.paragraphs
+                  .split(/\n{2,}/)
+                  .filter(Boolean)
+                  .map((p) => `<p>${p}</p>`),
+                s.takeaway ? `<blockquote><p><strong>Key Takeaway:</strong> ${s.takeaway}</p></blockquote>` : "",
+                s.quote ? `<blockquote><p>${s.quote}</p></blockquote>` : "",
+              ]
+                .filter(Boolean)
+                .join("\n"),
+            )
+            .join("\n")
+        : bodyText;
+
+    const finalParagraphs = htmlOutput
+      .replace(/<\/(p|h2|h3|h4|li|blockquote|tr)>/gi, "\n\n")
+      .replace(/<[^>]+>/g, " ")
+      .split(/\n{2,}/)
+      .map((p) => p.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
 
     onSave({
       ...form,
       slug: computedSlug,
+      htmlContent: htmlOutput,
       content: finalParagraphs.length ? finalParagraphs : [form.excerpt || form.title],
     });
   };
@@ -347,47 +383,7 @@ export default function ArticleEditor({
         </div>
 
         {mode === "editor" && (
-          <div className="sa-editor-box">
-            <div className="sa-toolbar">
-              <button type="button" onClick={() => insertSnippet("## Section Heading")}>
-                H2
-              </button>
-              <button type="button" onClick={() => insertSnippet("### Subheading")}>
-                H3
-              </button>
-              <button type="button" onClick={() => insertSnippet("**Bold text**")}>
-                B
-              </button>
-              <button type="button" onClick={() => insertSnippet("*Italic text*")}>
-                I
-              </button>
-              <button
-                type="button"
-                onClick={() => insertSnippet("• Bullet item 1\n• Bullet item 2")}
-              >
-                • List
-              </button>
-              <button
-                type="button"
-                onClick={() => insertSnippet("🛡️ Key Takeaway: Always separate gold by karat.")}
-              >
-                🛡️ Takeaway
-              </button>
-              <button
-                type="button"
-                onClick={() => insertSnippet('💬 "Compare at least three buyer quotes."')}
-              >
-                💬 Quote
-              </button>
-            </div>
-            <textarea
-              rows={10}
-              className="sa-code-area"
-              value={bodyText}
-              onChange={(e) => setBodyText(e.target.value)}
-              placeholder="Write your article paragraphs separated by blank lines..."
-            />
-          </div>
+          <RichTextEditor value={bodyText} onChange={setBodyText} />
         )}
 
         {mode === "html" && (
@@ -525,11 +521,10 @@ export default function ArticleEditor({
               {form.date} · {form.readTime} · By {form.author}
             </p>
             <p className="sa-preview-excerpt">{form.excerpt}</p>
-            <div className="sa-preview-body">
-              {bodyText.split(/\n{2,}/).map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+            <div
+              className="sa-preview-body sc-rich-html"
+              dangerouslySetInnerHTML={{ __html: bodyText }}
+            />
           </div>
         )}
       </div>

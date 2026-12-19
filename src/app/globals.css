@@ -4793,3 +4793,66 @@ footer .logo-mark {
     height: 46px;
   }
 }
+
+
+/* CKEditor 5 & Rich HTML Article Rendering */
+.sa-ckeditor-wrap .ck-editor__editable_inline {
+  min-height: 360px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #1c252d;
+}
+.sc-rich-html h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--charcoal);
+  margin: 24px 0 10px;
+}
+.sc-rich-html h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin: 18px 0 8px;
+}
+.sc-rich-html p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #3f4a54;
+  margin-bottom: 14px;
+}
+.sc-rich-html ul,
+.sc-rich-html ol {
+  margin: 12px 0 16px 22px;
+  color: #3f4a54;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.sc-rich-html blockquote {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  background: #faf7ee;
+  border-radius: 6px;
+}
+.sc-rich-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 13px;
+}
+.sc-rich-html th,
+.sc-rich-html td {
+  border: 1px solid #e2dfd5;
+  padding: 10px 12px;
+}
+.sc-rich-html img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+.sc-rich-html a {
+  color: var(--gold-dark);
+  font-weight: 700;
+  text-decoration: underline;
+}

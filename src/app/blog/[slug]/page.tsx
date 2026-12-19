@@ -154,48 +154,57 @@ export default function BlogPostPage() {
 
             {/* Main Prose Column */}
             <article className="sc-article-prose">
-              {sections.map((sec) => (
-                <section key={sec.id} id={sec.id} className="sc-article-section">
-                  <h2>
-                    <span className="sc-sec-badge">{sec.num}</span> {sec.title}
-                  </h2>
-                  <p>{sec.body}</p>
-                  {sec.id === "key-valuation-details" && (
-                    <ul className="sc-prose-list">
-                      <li>Verify karat stamp: 10K (417), 14K (585), 18K (750), 22K (916), 24K (999).</li>
-                      <li>Weigh gold separately by karat in grams, DWT, or troy ounces.</li>
-                      <li>Benchmark buyer quotes against 75%–90% of live melt value.</li>
-                    </ul>
-                  )}
-                  {sec.id === "frequently-asked-questions" && (
-                    <div className="sc-article-faq">
-                      <div className="sc-article-faq-item">
-                        <h3>
-                          <span className="sc-sub-badge">4.1</span> How do I verify my gold&apos;s
-                          exact melt value?
-                        </h3>
-                        <p>
-                          Enter your item weight and karat into our{" "}
-                          <Link href="/#calculator" className="sc-inline-link">
-                            Scrap Gold Calculator
-                          </Link>{" "}
-                          to compute live melt value from the XAU/USD spot price.
-                        </p>
+              {post.htmlContent && post.htmlContent.trim() ? (
+                <div
+                  className="sc-rich-html"
+                  dangerouslySetInnerHTML={{ __html: post.htmlContent }}
+                />
+              ) : (
+                sections.map((sec) => (
+                  <section key={sec.id} id={sec.id} className="sc-article-section">
+                    <h2>
+                      <span className="sc-sec-badge">{sec.num}</span> {sec.title}
+                    </h2>
+                    <p>{sec.body}</p>
+                    {sec.id === "key-valuation-details" && (
+                      <ul className="sc-prose-list">
+                        <li>
+                          Verify karat stamp: 10K (417), 14K (585), 18K (750), 22K (916), 24K (999).
+                        </li>
+                        <li>Weigh gold separately by karat in grams, DWT, or troy ounces.</li>
+                        <li>Benchmark buyer quotes against 75%–90% of live melt value.</li>
+                      </ul>
+                    )}
+                    {sec.id === "frequently-asked-questions" && (
+                      <div className="sc-article-faq">
+                        <div className="sc-article-faq-item">
+                          <h3>
+                            <span className="sc-sub-badge">4.1</span> How do I verify my gold&apos;s
+                            exact melt value?
+                          </h3>
+                          <p>
+                            Enter your item weight and karat into our{" "}
+                            <Link href="/#calculator" className="sc-inline-link">
+                              Scrap Gold Calculator
+                            </Link>{" "}
+                            to compute live melt value from the XAU/USD spot price.
+                          </p>
+                        </div>
+                        <div className="sc-article-faq-item">
+                          <h3>
+                            <span className="sc-sub-badge">4.2</span> Why is a buyer&apos;s cash
+                            offer below 100% melt value?
+                          </h3>
+                          <p>
+                            Refiners and jewelers deduct assay testing, refining costs, and dealer
+                            margin. Comparing 3+ offers helps you secure 80%–90%.
+                          </p>
+                        </div>
                       </div>
-                      <div className="sc-article-faq-item">
-                        <h3>
-                          <span className="sc-sub-badge">4.2</span> Why is a buyer&apos;s cash offer
-                          below 100% melt value?
-                        </h3>
-                        <p>
-                          Refiners and jewelers deduct assay testing, refining costs, and dealer
-                          margin. Comparing 3+ offers helps you secure 80%–90%.
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </section>
-              ))}
+                    )}
+                  </section>
+                ))
+              )}
 
               {/* Important Notice Box */}
               <div className="sc-article-note">
