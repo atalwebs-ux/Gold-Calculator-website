@@ -22,11 +22,11 @@ export function SiteHeader() {
 
   const navItems = [
     { href: "/", label: "Home" },
+    { href: "/blog", label: "Categories" },
     { href: "/about", label: "About" },
-    { href: "/how-it-works", label: "How It Works" },
-    { href: "/blog", label: "Blog" },
-    { href: "/faq", label: "FAQ" },
-    { href: "/contact-us", label: "Contact Us" },
+    { href: "/contact-us", label: "Contact" },
+    { href: "/privacy-policy", label: "Privacy Policy" },
+    { href: "/terms-conditions", label: "Terms & Conditions" },
   ];
 
   return (
