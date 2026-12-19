@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { DEFAULT_CATEGORIES } from "@/data/siteData";
 
 export function Logo() {
   return (
@@ -17,42 +18,92 @@ export function Logo() {
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [catOpen, setCatOpen] = useState(false);
   const pathname = usePathname();
   const isSubpage = pathname !== "/";
 
-  const navItems = [
-    { href: "/", label: "Home" },
-    { href: "/blog", label: "Categories" },
-    { href: "/about", label: "About" },
-    { href: "/contact-us", label: "Contact" },
-    { href: "/privacy-policy", label: "Privacy Policy" },
-    { href: "/terms-conditions", label: "Terms & Conditions" },
-  ];
+  const closeAll = () => {
+    setMenuOpen(false);
+    setCatOpen(false);
+  };
 
   return (
     <header className={isSubpage ? "site-header sc-header" : "site-header"}>
       <div className="container header-inner">
         <Logo />
         <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Main navigation">
-          {navItems.map((item) => {
-            const isActive =
-              item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={isActive ? "active-nav-link" : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
           <Link
-            className="button button-dark mobile-nav-cta"
-            href="/#calculator"
-            onClick={() => setMenuOpen(false)}
+            href="/"
+            className={pathname === "/" ? "active-nav-link" : undefined}
+            onClick={closeAll}
           >
+            Home
+          </Link>
+
+          <div
+            className={catOpen ? "nav-dropdown open" : "nav-dropdown"}
+            onMouseEnter={() => setCatOpen(true)}
+            onMouseLeave={() => setCatOpen(false)}
+          >
+            <button
+              type="button"
+              className={
+                pathname?.startsWith("/blog")
+                  ? "nav-dropdown-trigger active-nav-link"
+                  : "nav-dropdown-trigger"
+              }
+              aria-expanded={catOpen}
+              onClick={() => setCatOpen((prev) => !prev)}
+            >
+              Categories <span className="nav-caret">▾</span>
+            </button>
+            <div className="nav-dropdown-menu" role="menu">
+              <Link href="/blog" role="menuitem" onClick={closeAll}>
+                All Categories
+              </Link>
+              {DEFAULT_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat}
+                  href={`/blog?category=${encodeURIComponent(cat)}`}
+                  role="menuitem"
+                  onClick={closeAll}
+                >
+                  {cat}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <Link
+            href="/about"
+            className={pathname?.startsWith("/about") ? "active-nav-link" : undefined}
+            onClick={closeAll}
+          >
+            About
+          </Link>
+          <Link
+            href="/contact-us"
+            className={pathname?.startsWith("/contact-us") ? "active-nav-link" : undefined}
+            onClick={closeAll}
+          >
+            Contact
+          </Link>
+          <Link
+            href="/privacy-policy"
+            className={pathname?.startsWith("/privacy-policy") ? "active-nav-link" : undefined}
+            onClick={closeAll}
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms-conditions"
+            className={pathname?.startsWith("/terms-conditions") ? "active-nav-link" : undefined}
+            onClick={closeAll}
+          >
+            Terms &amp; Conditions
+          </Link>
+
+          <Link className="button button-dark mobile-nav-cta" href="/#calculator" onClick={closeAll}>
             Calculate now
           </Link>
         </nav>

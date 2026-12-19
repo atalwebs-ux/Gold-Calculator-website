@@ -20,6 +20,11 @@ export default function BlogDirectory() {
           setPosts(parsed);
         }
       }
+      const params = new URLSearchParams(window.location.search);
+      const urlCat = params.get("category");
+      if (urlCat && CATEGORIES.includes(urlCat)) {
+        setCategory(urlCat);
+      }
     } catch {
       // ignore
     }
