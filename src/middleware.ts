@@ -4,6 +4,12 @@ export function middleware(request: NextRequest) {
   const accept = request.headers.get("accept") || "";
   const { pathname } = request.nextUrl;
 
+  if (pathname === "/.well-known/mcp/server-card.json") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/api/mcp-server-card";
+    return NextResponse.rewrite(url);
+  }
+
   if (
     accept.includes("text/markdown") &&
     !pathname.startsWith("/api") &&
