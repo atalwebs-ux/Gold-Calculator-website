@@ -18,6 +18,15 @@ export function GlobalSeoTab({
     onSave(form);
   };
 
+  let globalSchemaValid = true;
+  if (form.customSchemaJson?.trim()) {
+    try {
+      JSON.parse(form.customSchemaJson);
+    } catch {
+      globalSchemaValid = false;
+    }
+  }
+
   return (
     <form onSubmit={handleSubmit}>
       <div className="sa-page-head">
@@ -146,6 +155,52 @@ export function GlobalSeoTab({
               onChange={(e) => setForm({ ...form, ga4Id: e.target.value })}
             />
           </label>
+        </div>
+      </div>
+
+      <div className="sa-card">
+        <h2 className="sa-card-title">Global Custom JSON-LD Schema</h2>
+        <div className="sa-form-grid">
+          <div className="sa-field sa-col-2">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "6px" }}>
+              <span>Site-Wide Custom Schema (JSON-LD)</span>
+              <button
+                type="button"
+                className="sa-btn sa-btn-secondary sa-btn-sm"
+                onClick={() =>
+                  setForm({
+                    ...form,
+                    customSchemaJson: JSON.stringify(
+                      {
+                        "@context": "https://schema.org",
+                        "@type": "WebSite",
+                        name: form.siteName || "Scrap Gold Calculator",
+                        url: form.canonicalBaseUrl || "https://scrapgoldcalculatorusa.com",
+                      },
+                      null,
+                      2,
+                    ),
+                  })
+                }
+              >
+                + Insert Sample Schema
+              </button>
+            </div>
+            <textarea
+              rows={7}
+              value={form.customSchemaJson || ""}
+              onChange={(e) => setForm({ ...form, customSchemaJson: e.target.value })}
+              placeholder='{"@context": "https://schema.org", "@type": "WebSite", "name": "Scrap Gold Calculator"}'
+              style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "12.5px" }}
+            />
+            <small className="sa-hint" style={{ color: globalSchemaValid ? undefined : "#b91c1c" }}>
+              {form.customSchemaJson?.trim()
+                ? globalSchemaValid
+                  ? "Valid JSON-LD — injected across all public pages."
+                  : "Invalid JSON syntax — fix before saving."
+                : "Optional: paste custom JSON-LD here to inject across the entire website."}
+            </small>
+          </div>
         </div>
       </div>
     </form>

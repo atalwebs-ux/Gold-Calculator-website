@@ -2,12 +2,7 @@ import type { Metadata } from "next";
 import { DEFAULT_BLOG_POSTS, type BlogPost } from "@/data/siteData";
 import { getPool } from "@/lib/db";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
+async function loadPostBySlug(slug: string): Promise<BlogPost | undefined> {
   let posts: BlogPost[] = DEFAULT_BLOG_POSTS;
 
   try {
@@ -26,7 +21,16 @@ export async function generateMetadata({
     // Fallback to DEFAULT_BLOG_POSTS
   }
 
-  const post = posts.find((p) => p.slug === slug);
+  return posts.find((p) => p.slug === slug);
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await loadPostBySlug(slug);
 
   return {
     title: post ? `${post.seoTitle || post.title} | Scrap Gold Calculator` : "Gold Guide | Scrap Gold Calculator",
@@ -40,10 +44,34 @@ export async function generateMetadata({
   };
 }
 
-export default function BlogSlugLayout({
+export default async function BlogSlugLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ slug: string }>;
 }) {
-  return children;
+  const { slug } = await params;
+  const post = await loadPostBySlug(slug);
+  const rawCustomSchema = (post as (BlogPost & { customSchemaJson?: string }) | undefined)?.customSchemaJson;
+  let validCustomSchema: string | null = null;
+  if (rawCustomSchema && rawCustomSchema.trim()) {
+    try {
+      validCustomSchema = JSON.stringify(JSON.parse(rawCustomSchema));
+    } catch {
+      validCustomSchema = null;
+    }
+  }
+
+  return (
+    <>
+      {validCustomSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: validCustomSchema }}
+        />
+      )}
+      {children}
+    </>
+  );
 }

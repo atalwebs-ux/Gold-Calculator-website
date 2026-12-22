@@ -240,6 +240,7 @@ export interface GlobalSeoConfig {
   robotsDirective: string;
   gscVerification: string;
   ga4Id: string;
+  customSchemaJson?: string;
 }
 
 export interface PageSeoFull extends SeoPageConfig {
