@@ -998,15 +998,16 @@ footer .logo-mark {
 }
 .footer-brand p {
   color: #89939b;
-  font-size: 10px;
-  line-height: 1.8;
-  max-width: 280px;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 320px;
 }
 .footer-top h3 {
   color: #caa654;
-  font-size: 8px;
-  letter-spacing: 1.5px;
-  margin-bottom: 17px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 16px;
 }
 .footer-top > div:not(.footer-brand) {
   display: flex;
@@ -1016,8 +1017,8 @@ footer .logo-mark {
 .footer-top a:not(.logo) {
   color: #9ba4aa;
   text-decoration: none;
-  font-size: 10px;
-  margin: 5px 0;
+  font-size: 14px;
+  margin: 6px 0;
 }
 .footer-top a:hover {
   color: white;
@@ -1029,7 +1030,7 @@ footer .logo-mark {
   align-items: center;
   justify-content: space-between;
   color: #68737c;
-  font-size: 8px;
+  font-size: 13px;
   letter-spacing: 0.3px;
 }
 
