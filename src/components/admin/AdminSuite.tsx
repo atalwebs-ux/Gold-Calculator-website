@@ -203,7 +203,7 @@ export default function AdminSuite() {
               <span>Username</span>
               <input
                 type="text"
-                placeholder="admin"
+                placeholder="Enter username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
