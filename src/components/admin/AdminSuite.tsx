@@ -38,6 +38,7 @@ export default function AdminSuite() {
 
   const [tab, setTab] = useState<AdminTab>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [dbConnected, setDbConnected] = useState<boolean | null>(null);
   const [toast, setToast] = useState("");
 
   const [posts, setPosts] = useState<ExtendedArticle[]>(DEFAULT_BLOG_POSTS);
@@ -87,6 +88,22 @@ export default function AdminSuite() {
     } catch {
       // ignore storage errors
     }
+
+    fetch("/api/site-data", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        setDbConnected(Boolean(d?.dbConnected));
+        if (d?.dbConnected) {
+          if (Array.isArray(d.posts) && d.posts.length) setPosts(d.posts);
+          if (Array.isArray(d.categories) && d.categories.length) setCategories(d.categories);
+          if (d.globalSeo) setGlobalSeo(d.globalSeo);
+          if (Array.isArray(d.pageSeo) && d.pageSeo.length) setPageSeo(d.pageSeo);
+          if (Array.isArray(d.faqs) && d.faqs.length) setFaqs(d.faqs);
+          if (Array.isArray(d.reviews) && d.reviews.length) setReviews(d.reviews);
+          if (Array.isArray(d.inquiries)) setInquiries(d.inquiries);
+        }
+      })
+      .catch(() => setDbConnected(false));
   }, []);
 
   const showToast = (msg: string) => {
@@ -124,24 +141,36 @@ export default function AdminSuite() {
     setPassword("");
   };
 
+  const syncToDb = (key: string, value: unknown) => {
+    fetch("/api/site-data", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key, value }),
+    }).catch(() => {});
+  };
+
   const savePosts = (next: ExtendedArticle[]) => {
     setPosts(next);
     localStorage.setItem("gw_blog_posts", JSON.stringify(next));
+    syncToDb("blog_posts", next);
   };
 
   const saveCategories = (next: string[]) => {
     setCategories(next);
     localStorage.setItem("gw_blog_categories", JSON.stringify(next));
+    syncToDb("blog_categories", next);
   };
 
   const saveFaqs = (next: FaqItem[]) => {
     setFaqs(next);
     localStorage.setItem("gw_faqs", JSON.stringify(next));
+    syncToDb("faqs", next);
   };
 
   const saveReviews = (next: ReviewItem[]) => {
     setReviews(next);
     localStorage.setItem("gw_reviews", JSON.stringify(next));
+    syncToDb("reviews", next);
   };
 
   const saveInquiries = (next: ContactMessage[]) => {
@@ -244,6 +273,17 @@ export default function AdminSuite() {
           <img src="/images/logo.png" alt="Scrap Gold logo" className="sa-brand-logo" />
           <strong>Scrap Gold</strong>
           <span className="sa-suite-badge">ADMIN SUITE</span>
+          {dbConnected !== null && (
+            <span
+              className="sa-suite-badge"
+              style={{
+                background: dbConnected ? "#14532d" : "#334155",
+                color: dbConnected ? "#86efac" : "#cbd5e1",
+              }}
+            >
+              {dbConnected ? "MYSQL LIVE" : "LOCAL MODE"}
+            </span>
+          )}
         </div>
         <div className="sa-header-actions">
           <Link href="/" target="_blank" className="sa-btn sa-btn-light sa-btn-sm">
@@ -630,6 +670,7 @@ export default function AdminSuite() {
               onSave={(next) => {
                 setGlobalSeo(next);
                 localStorage.setItem("gw_global_seo", JSON.stringify(next));
+                syncToDb("global_seo", next);
                 showToast("Global SEO settings saved!");
               }}
             />
@@ -643,6 +684,7 @@ export default function AdminSuite() {
                 const next = pageSeo.map((p) => (p.path === updated.path ? updated : p));
                 setPageSeo(next);
                 localStorage.setItem("gw_page_seo_full", JSON.stringify(next));
+                syncToDb("page_seo_full", next);
                 showToast(`Saved all 12 SEO signals for ${updated.path}`);
               }}
             />
@@ -919,12 +961,14 @@ export default function AdminSuite() {
                   type="button"
                   className="sa-btn sa-btn-secondary"
                   onClick={() => {
-                    try {
-                      const raw = localStorage.getItem("gw_contact_messages");
-                      if (raw) setInquiries(JSON.parse(raw));
-                    } catch {
-                      // ignore
-                    }
+                    fetch("/api/site-data", { cache: "no-store" })
+                      .then((r) => r.json())
+                      .then((d) => {
+                        if (d?.dbConnected && Array.isArray(d.inquiries)) {
+                          setInquiries(d.inquiries);
+                        }
+                      })
+                      .catch(() => {});
                     showToast("Inquiries refreshed.");
                   }}
                 >
@@ -962,22 +1006,31 @@ export default function AdminSuite() {
                           <button
                             type="button"
                             className="sa-btn sa-btn-secondary sa-btn-sm"
-                            onClick={() =>
+                            onClick={() => {
+                              const nextRead = !msg.read;
                               saveInquiries(
                                 inquiries.map((m) =>
-                                  m.id === msg.id ? { ...m, read: !m.read } : m,
+                                  m.id === msg.id ? { ...m, read: nextRead } : m,
                                 ),
-                              )
-                            }
+                              );
+                              fetch("/api/contact", {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ id: msg.id, read: nextRead }),
+                              }).catch(() => {});
+                            }}
                           >
                             {msg.read ? "Mark Unread" : "✓ Mark as Read"}
                           </button>
                           <button
                             type="button"
                             className="sa-btn sa-btn-danger sa-btn-sm"
-                            onClick={() =>
-                              saveInquiries(inquiries.filter((m) => m.id !== msg.id))
-                            }
+                            onClick={() => {
+                              saveInquiries(inquiries.filter((m) => m.id !== msg.id));
+                              fetch(`/api/contact?id=${encodeURIComponent(msg.id)}`, {
+                                method: "DELETE",
+                              }).catch(() => {});
+                            }}
                           >
                             🗑️ Delete
                           </button>

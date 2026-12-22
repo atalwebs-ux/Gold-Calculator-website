@@ -23,6 +23,15 @@ export default function BlogDirectory() {
     } catch {
       // ignore
     }
+
+    fetch("/api/site-data", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.dbConnected && Array.isArray(d.posts) && d.posts.length > 0) {
+          setPosts(d.posts);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const filtered = useMemo(() => {

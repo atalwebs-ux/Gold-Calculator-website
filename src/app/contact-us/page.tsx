@@ -11,7 +11,7 @@ export default function ContactUsPage() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
@@ -30,6 +30,16 @@ export default function ContactUsPage() {
       localStorage.setItem("gw_contact_messages", JSON.stringify([entry, ...existing]));
     } catch {
       // ignore
+    }
+
+    try {
+      await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry),
+      });
+    } catch {
+      // ignore network error
     }
 
     setSubmitted(true);
