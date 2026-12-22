@@ -4,6 +4,9 @@ import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 export const metadata: Metadata = {
   title: "Privacy Policy | Scrap Gold Calculator",
   description: "Read how Scrap Gold Calculator protects your privacy and handles calculator data.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

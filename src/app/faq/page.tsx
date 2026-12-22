@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Frequently Asked Questions | Scrap Gold Calculator",
   description:
     "All the facts you must know prior to weighing, counting or selling your gold scraps.",
+  alternates: {
+    canonical: "/faq",
+  },
 };
 
 export default function FaqPage() {

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Gold Guides & Selling Resources | Scrap Gold Calculator Blog",
   description:
     "Explore practical guides on gold hallmarks, unit conversions, melt value vs buyer payouts, and selling scrap gold smartly.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default function BlogPage() {

@@ -4,6 +4,9 @@ import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 export const metadata: Metadata = {
   title: "Disclaimer | Scrap Gold Calculator",
   description: "Important valuation and market rate disclaimers for Scrap Gold Calculator.",
+  alternates: {
+    canonical: "/disclaimer",
+  },
 };
 
 export default function DisclaimerPage() {

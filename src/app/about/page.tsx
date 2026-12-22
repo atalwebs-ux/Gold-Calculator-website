@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "About Our Scrap Gold Calculator | Scrap Gold Calculator",
   description:
     "With a focus on clear calculations and straightforward information, our gold scrap calculator helps you explore gold melt values before selling.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {

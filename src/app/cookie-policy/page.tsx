@@ -4,6 +4,9 @@ import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 export const metadata: Metadata = {
   title: "Cookie Policy | Scrap Gold Calculator",
   description: "Details on browser storage and cookies used by Scrap Gold Calculator.",
+  alternates: {
+    canonical: "/cookie-policy",
+  },
 };
 
 export default function CookiePolicyPage() {

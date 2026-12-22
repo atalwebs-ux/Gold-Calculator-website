@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "How It Works | Scrap Gold Math & Methodology | Scrap Gold Calculator",
   description:
     "See how Scrap Gold Calculator converts weight units, applies karat fineness, and calculates real-time scrap gold melt value.",
+  alternates: {
+    canonical: "/how-it-works",
+  },
 };
 
 export default function HowItWorksPage() {

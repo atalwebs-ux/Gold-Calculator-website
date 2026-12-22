@@ -4,6 +4,9 @@ import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 export const metadata: Metadata = {
   title: "Terms & Conditions | Scrap Gold Calculator",
   description: "Terms and conditions governing the use of Scrap Gold Calculator.",
+  alternates: {
+    canonical: "/terms-conditions",
+  },
 };
 
 export default function TermsConditionsPage() {

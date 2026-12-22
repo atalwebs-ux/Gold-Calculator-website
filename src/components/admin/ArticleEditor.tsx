@@ -71,44 +71,52 @@ export default function ArticleEditor({
     year: "numeric",
   });
 
-  const [form, setForm] = useState<ExtendedArticle>(
-    initial ?? {
-      id: Date.now().toString(),
-      slug: "",
-      title: "",
-      category: (categories[0] as BlogPost["category"]) || "Purity Basics",
-      readTime: "5 min read",
-      date: today,
-      modifiedDate: today,
-      author: "Scrap Gold Calculator Editorial",
-      authorRole: "Precious Metals Analyst",
-      excerpt: "",
-      content: [""],
-      featured: false,
-      tags: ["gold", "melt value"],
-      heroImage: "/images/gold-bars-hero.jpg",
-      heroAlt: "",
-      heroCaption: "",
-      robots: "index, follow",
-      seoTitle: "",
-      seoDescription: "",
-      focusKeywords: "",
-      canonicalOverride: "",
-      schemaType: "BlogPosting",
-      customSchemaJson: "",
-      ogTitle: "",
-      ogDescription: "",
-      ogImage: "/favicon.png",
-      ctaTitle: "Curious what your gold is worth today?",
-      ctaDescription:
-        "Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison.",
-      ctaButtonText: "Try the Calculator →",
-      ctaButtonLink: "/#calculator",
-    },
+  const [form, setForm] = useState<ExtendedArticle>(() =>
+    initial
+      ? {
+          ...initial,
+          heroImage: initial.heroImage || initial.image || "/images/gold-bars-hero.jpg",
+          heroAlt: initial.heroAlt || initial.imageAlt || "",
+        }
+      : {
+          id: Date.now().toString(),
+          slug: "",
+          title: "",
+          category: (categories[0] as BlogPost["category"]) || "Purity Basics",
+          readTime: "5 min read",
+          date: today,
+          modifiedDate: today,
+          author: "Scrap Gold Calculator Editorial",
+          authorRole: "Precious Metals Analyst",
+          excerpt: "",
+          content: [""],
+          featured: false,
+          tags: ["gold", "melt value"],
+          heroImage: "/images/gold-bars-hero.jpg",
+          heroAlt: "",
+          heroCaption: "",
+          robots: "index, follow",
+          seoTitle: "",
+          seoDescription: "",
+          focusKeywords: "",
+          canonicalOverride: "",
+          schemaType: "BlogPosting",
+          customSchemaJson: "",
+          ogTitle: "",
+          ogDescription: "",
+          ogImage: "/favicon.png",
+          ctaTitle: "Curious what your gold is worth today?",
+          ctaDescription:
+            "Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison.",
+          ctaButtonText: "Try the Calculator →",
+          ctaButtonLink: "/#calculator",
+        },
   );
 
   const [mode, setMode] = useState<EditorMode>("editor");
   const [tagInput, setTagInput] = useState("");
+  const [uploadingHero, setUploadingHero] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const [bodyText, setBodyText] = useState(() => ensureHtmlForEditor(initial));
   const [sections, setSections] = useState<
     { heading: string; paragraphs: string; takeaway: string; quote: string }[]
@@ -168,12 +176,49 @@ export default function ArticleEditor({
       .map((p) => p.replace(/\s+/g, " ").trim())
       .filter(Boolean);
 
+    const resolvedHero = form.heroImage?.trim() || form.image || "/images/gold-bars-hero.jpg";
+    const resolvedAlt = form.heroAlt?.trim() || form.imageAlt || form.title;
+
     onSave({
       ...form,
       slug: computedSlug,
+      image: resolvedHero,
+      imageAlt: resolvedAlt,
+      heroImage: resolvedHero,
+      heroAlt: resolvedAlt,
       htmlContent: htmlOutput,
       content: finalParagraphs.length ? finalParagraphs : [form.excerpt || form.title],
     });
+  };
+
+  const handleFeaturedImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadError("");
+    setUploadingHero(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.url) {
+        setUploadError(data?.error?.message || "Failed to upload featured image.");
+      } else {
+        setForm((prev) => ({
+          ...prev,
+          heroImage: data.url,
+          image: data.url,
+        }));
+      }
+    } catch {
+      setUploadError("Upload failed. Please try again.");
+    } finally {
+      setUploadingHero(false);
+      e.target.value = "";
+    }
   };
 
   const seoTitleLen = (form.seoTitle || form.title).length;
@@ -554,20 +599,62 @@ export default function ArticleEditor({
               onChange={(e) => setForm({ ...form, authorRole: e.target.value })}
             />
           </label>
-          <label className="sa-field">
-            <span>Featured Hero Image URL</span>
-            <input
-              type="text"
-              value={form.heroImage || ""}
-              onChange={(e) => setForm({ ...form, heroImage: e.target.value })}
-            />
-          </label>
-          <label className="sa-field">
+          <div className="sa-field sa-col-2">
+            <span>Featured Image (Upload or Paste URL)</span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+              <label
+                className="sa-btn sa-btn-secondary"
+                style={{ cursor: uploadingHero ? "wait" : "pointer", margin: 0 }}
+              >
+                {uploadingHero ? "⏳ Uploading..." : "📤 Upload Featured Image"}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFeaturedImageUpload}
+                  disabled={uploadingHero}
+                  style={{ display: "none" }}
+                />
+              </label>
+              <input
+                type="text"
+                value={form.heroImage || ""}
+                onChange={(e) =>
+                  setForm({ ...form, heroImage: e.target.value, image: e.target.value })
+                }
+                placeholder="/images/gold-bars-hero.jpg or https://..."
+                style={{ flex: "1 1 260px" }}
+              />
+            </div>
+            {uploadError && (
+              <small style={{ color: "#b91c1c", marginTop: "6px", display: "block" }}>
+                {uploadError}
+              </small>
+            )}
+            {(form.heroImage || form.image) && (
+              <div style={{ marginTop: "10px", display: "flex", alignItems: "center", gap: "12px" }}>
+                <img
+                  src={form.heroImage || form.image}
+                  alt={form.heroAlt || "Featured preview"}
+                  style={{
+                    width: "140px",
+                    height: "84px",
+                    objectFit: "cover",
+                    borderRadius: "8px",
+                    border: "1px solid #e2e8f0",
+                  }}
+                />
+                <small className="sa-hint">
+                  Live preview of the featured image shown on /blog and the article page.
+                </small>
+              </div>
+            )}
+          </div>
+          <label className="sa-field sa-col-2">
             <span>Image Alt Text (SEO &amp; Accessibility)</span>
             <input
               type="text"
               value={form.heroAlt || ""}
-              onChange={(e) => setForm({ ...form, heroAlt: e.target.value })}
+              onChange={(e) => setForm({ ...form, heroAlt: e.target.value, imageAlt: e.target.value })}
             />
           </label>
           <label className="sa-field sa-col-2">
