@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { GlobalSeoConfig, PageSeoFull } from "@/data/siteData";
+import {
+  DEFAULT_PAGE_SEO_FULL,
+  type GlobalSeoConfig,
+  type PageSeoFull,
+} from "@/data/siteData";
 
 export function GlobalSeoTab({
   config,
@@ -415,69 +419,169 @@ export function PageSeoTab({
               </div>
 
               <div className="sa-schema-manager">
-                <div className="sa-schema-head">
-                  <strong>🧩 Active Page Schemas ({editing.customSchemas.length})</strong>
-                  <div className="sa-quick-pills">
-                    {["FAQPage", "WebApplication", "HowTo", "Article"].map((tpl) => (
-                      <button
-                        key={tpl}
-                        type="button"
-                        className="sa-btn sa-btn-secondary sa-btn-sm"
-                        onClick={() => quickAddSchema(tpl)}
-                      >
-                        + {tpl}
-                      </button>
-                    ))}
-                  </div>
+                <div style={{ marginBottom: "10px" }}>
+                  <strong style={{ display: "block", fontSize: "14px" }}>
+                    🧩 Active Page Schemas ({editing.customSchemas.length})
+                  </strong>
+                  <small className="sa-hint">
+                    Customized: Existing schemas edited/deleted or new schemas added.
+                  </small>
                 </div>
 
-                {editing.customSchemas.map((s, idx) => (
-                  <div key={s.id} className="sa-schema-item">
-                    <div className="sa-schema-item-top">
-                      <span>
-                        #{idx + 1} {s.label} <em className="text-ok">✓ Valid</em>
-                      </span>
-                      <div className="sa-row-actions">
-                        <button
-                          type="button"
-                          className="sa-btn sa-btn-secondary sa-btn-sm"
-                          onClick={() =>
-                            setExpandedSchemaId(expandedSchemaId === s.id ? null : s.id)
-                          }
-                        >
-                          {expandedSchemaId === s.id ? "▲ Close Editor" : "✏️ Edit Schema"}
-                        </button>
-                        <button
-                          type="button"
-                          className="sa-btn sa-btn-danger sa-btn-sm"
-                          onClick={() =>
-                            setEditing({
-                              ...editing,
-                              customSchemas: editing.customSchemas.filter((x) => x.id !== s.id),
-                            })
-                          }
-                        >
-                          🗑️ Delete
-                        </button>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "10px" }}>
+                  <button
+                    type="button"
+                    className="sa-btn sa-btn-secondary sa-btn-sm"
+                    onClick={() => {
+                      const def = DEFAULT_PAGE_SEO_FULL.find((d) => d.path === editing.path);
+                      setEditing({
+                        ...editing,
+                        customSchemas: def ? def.customSchemas : [],
+                      });
+                      setExpandedSchemaId(null);
+                    }}
+                  >
+                    ↺ Reset to Auto Defaults
+                  </button>
+                  <button
+                    type="button"
+                    className="sa-btn sa-btn-primary sa-btn-sm"
+                    onClick={() => quickAddSchema("WebPage")}
+                  >
+                    + Add New Schema
+                  </button>
+                </div>
+
+                <div
+                  style={{
+                    border: "1px dashed #cbd5e1",
+                    borderRadius: "8px",
+                    padding: "10px 12px",
+                    background: "#ffffff",
+                    marginBottom: "10px",
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    gap: "6px",
+                  }}
+                >
+                  <span style={{ fontSize: "12px", fontWeight: 600, color: "#475569", marginRight: "4px" }}>
+                    Quick Add Template:
+                  </span>
+                  {[
+                    "FAQPage",
+                    "WebApplication",
+                    "SoftwareApplication",
+                    "HowTo",
+                    "Article",
+                    "LocalBusiness",
+                  ].map((tpl) => (
+                    <button
+                      key={tpl}
+                      type="button"
+                      className="sa-btn sa-btn-secondary sa-btn-sm"
+                      onClick={() => quickAddSchema(tpl)}
+                    >
+                      + {tpl}
+                    </button>
+                  ))}
+                </div>
+
+                {editing.customSchemas.map((s, idx) => {
+                  let isValid = true;
+                  try {
+                    JSON.parse(s.json);
+                  } catch {
+                    isValid = false;
+                  }
+                  return (
+                    <div key={s.id} className="sa-schema-item">
+                      <div className="sa-schema-item-top">
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                          <span
+                            style={{
+                              background: "#0284c7",
+                              color: "#ffffff",
+                              borderRadius: "999px",
+                              padding: "2px 9px",
+                              fontSize: "11px",
+                              fontWeight: 700,
+                            }}
+                          >
+                            #{idx + 1}
+                          </span>
+                          <strong>{s.label}</strong>
+                          <em
+                            style={{
+                              fontStyle: "normal",
+                              background: isValid ? "#dcfce7" : "#fee2e2",
+                              color: isValid ? "#166534" : "#991b1b",
+                              borderRadius: "999px",
+                              padding: "2px 8px",
+                              fontSize: "11px",
+                              fontWeight: 600,
+                            }}
+                          >
+                            {isValid ? "✓ Valid" : "✗ Invalid JSON"}
+                          </em>
+                        </span>
+                        <div className="sa-row-actions">
+                          <button
+                            type="button"
+                            className="sa-btn sa-btn-secondary sa-btn-sm"
+                            onClick={() =>
+                              setExpandedSchemaId(expandedSchemaId === s.id ? null : s.id)
+                            }
+                          >
+                            {expandedSchemaId === s.id ? "▲ Close Editor" : "✏️ Edit Schema"}
+                          </button>
+                          <button
+                            type="button"
+                            className="sa-btn sa-btn-danger sa-btn-sm"
+                            onClick={() =>
+                              setEditing({
+                                ...editing,
+                                customSchemas: editing.customSchemas.filter((x) => x.id !== s.id),
+                              })
+                            }
+                          >
+                            🗑️ Delete
+                          </button>
+                        </div>
                       </div>
+                      {expandedSchemaId === s.id && (
+                        <div style={{ marginTop: "8px", display: "grid", gap: "8px" }}>
+                          <input
+                            type="text"
+                            value={s.label}
+                            onChange={(e) =>
+                              setEditing({
+                                ...editing,
+                                customSchemas: editing.customSchemas.map((x) =>
+                                  x.id === s.id ? { ...x, label: e.target.value } : x,
+                                ),
+                              })
+                            }
+                            placeholder="Schema Label (e.g. Organization)"
+                          />
+                          <textarea
+                            rows={6}
+                            className="sa-code-area mono"
+                            value={s.json}
+                            onChange={(e) =>
+                              setEditing({
+                                ...editing,
+                                customSchemas: editing.customSchemas.map((x) =>
+                                  x.id === s.id ? { ...x, json: e.target.value } : x,
+                                ),
+                              })
+                            }
+                          />
+                        </div>
+                      )}
                     </div>
-                    {expandedSchemaId === s.id && (
-                      <textarea
-                        rows={5}
-                        className="sa-code-area mono mt-2"
-                        value={s.json}
-                        onChange={(e) =>
-                          setEditing({
-                            ...editing,
-                            customSchemas: editing.customSchemas.map((x) =>
-                              x.id === s.id ? { ...x, json: e.target.value } : x,
-                            ),
-                          })
-                        }
-                      />
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="sa-form-grid mt-4">

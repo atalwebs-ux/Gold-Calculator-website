@@ -815,25 +815,66 @@ export default function ArticleEditor({
 
           <div className="sa-field sa-col-2">
             <div className="sa-schema-manager">
-              <div className="sa-schema-head">
-                <strong>🧩 Active Blog Schemas ({(form.customSchemas || []).length})</strong>
-                <div className="sa-quick-pills">
-                  {["BlogPosting", "Article", "FAQPage", "HowTo", "Custom JSON-LD"].map((tpl) => (
-                    <button
-                      key={tpl}
-                      type="button"
-                      className="sa-btn sa-btn-secondary sa-btn-sm"
-                      onClick={() => quickAddBlogSchema(tpl)}
-                    >
-                      + {tpl}
-                    </button>
-                  ))}
-                </div>
+              <div style={{ marginBottom: "10px" }}>
+                <strong style={{ display: "block", fontSize: "14px" }}>
+                  🧩 Active Blog Schemas ({(form.customSchemas || []).length})
+                </strong>
+                <small className="sa-hint">
+                  Customized: Existing schemas edited/deleted or new schemas added.
+                </small>
+              </div>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "10px" }}>
+                <button
+                  type="button"
+                  className="sa-btn sa-btn-secondary sa-btn-sm"
+                  onClick={() => {
+                    setForm({ ...form, customSchemas: [] });
+                    setExpandedSchemaId(null);
+                  }}
+                >
+                  ↺ Reset to Auto Defaults
+                </button>
+                <button
+                  type="button"
+                  className="sa-btn sa-btn-primary sa-btn-sm"
+                  onClick={() => quickAddBlogSchema("BlogPosting")}
+                >
+                  + Add New Schema
+                </button>
+              </div>
+
+              <div
+                style={{
+                  border: "1px dashed #cbd5e1",
+                  borderRadius: "8px",
+                  padding: "10px 12px",
+                  background: "#ffffff",
+                  marginBottom: "10px",
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  gap: "6px",
+                }}
+              >
+                <span style={{ fontSize: "12px", fontWeight: 600, color: "#475569", marginRight: "4px" }}>
+                  Quick Add Template:
+                </span>
+                {["BlogPosting", "Article", "FAQPage", "HowTo", "Custom JSON-LD"].map((tpl) => (
+                  <button
+                    key={tpl}
+                    type="button"
+                    className="sa-btn sa-btn-secondary sa-btn-sm"
+                    onClick={() => quickAddBlogSchema(tpl)}
+                  >
+                    + {tpl}
+                  </button>
+                ))}
               </div>
 
               {(form.customSchemas || []).length === 0 && (
                 <p className="sa-hint" style={{ margin: "8px 0 0" }}>
-                  No custom schemas added yet. Click any button above to add, edit, or delete JSON-LD schemas for this post.
+                  No custom schemas added yet. Click &ldquo;+ Add New Schema&rdquo; or any template above to add, edit, or delete JSON-LD schemas.
                 </p>
               )}
 
@@ -847,9 +888,31 @@ export default function ArticleEditor({
                 return (
                   <div key={s.id} className="sa-schema-item">
                     <div className="sa-schema-item-top">
-                      <span>
-                        #{idx + 1} {s.label}{" "}
-                        <em className={isValid ? "text-ok" : "text-err"}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                        <span
+                          style={{
+                            background: "#0284c7",
+                            color: "#ffffff",
+                            borderRadius: "999px",
+                            padding: "2px 9px",
+                            fontSize: "11px",
+                            fontWeight: 700,
+                          }}
+                        >
+                          #{idx + 1}
+                        </span>
+                        <strong>{s.label}</strong>
+                        <em
+                          style={{
+                            fontStyle: "normal",
+                            background: isValid ? "#dcfce7" : "#fee2e2",
+                            color: isValid ? "#166534" : "#991b1b",
+                            borderRadius: "999px",
+                            padding: "2px 8px",
+                            fontSize: "11px",
+                            fontWeight: 600,
+                          }}
+                        >
                           {isValid ? "✓ Valid" : "✗ Invalid JSON"}
                         </em>
                       </span>
