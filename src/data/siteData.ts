@@ -13,6 +13,10 @@ export interface BlogPost {
   imageAlt?: string;
   seoTitle: string;
   seoDescription: string;
+  ctaTitle?: string;
+  ctaDescription?: string;
+  ctaButtonText?: string;
+  ctaButtonLink?: string;
 }
 
 export interface SeoPageConfig {

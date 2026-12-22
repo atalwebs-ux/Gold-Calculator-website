@@ -275,15 +275,31 @@ export default function BlogPostPage() {
           <div className="container">
             <div className="sc-dark-cta">
               <div>
-                <h2>Curious what your gold is worth today?</h2>
+                <h2>{post.ctaTitle?.trim() || "Curious what your gold is worth today?"}</h2>
                 <p>
-                  Run our live scrap gold calculator in seconds with exact karat purity and buyer
-                  offer comparison.
+                  {post.ctaDescription?.trim() ||
+                    "Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison."}
                 </p>
               </div>
-              <Link href="/#calculator" className="sc-btn-white">
-                Try the Calculator →
-              </Link>
+              {(() => {
+                const ctaHref = post.ctaButtonLink?.trim() || "/#calculator";
+                const ctaLabel = post.ctaButtonText?.trim() || "Try the Calculator →";
+                const isExternal = /^https?:\/\//i.test(ctaHref);
+                return isExternal ? (
+                  <a
+                    href={ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sc-btn-white"
+                  >
+                    {ctaLabel}
+                  </a>
+                ) : (
+                  <Link href={ctaHref} className="sc-btn-white">
+                    {ctaLabel}
+                  </Link>
+                );
+              })()}
             </div>
           </div>
         </section>

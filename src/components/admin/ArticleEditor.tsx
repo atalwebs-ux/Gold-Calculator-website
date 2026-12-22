@@ -99,6 +99,11 @@ export default function ArticleEditor({
       ogTitle: "",
       ogDescription: "",
       ogImage: "/favicon.png",
+      ctaTitle: "Curious what your gold is worth today?",
+      ctaDescription:
+        "Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison.",
+      ctaButtonText: "Try the Calculator →",
+      ctaButtonLink: "/#calculator",
     },
   );
 
@@ -701,6 +706,52 @@ export default function ArticleEditor({
               form.excerpt ||
               "Meta description preview appears here as you type..."}
           </div>
+        </div>
+      </div>
+
+      {/* 5. Bottom CTA Strip */}
+      <div className="sa-card">
+        <h2 className="sa-card-title">5. Bottom CTA Strip (Blog Detail Page)</h2>
+        <div className="sa-form-grid">
+          <label className="sa-field sa-col-2">
+            <span>Strip Title</span>
+            <input
+              type="text"
+              value={form.ctaTitle ?? ""}
+              onChange={(e) => setForm({ ...form, ctaTitle: e.target.value })}
+              placeholder="Curious what your gold is worth today?"
+            />
+          </label>
+
+          <label className="sa-field sa-col-2">
+            <span>Strip Description / Content</span>
+            <textarea
+              rows={2}
+              value={form.ctaDescription ?? ""}
+              onChange={(e) => setForm({ ...form, ctaDescription: e.target.value })}
+              placeholder="Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison."
+            />
+          </label>
+
+          <label className="sa-field">
+            <span>CTA Button Text</span>
+            <input
+              type="text"
+              value={form.ctaButtonText ?? ""}
+              onChange={(e) => setForm({ ...form, ctaButtonText: e.target.value })}
+              placeholder="Try the Calculator →"
+            />
+          </label>
+
+          <label className="sa-field">
+            <span>CTA Button Link</span>
+            <input
+              type="text"
+              value={form.ctaButtonLink ?? ""}
+              onChange={(e) => setForm({ ...form, ctaButtonLink: e.target.value })}
+              placeholder="/#calculator or https://..."
+            />
+          </label>
         </div>
       </div>
     </form>
