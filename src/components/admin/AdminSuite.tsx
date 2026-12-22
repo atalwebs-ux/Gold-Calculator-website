@@ -53,6 +53,7 @@ export default function AdminSuite() {
   const [articleSearch, setArticleSearch] = useState("");
   const [articleCategory, setArticleCategory] = useState("All");
   const [editingArticle, setEditingArticle] = useState<ExtendedArticle | null>(null);
+  const [deletePostTarget, setDeletePostTarget] = useState<ExtendedArticle | null>(null);
 
   const [catModalOpen, setCatModalOpen] = useState(false);
   const [newCatInput, setNewCatInput] = useState("");
@@ -626,10 +627,7 @@ export default function AdminSuite() {
                               <button
                                 type="button"
                                 className="sa-btn sa-btn-danger sa-btn-sm"
-                                onClick={() => {
-                                  savePosts(posts.filter((p) => p.id !== post.id));
-                                  showToast("Article deleted.");
-                                }}
+                                onClick={() => setDeletePostTarget(post)}
                               >
                                 Delete
                               </button>
@@ -1233,6 +1231,53 @@ export default function AdminSuite() {
                 }}
               >
                 Save FAQ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Blog Delete Confirmation Modal */}
+      {deletePostTarget && (
+        <div className="sa-modal-backdrop" role="dialog" aria-modal="true">
+          <div className="sa-modal" style={{ maxWidth: "460px" }}>
+            <div className="sa-modal-head">
+              <div>
+                <h2>🗑️ Delete Blog Article?</h2>
+              </div>
+              <button
+                type="button"
+                className="sa-modal-close"
+                onClick={() => setDeletePostTarget(null)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="sa-modal-body">
+              <p style={{ margin: 0, lineHeight: 1.6 }}>
+                Are you sure you want to permanently delete{" "}
+                <strong>&ldquo;{deletePostTarget.title}&rdquo;</strong>? This action cannot be
+                undone.
+              </p>
+            </div>
+            <div className="sa-modal-foot">
+              <button
+                type="button"
+                className="sa-btn sa-btn-secondary"
+                onClick={() => setDeletePostTarget(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="sa-btn sa-btn-danger"
+                onClick={() => {
+                  savePosts(posts.filter((p) => p.id !== deletePostTarget.id));
+                  setDeletePostTarget(null);
+                  showToast("Article deleted.");
+                }}
+              >
+                Yes, Delete Article
               </button>
             </div>
           </div>
