@@ -45,6 +45,7 @@ export type ExtendedArticle = BlogPost & {
   canonicalOverride?: string;
   schemaType?: string;
   customSchemaJson?: string;
+  customSchemas?: { id: string; label: string; json: string }[];
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
@@ -71,52 +72,120 @@ export default function ArticleEditor({
     year: "numeric",
   });
 
-  const [form, setForm] = useState<ExtendedArticle>(() =>
-    initial
-      ? {
-          ...initial,
-          heroImage: initial.heroImage || initial.image || "/images/gold-bars-hero.jpg",
-          heroAlt: initial.heroAlt || initial.imageAlt || "",
-        }
-      : {
-          id: Date.now().toString(),
-          slug: "",
-          title: "",
-          category: (categories[0] as BlogPost["category"]) || "Purity Basics",
-          readTime: "5 min read",
-          date: today,
-          modifiedDate: today,
-          author: "Scrap Gold Calculator Editorial",
-          authorRole: "Precious Metals Analyst",
-          excerpt: "",
-          content: [""],
-          featured: false,
-          tags: ["gold", "melt value"],
-          heroImage: "/images/gold-bars-hero.jpg",
-          heroAlt: "",
-          heroCaption: "",
-          robots: "index, follow",
-          seoTitle: "",
-          seoDescription: "",
-          focusKeywords: "",
-          canonicalOverride: "",
-          schemaType: "BlogPosting",
-          customSchemaJson: "",
-          ogTitle: "",
-          ogDescription: "",
-          ogImage: "/favicon.png",
-          ctaTitle: "Curious what your gold is worth today?",
-          ctaDescription:
-            "Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison.",
-          ctaButtonText: "Try the Calculator →",
-          ctaButtonLink: "/#calculator",
-        },
-  );
+  const [form, setForm] = useState<ExtendedArticle>(() => {
+    if (initial) {
+      const existingSchemas = Array.isArray(initial.customSchemas)
+        ? initial.customSchemas
+        : initial.customSchemaJson?.trim()
+          ? [
+              {
+                id: "schema-legacy",
+                label: `${initial.schemaType || "BlogPosting"} Schema`,
+                json: initial.customSchemaJson,
+              },
+            ]
+          : [];
+      return {
+        ...initial,
+        heroImage: initial.heroImage || initial.image || "/images/gold-bars-hero.jpg",
+        heroAlt: initial.heroAlt || initial.imageAlt || "",
+        customSchemas: existingSchemas,
+      };
+    }
+    return {
+      id: Date.now().toString(),
+      slug: "",
+      title: "",
+      category: (categories[0] as BlogPost["category"]) || "Purity Basics",
+      readTime: "5 min read",
+      date: today,
+      modifiedDate: today,
+      author: "Scrap Gold Calculator Editorial",
+      authorRole: "Precious Metals Analyst",
+      excerpt: "",
+      content: [""],
+      featured: false,
+      tags: ["gold", "melt value"],
+      heroImage: "/images/gold-bars-hero.jpg",
+      heroAlt: "",
+      heroCaption: "",
+      robots: "index, follow",
+      seoTitle: "",
+      seoDescription: "",
+      focusKeywords: "",
+      canonicalOverride: "",
+      schemaType: "BlogPosting",
+      customSchemaJson: "",
+      customSchemas: [],
+      ogTitle: "",
+      ogDescription: "",
+      ogImage: "/favicon.png",
+      ctaTitle: "Curious what your gold is worth today?",
+      ctaDescription:
+        "Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison.",
+      ctaButtonText: "Try the Calculator →",
+      ctaButtonLink: "/#calculator",
+    };
+  });
 
   const [mode, setMode] = useState<EditorMode>("editor");
   const [tagInput, setTagInput] = useState("");
   const [uploadingHero, setUploadingHero] = useState(false);
   const [uploadError, setUploadError] = useState("");
+  const [expandedSchemaId, setExpandedSchemaId] = useState<string | null>(null);
+
+  const quickAddBlogSchema = (type: string) => {
+    const slugVal =
+      form.slug.trim() ||
+      form.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") ||
+      "gold-guide";
+    const template =
+      type === "FAQPage"
+        ? {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: form.title || "Sample Gold Question?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: form.excerpt || "Detailed answer here.",
+                },
+              },
+            ],
+          }
+        : type === "HowTo"
+          ? {
+              "@context": "https://schema.org",
+              "@type": "HowTo",
+              name: form.title || "How to Calculate Scrap Gold",
+              description: form.seoDescription || form.excerpt || "",
+              step: [{ "@type": "HowToStep", name: "Step 1", text: "Weigh your gold item." }],
+            }
+          : {
+              "@context": "https://schema.org",
+              "@type": type === "Custom JSON-LD" ? "WebPage" : type,
+              headline: form.seoTitle || form.title || "Gold Guide",
+              description: form.seoDescription || form.excerpt || "",
+              url: `https://scrapgoldcalculatorusa.com/blog/${slugVal}`,
+              author: { "@type": "Organization", name: form.author || "Scrap Gold Calculator" },
+            };
+
+    const newSchema = {
+      id: `blog-schema-${Date.now()}`,
+      label: `${type} Schema`,
+      json: JSON.stringify(template, null, 2),
+    };
+    setForm((prev) => ({
+      ...prev,
+      customSchemas: [...(prev.customSchemas || []), newSchema],
+    }));
+    setExpandedSchemaId(newSchema.id);
+  };
   const [bodyText, setBodyText] = useState(() => ensureHtmlForEditor(initial));
   const [sections, setSections] = useState<
     { heading: string; paragraphs: string; takeaway: string; quote: string }[]
@@ -744,21 +813,107 @@ export default function ArticleEditor({
             />
           </label>
 
-          <label className="sa-field sa-col-2">
-            <span>
-              Custom Schema JSON-LD (Optional Override) —{" "}
-              <strong className={schemaValid ? "text-ok" : "text-err"}>
-                {schemaValid ? "Valid JSON" : "Invalid JSON"}
-              </strong>
-            </span>
-            <textarea
-              rows={3}
-              className="mono"
-              value={form.customSchemaJson || ""}
-              onChange={(e) => setForm({ ...form, customSchemaJson: e.target.value })}
-              placeholder='{"@context":"https://schema.org","@type":"BlogPosting"}'
-            />
-          </label>
+          <div className="sa-field sa-col-2">
+            <div className="sa-schema-manager">
+              <div className="sa-schema-head">
+                <strong>🧩 Active Blog Schemas ({(form.customSchemas || []).length})</strong>
+                <div className="sa-quick-pills">
+                  {["BlogPosting", "Article", "FAQPage", "HowTo", "Custom JSON-LD"].map((tpl) => (
+                    <button
+                      key={tpl}
+                      type="button"
+                      className="sa-btn sa-btn-secondary sa-btn-sm"
+                      onClick={() => quickAddBlogSchema(tpl)}
+                    >
+                      + {tpl}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {(form.customSchemas || []).length === 0 && (
+                <p className="sa-hint" style={{ margin: "8px 0 0" }}>
+                  No custom schemas added yet. Click any button above to add, edit, or delete JSON-LD schemas for this post.
+                </p>
+              )}
+
+              {(form.customSchemas || []).map((s, idx) => {
+                let isValid = true;
+                try {
+                  JSON.parse(s.json);
+                } catch {
+                  isValid = false;
+                }
+                return (
+                  <div key={s.id} className="sa-schema-item">
+                    <div className="sa-schema-item-top">
+                      <span>
+                        #{idx + 1} {s.label}{" "}
+                        <em className={isValid ? "text-ok" : "text-err"}>
+                          {isValid ? "✓ Valid" : "✗ Invalid JSON"}
+                        </em>
+                      </span>
+                      <div className="sa-row-actions">
+                        <button
+                          type="button"
+                          className="sa-btn sa-btn-secondary sa-btn-sm"
+                          onClick={() =>
+                            setExpandedSchemaId(expandedSchemaId === s.id ? null : s.id)
+                          }
+                        >
+                          {expandedSchemaId === s.id ? "▲ Close Editor" : "✏️ Edit Schema"}
+                        </button>
+                        <button
+                          type="button"
+                          className="sa-btn sa-btn-danger sa-btn-sm"
+                          onClick={() =>
+                            setForm({
+                              ...form,
+                              customSchemas: (form.customSchemas || []).filter(
+                                (x) => x.id !== s.id,
+                              ),
+                            })
+                          }
+                        >
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    </div>
+                    {expandedSchemaId === s.id && (
+                      <div style={{ marginTop: "8px", display: "grid", gap: "8px" }}>
+                        <input
+                          type="text"
+                          value={s.label}
+                          onChange={(e) =>
+                            setForm({
+                              ...form,
+                              customSchemas: (form.customSchemas || []).map((x) =>
+                                x.id === s.id ? { ...x, label: e.target.value } : x,
+                              ),
+                            })
+                          }
+                          placeholder="Schema Label (e.g. FAQPage Schema)"
+                        />
+                        <textarea
+                          rows={6}
+                          className="sa-code-area mono"
+                          value={s.json}
+                          onChange={(e) =>
+                            setForm({
+                              ...form,
+                              customSchemas: (form.customSchemas || []).map((x) =>
+                                x.id === s.id ? { ...x, json: e.target.value } : x,
+                              ),
+                            })
+                          }
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
           <label className="sa-field">
             <span>OpenGraph Title (OG:Title)</span>

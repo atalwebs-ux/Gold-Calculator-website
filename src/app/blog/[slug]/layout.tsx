@@ -66,25 +66,40 @@ export default async function BlogSlugLayout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await loadPostBySlug(slug);
-  const rawCustomSchema = (post as (BlogPost & { customSchemaJson?: string }) | undefined)?.customSchemaJson;
-  let validCustomSchema: string | null = null;
-  if (rawCustomSchema && rawCustomSchema.trim()) {
+  const post = (await loadPostBySlug(slug)) as
+    | (BlogPost & {
+        customSchemaJson?: string;
+        customSchemas?: { id: string; label: string; json: string }[];
+      })
+    | undefined;
+
+  const validSchemas: string[] = [];
+  const tryPush = (raw?: string) => {
+    if (!raw || !raw.trim()) return;
     try {
-      validCustomSchema = JSON.stringify(JSON.parse(rawCustomSchema));
+      validSchemas.push(JSON.stringify(JSON.parse(raw)));
     } catch {
-      validCustomSchema = null;
+      // ignore invalid JSON
     }
+  };
+
+  if (Array.isArray(post?.customSchemas) && post.customSchemas.length > 0) {
+    for (const s of post.customSchemas) {
+      tryPush(s.json);
+    }
+  } else {
+    tryPush(post?.customSchemaJson);
   }
 
   return (
     <>
-      {validCustomSchema && (
+      {validSchemas.map((json, idx) => (
         <script
+          key={`blog-schema-${slug}-${idx}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: validCustomSchema }}
+          dangerouslySetInnerHTML={{ __html: json }}
         />
-      )}
+      ))}
       {children}
     </>
   );
