@@ -31,6 +31,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await loadPostBySlug(slug);
+  const robotsStr = (post as (BlogPost & { robots?: string }) | undefined)?.robots?.toLowerCase() || "";
+  const shouldIndex = !robotsStr.includes("noindex");
+  const shouldFollow = !robotsStr.includes("nofollow");
 
   return {
     title: post ? `${post.seoTitle || post.title} | Scrap Gold Calculator` : "Gold Guide | Scrap Gold Calculator",
@@ -38,6 +41,17 @@ export async function generateMetadata({
       post?.seoDescription ||
       post?.excerpt ||
       "Read expert scrap gold valuation, purity, and selling guides.",
+    robots: {
+      index: shouldIndex,
+      follow: shouldFollow,
+      googleBot: {
+        index: shouldIndex,
+        follow: shouldFollow,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     alternates: {
       canonical: `/blog/${slug}`,
     },
