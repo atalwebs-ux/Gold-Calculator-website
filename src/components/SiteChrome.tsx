@@ -22,6 +22,7 @@ export function SiteHeader() {
 
   const navItems = [
     { href: "/", label: "Home" },
+    { href: "/#calculator", label: "Calculator" },
     { href: "/about", label: "About" },
     { href: "/how-it-works", label: "How It Works" },
     { href: "/blog", label: "Blog" },
