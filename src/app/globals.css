@@ -94,9 +94,10 @@
   font-size: 21px;
 }
 .logo-type {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
 }
 .logo-type span {
   color: var(--gold-dark);
@@ -104,9 +105,9 @@
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 37px;
+  gap: 24px;
   margin-left: auto;
-  margin-right: 42px;
+  margin-right: 24px;
 }
 .main-nav a {
   color: #4d5660;
