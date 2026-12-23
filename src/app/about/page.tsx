@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "About Our Scrap Gold Calculator | Scrap Gold Calculator",
-  description:
-    "With a focus on clear calculations and straightforward information, our gold scrap calculator helps you explore gold melt values before selling.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/about", {
+    title: "About Our Scrap Gold Calculator | Scrap Gold Calculator",
+    description:
+      "With a focus on clear calculations and straightforward information, our gold scrap calculator helps you explore gold melt values before selling.",
+  });
+}
 
 export default function AboutPage() {
   return (

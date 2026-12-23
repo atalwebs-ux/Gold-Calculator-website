@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | Scrap Gold Calculator",
-  description: "Terms and conditions governing the use of Scrap Gold Calculator.",
-  alternates: {
-    canonical: "/terms-conditions",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/terms-conditions", {
+    title: "Terms & Conditions | Scrap Gold Calculator",
+    description: "Terms and conditions governing the use of Scrap Gold Calculator.",
+  });
+}
 
 export default function TermsConditionsPage() {
   return (

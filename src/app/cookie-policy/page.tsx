@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy | Scrap Gold Calculator",
-  description: "Details on browser storage and cookies used by Scrap Gold Calculator.",
-  alternates: {
-    canonical: "/cookie-policy",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/cookie-policy", {
+    title: "Cookie Policy | Scrap Gold Calculator",
+    description: "Details on browser storage and cookies used by Scrap Gold Calculator.",
+  });
+}
 
 export default function CookiePolicyPage() {
   return (

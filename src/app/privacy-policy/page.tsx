@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Scrap Gold Calculator",
-  description: "Read how Scrap Gold Calculator protects your privacy and handles calculator data.",
-  alternates: {
-    canonical: "/privacy-policy",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/privacy-policy", {
+    title: "Privacy Policy | Scrap Gold Calculator",
+    description: "Read how Scrap Gold Calculator protects your privacy and handles calculator data.",
+  });
+}
 
 export default function PrivacyPolicyPage() {
   return (

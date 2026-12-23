@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BlogDirectory from "@/components/BlogDirectory";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "Gold Guides & Selling Resources | Scrap Gold Calculator Blog",
-  description:
-    "Explore practical guides on gold hallmarks, unit conversions, melt value vs buyer payouts, and selling scrap gold smartly.",
-  alternates: {
-    canonical: "/blog",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/blog", {
+    title: "Gold Guides & Selling Resources | Scrap Gold Calculator Blog",
+    description:
+      "Explore practical guides on gold hallmarks, unit conversions, melt value vs buyer payouts, and selling scrap gold smartly.",
+  });
+}
 
 export default function BlogPage() {
   return (

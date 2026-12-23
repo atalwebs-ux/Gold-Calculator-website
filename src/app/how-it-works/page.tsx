@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "How It Works | Scrap Gold Math & Methodology | Scrap Gold Calculator",
-  description:
-    "See how Scrap Gold Calculator converts weight units, applies karat fineness, and calculates real-time scrap gold melt value.",
-  alternates: {
-    canonical: "/how-it-works",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/how-it-works", {
+    title: "How It Works | Scrap Gold Math & Methodology | Scrap Gold Calculator",
+    description:
+      "See how Scrap Gold Calculator converts weight units, applies karat fineness, and calculates real-time scrap gold melt value.",
+  });
+}
 
 export default function HowItWorksPage() {
   return (

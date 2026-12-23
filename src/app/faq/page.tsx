@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DEFAULT_FAQS } from "@/data/siteData";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Scrap Gold Calculator",
-  description:
-    "All the facts you must know prior to weighing, counting or selling your gold scraps.",
-  alternates: {
-    canonical: "/faq",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/faq", {
+    title: "Frequently Asked Questions | Scrap Gold Calculator",
+    description:
+      "All the facts you must know prior to weighing, counting or selling your gold scraps.",
+  });
+}
 
 export default function FaqPage() {
   return (

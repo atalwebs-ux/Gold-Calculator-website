@@ -30,17 +30,40 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await loadPostBySlug(slug);
-  const robotsStr = (post as (BlogPost & { robots?: string }) | undefined)?.robots?.toLowerCase() || "";
+  const post = (await loadPostBySlug(slug)) as
+    | (BlogPost & {
+        robots?: string;
+        focusKeywords?: string;
+        canonicalOverride?: string;
+        ogTitle?: string;
+        ogDescription?: string;
+        ogImage?: string;
+      })
+    | undefined;
+  const robotsStr = post?.robots?.toLowerCase() || "";
   const shouldIndex = !robotsStr.includes("noindex");
   const shouldFollow = !robotsStr.includes("nofollow");
 
+  const title = post ? `${post.seoTitle || post.title} | Scrap Gold Calculator` : "Gold Guide | Scrap Gold Calculator";
+  const description =
+    post?.seoDescription ||
+    post?.excerpt ||
+    "Read expert scrap gold valuation, purity, and selling guides.";
+  const canonical = post?.canonicalOverride?.trim() || `/blog/${slug}`;
+  const ogTitle = post?.ogTitle?.trim() || title;
+  const ogDescription = post?.ogDescription?.trim() || description;
+  const ogImage = post?.ogImage?.trim() || post?.image || "/favicon.png";
+  const keywords = post?.focusKeywords
+    ? post.focusKeywords
+        .split(",")
+        .map((k) => k.trim())
+        .filter(Boolean)
+    : undefined;
+
   return {
-    title: post ? `${post.seoTitle || post.title} | Scrap Gold Calculator` : "Gold Guide | Scrap Gold Calculator",
-    description:
-      post?.seoDescription ||
-      post?.excerpt ||
-      "Read expert scrap gold valuation, purity, and selling guides.",
+    title,
+    description,
+    keywords,
     robots: {
       index: shouldIndex,
       follow: shouldFollow,
@@ -53,7 +76,13 @@ export async function generateMetadata({
       },
     },
     alternates: {
-      canonical: `/blog/${slug}`,
+      canonical,
+    },
+    openGraph: {
+      title: ogTitle,
+      description: ogDescription,
+      images: ogImage ? [{ url: ogImage }] : undefined,
+      type: "article",
     },
   };
 }

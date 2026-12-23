@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Breadcrumbs, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { getDynamicPageMetadata } from "@/lib/seoServer";
 
-export const metadata: Metadata = {
-  title: "Disclaimer | Scrap Gold Calculator",
-  description: "Important valuation and market rate disclaimers for Scrap Gold Calculator.",
-  alternates: {
-    canonical: "/disclaimer",
-  },
-};
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata("/disclaimer", {
+    title: "Disclaimer | Scrap Gold Calculator",
+    description: "Important valuation and market rate disclaimers for Scrap Gold Calculator.",
+  });
+}
 
 export default function DisclaimerPage() {
   return (

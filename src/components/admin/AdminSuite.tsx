@@ -142,24 +142,46 @@ export default function AdminSuite() {
     setPassword("");
   };
 
-  const syncToDb = (key: string, value: unknown) => {
-    fetch("/api/site-data", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key, value }),
-    }).catch(() => {});
+  const safeLocalSet = (key: string, value: unknown) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore localStorage quota exceeded so DB sync still runs
+    }
   };
 
-  const savePosts = (next: ExtendedArticle[]) => {
+  const syncToDb = async (key: string, value: unknown, successMsg?: string) => {
+    try {
+      const res = await fetch("/api/site-data", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, value }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        showToast(`Save error: ${data?.error || "Database rejected update."}`);
+        return;
+      }
+      if (data.persisted === false) {
+        showToast("Saved locally (MySQL not connected).");
+        return;
+      }
+      if (successMsg) showToast(successMsg);
+    } catch {
+      showToast("Network error while saving to database.");
+    }
+  };
+
+  const savePosts = (next: ExtendedArticle[], successMsg?: string) => {
     setPosts(next);
-    localStorage.setItem("gw_blog_posts", JSON.stringify(next));
-    syncToDb("blog_posts", next);
+    safeLocalSet("gw_blog_posts", next);
+    void syncToDb("blog_posts", next, successMsg);
   };
 
   const saveCategories = (next: string[]) => {
     setCategories(next);
-    localStorage.setItem("gw_blog_categories", JSON.stringify(next));
-    syncToDb("blog_categories", next);
+    safeLocalSet("gw_blog_categories", next);
+    void syncToDb("blog_categories", next);
   };
 
   const saveFaqs = (next: FaqItem[]) => {
@@ -654,8 +676,10 @@ export default function AdminSuite() {
                 const next = exists
                   ? posts.map((p) => (p.id === saved.id ? saved : p))
                   : [saved, ...posts];
-                savePosts(next);
-                showToast(exists ? "Article & SEO updated!" : "New article published!");
+                savePosts(
+                  next,
+                  exists ? "Article & SEO saved to MySQL!" : "New article published to MySQL!",
+                );
                 switchTab("articles");
               }}
             />
@@ -667,9 +691,8 @@ export default function AdminSuite() {
               config={globalSeo}
               onSave={(next) => {
                 setGlobalSeo(next);
-                localStorage.setItem("gw_global_seo", JSON.stringify(next));
-                syncToDb("global_seo", next);
-                showToast("Global SEO settings saved!");
+                safeLocalSet("gw_global_seo", next);
+                void syncToDb("global_seo", next, "Global SEO settings saved to MySQL!");
               }}
             />
           )}
@@ -681,9 +704,12 @@ export default function AdminSuite() {
               onSavePage={(updated) => {
                 const next = pageSeo.map((p) => (p.path === updated.path ? updated : p));
                 setPageSeo(next);
-                localStorage.setItem("gw_page_seo_full", JSON.stringify(next));
-                syncToDb("page_seo_full", next);
-                showToast(`Saved all 12 SEO signals for ${updated.path}`);
+                safeLocalSet("gw_page_seo_full", next);
+                void syncToDb(
+                  "page_seo_full",
+                  next,
+                  `Saved all 12 SEO signals for ${updated.path} to MySQL!`,
+                );
               }}
             />
           )}
