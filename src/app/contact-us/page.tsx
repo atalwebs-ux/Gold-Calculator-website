@@ -75,11 +75,6 @@ export default function ContactUsPage() {
                 have feedback on buyer offer comparisons, our team reads every message.
               </p>
             </div>
-            <div className="sc-aside-note">
-              <strong>Direct Email:</strong> hello@scrapgoldcalculatorusa.com
-              <br />
-              Typical response time: 1–2 business days.
-            </div>
           </aside>
 
           <form className="sc-contact-form" onSubmit={handleSubmit}>
