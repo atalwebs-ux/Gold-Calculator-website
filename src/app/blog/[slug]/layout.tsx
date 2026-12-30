@@ -52,7 +52,11 @@ export async function generateMetadata({
   const canonical = post?.canonicalOverride?.trim() || `/blog/${slug}`;
   const ogTitle = post?.ogTitle?.trim() || title;
   const ogDescription = post?.ogDescription?.trim() || description;
-  const ogImage = post?.ogImage?.trim() || post?.image || "/favicon.png";
+  const featuredImage = post?.image?.trim() || (post as (BlogPost & { heroImage?: string }) | undefined)?.heroImage?.trim();
+  const customOgImage = post?.ogImage?.trim();
+  const ogImage =
+    featuredImage ||
+    (customOgImage && customOgImage !== "/favicon.png" ? customOgImage : "/images/gold-bars-hero.jpg");
   const keywords = post?.focusKeywords
     ? post.focusKeywords
         .split(",")

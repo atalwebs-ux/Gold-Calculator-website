@@ -119,7 +119,7 @@ export default function ArticleEditor({
       customSchemas: [],
       ogTitle: "",
       ogDescription: "",
-      ogImage: "/favicon.png",
+      ogImage: "",
       ctaTitle: "Curious what your gold is worth today?",
       ctaDescription:
         "Run our live scrap gold calculator in seconds with exact karat purity and buyer offer comparison.",
@@ -247,6 +247,10 @@ export default function ArticleEditor({
 
     const resolvedHero = form.heroImage?.trim() || form.image || "/images/gold-bars-hero.jpg";
     const resolvedAlt = form.heroAlt?.trim() || form.imageAlt || form.title;
+    const resolvedOgImage =
+      form.ogImage?.trim() && form.ogImage.trim() !== "/favicon.png"
+        ? form.ogImage.trim()
+        : resolvedHero;
 
     onSave({
       ...form,
@@ -255,6 +259,7 @@ export default function ArticleEditor({
       imageAlt: resolvedAlt,
       heroImage: resolvedHero,
       heroAlt: resolvedAlt,
+      ogImage: resolvedOgImage,
       htmlContent: htmlOutput,
       content: finalParagraphs.length ? finalParagraphs : [form.excerpt || form.title],
     });
@@ -280,6 +285,10 @@ export default function ArticleEditor({
           ...prev,
           heroImage: data.url,
           image: data.url,
+          ogImage:
+            !prev.ogImage || prev.ogImage === "/favicon.png" || prev.ogImage === prev.heroImage
+              ? data.url
+              : prev.ogImage,
         }));
       }
     } catch {
@@ -994,6 +1003,7 @@ export default function ArticleEditor({
               type="text"
               value={form.ogImage || ""}
               onChange={(e) => setForm({ ...form, ogImage: e.target.value })}
+              placeholder={form.heroImage || form.image || "/images/gold-bars-hero.jpg"}
             />
           </label>
 

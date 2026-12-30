@@ -44,6 +44,14 @@ export async function ensureTables(): Promise<Pool | null> {
           is_read TINYINT(1) NOT NULL DEFAULT 0
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
       `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS gw_uploads (
+          filename VARCHAR(255) PRIMARY KEY,
+          mime_type VARCHAR(120) NOT NULL,
+          data LONGBLOB NOT NULL,
+          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+      `);
     })();
   }
 
