@@ -996,6 +996,19 @@ export default function ArticleEditor({
               onChange={(e) => setForm({ ...form, ogImage: e.target.value })}
             />
           </label>
+
+          <label className="sa-field sa-col-2">
+            <span>
+              OpenGraph Description (OG:Description) (
+              {(form.ogDescription || form.seoDescription || form.excerpt).length} / 155 chars)
+            </span>
+            <textarea
+              rows={2}
+              value={form.ogDescription || ""}
+              onChange={(e) => setForm({ ...form, ogDescription: e.target.value })}
+              placeholder={form.seoDescription || form.excerpt || "Social share description..."}
+            />
+          </label>
         </div>
 
         <div className="sa-serp-box">
